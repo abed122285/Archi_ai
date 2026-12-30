@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "archi-ai": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/abed122285/Archi_ai.git",
+        "archi-mcp"
+      ],
+      "env": {
+        "ARCHI_MCP_ALLOWED_ROOTS": "/REPLACE/WITH/ABSOLUTE/PATH/TO/PROJECTS_DIR"
+      }
+    }
+  }
+}

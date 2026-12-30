@@ -6,7 +6,17 @@ description: >-
   parameters. Use when explicitly evaluating a residential land parcel, sloped
   terrain, or urbanism certificate constraints — not for interior-only room
   reorganization.
-compatibility: Requires Python 3.12+ and shapely (for area/envelope checks).
+license: MIT
+compatibility: >-
+  Basic mode works in any Agent Skills host. Deterministic parcel area and
+  orientation calculations use `archi-analyze-site` or MCP `archi.analyze_site`
+  (Python 3.12+ and shapely).
+metadata:
+  author: abed122285
+  version: "1.0.0"
+  category: architecture
+  project: ARCHI_AI
+  tiers: "basic,advanced,full"
 ---
 
 # Architectural Site Analysis (`architectural-site-analysis`)
@@ -66,3 +76,8 @@ Structured `coordinate_system` and `site` JSON objects ready for `.plan.json`, p
 
 ## Evaluation Scenarios
 See [evals/evals.json](evals/evals.json).
+
+## Standalone Usage Tiers
+- **Basic (Skills only):** Produce structured `site` and `coordinate_system` JSON; flag unknown setbacks, topography, and climate explicitly as `NOT_CHECKED`.
+- **Advanced (Python CLI):** Run `uvx --from git+https://github.com/abed122285/Archi_ai.git archi-analyze-site --input site.json` (or `uv run python scripts/validate_plan.py` inside the repo).
+- **Full Integration (MCP):** Call tool `archi.analyze_site` from the `archi-mcp` stdio server.

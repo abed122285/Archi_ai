@@ -6,6 +6,8 @@
 
 [![CI](https://github.com/abed122285/Archi_ai/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/abed122285/Archi_ai/actions/workflows/ci.yml)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-0ea5e9?style=flat-square&logo=python&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)
+![Agent Skills](https://img.shields.io/badge/Agent%20Skills-npx%20skills%20add-8b5cf6?style=flat-square)
 ![Units: Integer mm](https://img.shields.io/badge/geometry-integer%20mm-0f172a?style=flat-square&labelColor=1e293b)
 ![DXF R2018](https://img.shields.io/badge/export-DXF%20R2018%20(ezdxf)-0284c7?style=flat-square)
 ![Algeria First](https://img.shields.io/badge/rulepacks-Algeria--first-f59e0b?style=flat-square)
@@ -130,6 +132,24 @@ Real geometry produced by the **V1.2 Round 2** run (`reports/v1.2/villa-001-r2/`
 
 ## Quick Start
 
+### Install as Standalone Agent Skills (no clone required)
+
+```bash
+# Discover & install all 5 skills (Antigravity, Claude Code, Codex, Cursor)
+npx skills add abed122285/Archi_ai
+
+# Global install or single skill
+npx skills add abed122285/Archi_ai -g
+npx skills add abed122285/Archi_ai --skill architectural-site-analysis
+
+# Run deterministic tools from anywhere (schemas & rulepacks bundled)
+uvx --from "git+https://github.com/abed122285/Archi_ai.git" archi-validate --input plan.json
+```
+
+See [docs/installation.md](docs/installation.md) for **Basic / Advanced / Full (`archi-mcp`)** setup.
+
+### Run Locally from Repository
+
 Requires **Python 3.12+** and **[`uv`](https://docs.astral.sh/uv/)**.
 
 ```bash
@@ -189,34 +209,31 @@ Explore: [README](integrations/dwg-mcp/README.md) · [Compatibility](integration
 
 | Category | Links |
 | --- | --- |
-| **Core Guides** | [Architecture](docs/architecture.md) · [Geometry Model](docs/geometry-model.md) · [Regulatory Methodology](docs/regulatory-methodology.md) · [Validation](docs/validation.md) · [CAD Integration](docs/cad-integration.md) · [Skill Authoring](docs/skill-authoring.md) |
+| **Core Guides** | [Installation](docs/installation.md) · [Architecture](docs/architecture.md) · [Geometry Model](docs/geometry-model.md) · [Regulatory Methodology](docs/regulatory-methodology.md) · [Validation](docs/validation.md) · [CAD Integration](docs/cad-integration.md) · [Skill Authoring](docs/skill-authoring.md) |
 | **Evaluations** | [V1.1 Baseline & Critique](reports/v1.1/README.md) · [V1.2 Upgrade & Round 2 (`35/50`)](reports/v1.2/README.md) · [Villa 001 Benchmark](benchmarks/villa-001/README.md) |
-| **Integrations** | [DWG MCP Adapter](integrations/dwg-mcp/README.md) · [SketchUp Ruby Spec](integrations/sketchup/README.md) |
-| **Governance** | [Project Constitution (`AGENTS.md`)](AGENTS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) |
+| **Integrations** | [`archi-mcp` Server](integrations/mcp-server/README.md) · [Antigravity](integrations/antigravity/README.md) · [Claude Code](integrations/claude-code/README.md) · [Codex](integrations/codex/README.md) · [DWG MCP Adapter](integrations/dwg-mcp/README.md) · [SketchUp Spec](integrations/sketchup/README.md) |
+| **Governance** | [Project Constitution (`AGENTS.md`)](AGENTS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE) |
 
 <details>
   <summary><b>Browse repository layout</b></summary>
 
 ```text
 Archi_ai/
-├── AGENTS.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── .github/
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   └── workflows/ci.yml
+├── AGENTS.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE
+├── .github/{PULL_REQUEST_TEMPLATE.md, workflows/ci.yml}
 ├── .agents/{rules,skills,agents,hooks,hooks.json}
 ├── schemas/{plan,brief,rulepack}.schema.json
 ├── rulepacks/*.json
-├── src/archi_ai/{models,rulepacks,validator,svg_renderer,dxf_export,solver,skill_checks,cli}.py
+├── src/archi_ai/{models,rulepacks,site_analysis,validator,svg_renderer,dxf_export,solver,skill_checks,cli,mcp_server}.py
 ├── scripts/{validate_plan,render_svg,export_dxf,solve_layout,check_customizations,run_evals}.py
 ├── examples/*.plan.json
 ├── benchmarks/villa-001/
 ├── evaluations/{evals,skill_trigger_evals}.json + skill-activation/
-├── integrations/{dwg-mcp,sketchup}/
+├── integrations/{mcp-server,antigravity,claude-code,codex,dwg-mcp,sketchup}/
 ├── reports/{v1.1,v1.2}/
 ├── tests/
 └── docs/
+    ├── installation.md
     └── assets/{hero-banner,workflow-pipeline,benchmark-scorecard,footer-blueprint}.svg
 ```
 </details>
@@ -225,7 +242,7 @@ Archi_ai/
 
 ## Roadmap
 
-- **V1.3 — Engineering Reliability (`DONE`, except fresh-session `BUG-001` check):** Fixed `BUG-005` (`dxf_export.py` hinge-side + `SLIDING_DOOR_UNIT`), added `GAP-004` (3D stair mid-landing/window clash) and `GAP-005` (sliding/pocket door structural & run checks), resolved tight-room SVG pill overlaps, upgraded CI to Node.js 24 (`checkout@v7`, `setup-uv@v10`).
+- **V1.3 + Skills Distribution v1.0 (`DONE`):** Fixed `BUG-005`, added `GAP-004`/`GAP-005`, de-overlapped SVG pills, upgraded CI to Node.js 24, added MIT `LICENSE`, packaged schemas/rulepacks inside the wheel, exposed 6 CLI commands + zero-dep `archi-mcp` stdio server, standardized all 5 `SKILL.md` manifests for `npx skills add abed122285/Archi_ai`. *(Fresh-session `BUG-001` re-test and Claude Code / Codex live runtime checks remain `NOT_CHECKED`.)*
 - **V1.4 — Sketch-to-Architecture (`NEXT`):** Hand sketch / PDF intake with mandatory scale calibration (unknown dimensions stay `NOT_CHECKED` until calibrated), parti-preserving alternatives, `.plan.json` → DXF, tested on a real *Atelier d'Architecture* project.
 - **V1.5 — Architectural Intelligence:** Elevations, Sections, Staircase & Construction Details, Daylight/Ventilation workflows, operational SketchUp Ruby exporter, and expanded verified Algerian regulatory rulepacks.
 
@@ -233,7 +250,8 @@ Archi_ai/
 
 ## Notice
 
-ARCHI_AI generates schematic architectural candidates and deterministic geometry checks only; it does **not** replace licensed architectural, structural (e.g., **RPA 2024**), geotechnical, MEP, fire, daylight, or thermal engineering sign-off. No repository-level `LICENSE` file has been selected yet — choose one (e.g., `MIT` or `Apache-2.0`) before public third-party redistribution, keeping external GPL-3.0 tools strictly out-of-process.
+ARCHI_AI generates schematic architectural candidates and deterministic geometry checks only; it does **not** replace licensed architectural, structural (e.g., **RPA 2024**), geotechnical, MEP, fire, daylight, or thermal engineering sign-off.
+Licensed under the **[MIT License](LICENSE)** — optional external `dwg-mcp-server` remains strictly out-of-process under its upstream **GPL-3.0-or-later** license.
 
 <br />
 

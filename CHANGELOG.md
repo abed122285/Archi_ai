@@ -2,6 +2,17 @@
 
 All notable milestones of **ARCHI_AI** are recorded here with honest status reporting.
 
+## [v1.3.0 — Skills Distribution v1.0] — 2026-12-30
+
+### Added
+- **MIT License** (`LICENSE` + `pyproject.toml` + all 5 `SKILL.md` frontmatters).
+- **Standalone Python packaging:** Bundled `schemas/` and `rulepacks/` inside the wheel (`archi_ai/_data/` via Hatch `force-include`) with `data_root()` fallback in `src/archi_ai/rulepacks.py`.
+- **6 console entrypoints:** `archi-validate`, `archi-render-svg`, `archi-export-dxf`, `archi-solve`, `archi-analyze-site`, and `archi-mcp`.
+- **Zero-extra-dependency stdio MCP server** (`src/archi_ai/mcp_server.py`) exposing `archi.analyze_site`, `archi.solve_floorplan`, `archi.validate_plan`, `archi.render_svg`, and `archi.export_dxf` with optional `ARCHI_MCP_ALLOWED_ROOTS` confinement.
+- **Open Agent Skills metadata & 3-tier execution** (`Basic` / `Advanced` / `Full MCP`) in all 5 `.agents/skills/*/SKILL.md` files (discovered cleanly by `npx skills add . --list`).
+- Cross-agent docs: `docs/installation.md` and `integrations/{mcp-server,antigravity,claude-code,codex}/`.
+- Distribution & MCP stdio round-trip tests in `tests/test_distribution.py` (**`31/31 pytest` passing**).
+
 ## [V1.3] — 2026-12-30
 
 ### Fixed

@@ -1,8 +1,9 @@
 [project]
 name = "archi-ai"
-version = "0.1.0"
-description = "Modular, rule-grounded architectural intelligence workflow with deterministic geometry validation and CAD export for Google Antigravity."
+version = "1.3.0"
+description = "Modular, rule-grounded residential architectural intelligence workflow, Agent Skills, deterministic geometry validator, DXF exporter, and stdio MCP server."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "ezdxf>=1.4.0",
@@ -19,6 +20,16 @@ dev = [
 
 [project.scripts]
 archi-validate = "archi_ai.cli:validate_main"
+archi-render-svg = "archi_ai.cli:render_svg_main"
+archi-export-dxf = "archi_ai.cli:export_dxf_main"
+archi-solve = "archi_ai.cli:solve_main"
+archi-analyze-site = "archi_ai.cli:analyze_site_main"
+archi-mcp = "archi_ai.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/abed122285/Archi_ai"
+Repository = "https://github.com/abed122285/Archi_ai"
+Issues = "https://github.com/abed122285/Archi_ai/issues"
 
 [build-system]
 requires = ["hatchling>=1.25.0"]
@@ -26,6 +37,10 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/archi_ai"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas" = "archi_ai/_data/schemas"
+"rulepacks" = "archi_ai/_data/rulepacks"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

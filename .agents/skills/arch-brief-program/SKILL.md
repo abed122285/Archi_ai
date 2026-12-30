@@ -5,7 +5,16 @@ description: >-
   hierarchy, and adjacency matrix conforming to schemas/brief.schema.json. Use
   when starting a villa, house, or residential project from client requirements,
   before site zoning or floor plan generation.
-compatibility: Requires Python 3.12+ and jsonschema (uv run).
+license: MIT
+compatibility: >-
+  Basic mode works in any Agent Skills host. Full schema verification uses
+  Python 3.12+ and jsonschema (`archi-ai` package).
+metadata:
+  author: abed122285
+  version: "1.0.0"
+  category: architecture
+  project: ARCHI_AI
+  tiers: "basic,advanced"
 ---
 
 # Architectural Brief & Program (`arch-brief-program`)
@@ -64,3 +73,7 @@ A valid `*.brief.json` file plus a concise Arabic/English summary table listing:
 
 ## Evaluation Scenarios
 See [evals/evals.json](evals/evals.json) for prompt tests covering private villa briefs, narrow-plot constraints, and incomplete client requests.
+
+## Standalone Usage Tiers
+- **Basic (Skills only):** Follow the workflow above to draft `*.brief.json` and list missing client inputs as `null` / `NOT_CHECKED`.
+- **Advanced (with Python engine):** Install `archi-ai` via `pip install git+https://github.com/abed122285/Archi_ai.git` (or `uvx --from git+https://github.com/abed122285/Archi_ai.git`) and verify downstream `.plan.json` outputs using `archi-validate`.

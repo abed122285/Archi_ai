@@ -7,7 +7,16 @@ description: >-
   regulatory rulepack validation on `.plan.json` files. Use whenever verifying,
   debugging, or auditing a floor plan layout or furniture collision before
   rendering or DXF export.
-compatibility: Requires Python 3.12+, shapely, jsonschema.
+license: MIT
+compatibility: >-
+  Deterministic checks require Python 3.12+, shapely, and jsonschema via the
+  `archi-ai` package (`archi-validate`) or MCP `archi.validate_plan`.
+metadata:
+  author: abed122285
+  version: "1.0.0"
+  category: architecture
+  project: ARCHI_AI
+  tiers: "basic,advanced,full"
 ---
 
 # Floor Plan Code & Geometry Validator (`floorplan-code-validator`)
@@ -66,3 +75,8 @@ Structured validation report JSON (`stdout`) plus a concise human-readable audit
 
 ## Evaluation Scenarios
 See [evals/evals.json](evals/evals.json).
+
+## Standalone Usage Tiers
+- **Basic (Skills only):** Apply the review rubric and honest `PASS`/`FAIL`/`WARNING`/`NOT_CHECKED` semantics — never claim geometric or code verification without running deterministic code.
+- **Advanced (Python CLI):** Run `uvx --from git+https://github.com/abed122285/Archi_ai.git archi-validate --input plan.json` (or `uv run python scripts/validate_plan.py` inside the repo).
+- **Full Integration (MCP):** Call `archi.validate_plan` via `archi-mcp`.

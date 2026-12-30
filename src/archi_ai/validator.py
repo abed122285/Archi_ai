@@ -13,7 +13,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.validation import explain_validity
 
 from .models import ComplianceStatus, Finding, Status, ValidationReport, dist_mm, is_int_coord, mm2_to_m2
-from .rulepacks import load_json, load_rulepack, repo_root, rule_applies
+from .rulepacks import data_root, load_json, load_rulepack, rule_applies
 
 AREA_OVERLAP_TOLERANCE_MM2 = 1000.0  # 0.001 m^2
 CONTAINMENT_TOLERANCE_MM = 5.0
@@ -126,7 +126,7 @@ class PlanValidator:
     """Validates an ARCHI_AI `.plan.json` document deterministically."""
 
     def __init__(self, schema_path: Path | None = None, base_dir: Path | None = None) -> None:
-        self.root = base_dir or repo_root()
+        self.root = base_dir or data_root()
         self.schema_path = schema_path or (self.root / "schemas" / "plan.schema.json")
         self.schema = load_json(self.schema_path)
         self.schema_validator = Draft202012Validator(self.schema)

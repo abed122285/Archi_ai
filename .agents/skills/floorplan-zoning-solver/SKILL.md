@@ -6,7 +6,16 @@ description: >-
   bounding boxes, and canonical `.plan.json` geometry in integer millimeters.
   Use when designing or revising floor plan layouts, multi-floor zoning, or
   solving room placement conflicts.
-compatibility: Requires Python 3.12+, ortools, shapely, jsonschema.
+license: MIT
+compatibility: >-
+  Basic zoning works in any Agent Skills host. Constraint solving uses Python
+  3.12+ and ortools (`archi-solve`) or MCP `archi.solve_floorplan`.
+metadata:
+  author: abed122285
+  version: "1.0.0"
+  category: architecture
+  project: ARCHI_AI
+  tiers: "basic,advanced,full"
 ---
 
 # Floor Plan Zoning & Layout Solver (`floorplan-zoning-solver`)
@@ -77,3 +86,8 @@ A complete `*.plan.json` file (plus optional `solved_boxes.json` if CP-SAT was u
 
 ## Evaluation Scenarios
 See [evals/evals.json](evals/evals.json).
+
+## Standalone Usage Tiers
+- **Basic (Skills only):** Produce bubble diagrams, zoning graphs, and integer-mm `.plan.json` layouts separating hard constraints from soft preferences.
+- **Advanced (Python CLI):** Run `uvx --from git+https://github.com/abed122285/Archi_ai.git archi-solve --input zoning.json` (or `uv run python scripts/solve_layout.py` inside the repo).
+- **Full Integration (MCP):** Call `archi.solve_floorplan` via `archi-mcp`.

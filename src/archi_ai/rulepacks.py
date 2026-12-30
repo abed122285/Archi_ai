@@ -13,6 +13,17 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def data_root() -> Path:
+    """Return directory containing schemas/ and rulepacks/ (repo root or bundled wheel data)."""
+    repo = repo_root()
+    if (repo / "schemas").is_dir() and (repo / "rulepacks").is_dir():
+        return repo
+    bundled = Path(__file__).resolve().parent / "_data"
+    if bundled.is_dir():
+        return bundled
+    return repo
+
+
 def load_json(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as fh:
         return json.load(fh)
@@ -21,7 +32,7 @@ def load_json(path: Path) -> dict[str, Any]:
 def load_rulepack(path: Path, schema_path: Path | None = None) -> tuple[dict[str, Any], list[str]]:
     """Load and validate a rulepack JSON file against rulepack.schema.json."""
     if schema_path is None:
-        schema_path = repo_root() / "schemas" / "rulepack.schema.json"
+        schema_path = data_root() / "schemas" / "rulepack.schema.json"
     schema = load_json(schema_path)
     data = load_json(path)
     validator = Draft202012Validator(schema)

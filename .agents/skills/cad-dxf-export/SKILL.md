@@ -6,7 +6,16 @@ description: >-
   using ezdxf and runs structural DXF audits. Use when generating CAD drawings,
   SVG companion sheets, or planning DWG/SketchUp deliverable handoffs — not for
   simple yes/no questions already answered in AGENTS.md.
-compatibility: Requires Python 3.12+, ezdxf, shapely, jsonschema.
+license: MIT
+compatibility: >-
+  Requires Python 3.12+, ezdxf, shapely, and jsonschema via the `archi-ai`
+  package (`archi-export-dxf` / `archi-render-svg`) or MCP `archi.export_dxf`.
+metadata:
+  author: abed122285
+  version: "1.0.0"
+  category: architecture
+  project: ARCHI_AI
+  tiers: "basic,advanced,full"
 ---
 
 # CAD / DXF Export (`cad-dxf-export`)
@@ -64,3 +73,8 @@ Audited `.dxf` file, parallel `.svg` preview, and export summary JSON containing
 
 ## Evaluation Scenarios
 See [evals/evals.json](evals/evals.json).
+
+## Standalone Usage Tiers
+- **Basic (Skills only):** Specify `A-*` layers, units (`$INSUNITS=4`), block mappings, and honest DXF-vs-DWG handoff caveats (never claim native `.dwg` export without AutoCAD/ODA).
+- **Advanced (Python CLI):** Run `uvx --from git+https://github.com/abed122285/Archi_ai.git archi-export-dxf --input plan.json --output out.dxf` and `archi-render-svg` (or `scripts/export_dxf.py` inside the repo).
+- **Full Integration (MCP):** Call `archi.render_svg` and `archi.export_dxf` via `archi-mcp`.
