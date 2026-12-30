@@ -1,131 +1,178 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="388" viewBox="0 0 1280 388">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#070D19"/>
-      <stop offset="55%" stop-color="#0D1729"/>
-      <stop offset="100%" stop-color="#091322"/>
+      <stop offset="0%" stop-color="#060B16"/>
+      <stop offset="52%" stop-color="#0C1628"/>
+      <stop offset="100%" stop-color="#081220"/>
     </linearGradient>
-    <radialGradient id="glowCyan" cx="76%" cy="48%" r="42%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.16"/>
+    <radialGradient id="glowCyan" cx="77%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowGold" cx="18%" cy="22%" r="36%">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.10"/>
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="82%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="titleSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
     <pattern id="gridMinor" width="16" height="16" patternUnits="userSpaceOnUse">
       <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#1E3A5F" stroke-opacity="0.22" stroke-width="0.6"/>
     </pattern>
     <pattern id="gridMajor" width="64" height="64" patternUnits="userSpaceOnUse">
       <rect width="64" height="64" fill="url(#gridMinor)"/>
-      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="0.9"/>
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#38BDF8" stroke-opacity="0.15" stroke-width="0.9"/>
     </pattern>
     <pattern id="gardenHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="10" stroke="#34D399" stroke-opacity="0.18" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#34D399" stroke-opacity="0.20" stroke-width="1"/>
     </pattern>
+    <clipPath id="parcelClip">
+      <rect x="846.0" y="61.5" width="297.0" height="247.5"/>
+    </clipPath>
+    <style>
+      .pulse-dot { animation: pulseDot 2.2s ease-in-out infinite; transform-origin: 78px 74px; }
+      .pulse-ring { animation: pulseRing 2.2s ease-out infinite; transform-origin: 78px 74px; }
+      .glow-breathe { animation: breathe 6s ease-in-out infinite; }
+      .wall-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: drawWall 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .fade-in { animation: fadeUp 0.9s ease-out both; }
+      .dash-march { stroke-dasharray: 6 4; animation: march 14s linear infinite; }
+      @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(0.88); } }
+      @keyframes pulseRing { 0% { opacity: 0.7; transform: scale(0.9); } 100% { opacity: 0; transform: scale(2.8); } }
+      @keyframes breathe { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+      @keyframes drawWall { from { stroke-dashoffset: 1; opacity: 0.2; } to { stroke-dashoffset: 0; opacity: 1; } }
+      @keyframes fadeUp { from { opacity: 0.15; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes march { to { stroke-dashoffset: -100; } }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-dot, .pulse-ring, .glow-breathe, .wall-draw, .fade-in, .dash-march { animation: none !important; }
+      }
+    </style>
   </defs>
 
   <!-- Canvas & Drafting Grid -->
-  <rect width="1280" height="380" rx="14" fill="url(#bg)"/>
-  <rect width="1280" height="380" rx="14" fill="url(#gridMajor)"/>
-  <rect width="1280" height="380" rx="14" fill="url(#glowCyan)"/>
-  <rect width="1280" height="380" rx="14" fill="url(#glowGold)"/>
-  <rect x="1" y="1" width="1278" height="378" rx="13" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect width="1280" height="388" rx="14" fill="url(#bg)"/>
+  <rect width="1280" height="388" rx="14" fill="url(#gridMajor)"/>
+  <rect class="glow-breathe" width="1280" height="388" rx="14" fill="url(#glowCyan)"/>
+  <rect class="glow-breathe" width="1280" height="388" rx="14" fill="url(#glowGold)"/>
+  <rect x="1" y="1" width="1278" height="386" rx="13" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
 
   <!-- Inner Architectural Border & Corner Registration Marks -->
-  <rect x="20" y="18" width="1240" height="344" fill="none" stroke="#38BDF8" stroke-opacity="0.20" stroke-width="0.8"/>
-  <g stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.4" fill="none">
+  <rect x="20" y="18" width="1240" height="352" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="0.8"/>
+  <g stroke="#38BDF8" stroke-opacity="0.78" stroke-width="1.5" fill="none">
     <path d="M 20 34 L 20 18 L 36 18"/>
     <path d="M 1244 18 L 1260 18 L 1260 34"/>
-    <path d="M 20 346 L 20 362 L 36 362"/>
-    <path d="M 1244 362 L 1260 362 L 1260 346"/>
+    <path d="M 20 354 L 20 370 L 36 370"/>
+    <path d="M 1244 370 L 1260 370 L 1260 354"/>
   </g>
 
   <!-- Left Editorial Identity Block -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
-    <rect x="64" y="64" width="356" height="24" rx="4" fill="#0F1E33" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9"/>
-    <circle cx="78" cy="76" r="3.5" fill="#34D399"/>
-    <text x="90" y="80" font-size="10.5" letter-spacing="1.6" fill="#7DD3FC">GOOGLE ANTIGRAVITY · ALGERIA-FIRST · V1.3</text>
+    <rect x="64" y="61" width="424" height="26" rx="13" fill="#0D1E35" stroke="#38BDF8" stroke-opacity="0.40" stroke-width="1"/>
+    <circle class="pulse-ring" cx="78" cy="74" r="4" fill="none" stroke="#34D399" stroke-width="1.2"/>
+    <circle class="pulse-dot" cx="78" cy="74" r="3.6" fill="#34D399"/>
+    <text x="92" y="78" font-size="10.2" letter-spacing="1.4" fill="#7DD3FC">RELEASE v1.3.0 · ALGERIA-FIRST · MIT · SKILLS CLI</text>
   </g>
 
-  <text x="62" y="176" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="-2" fill="#F8FAFC">ARCHI<tspan fill="#38BDF8">_</tspan><tspan fill="#F59E0B">AI</tspan></text>
+  <g class="fade-in">
+    <text x="62" y="176" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="-2" fill="url(#titleSheen)">ARCHI<tspan fill="#38BDF8">_</tspan><tspan fill="#F59E0B">AI</tspan></text>
+    <text x="65" y="214" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#CBD5E1">Verifiable Residential Architectural Intelligence</text>
+    <text x="65" y="240" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.8" fill="#94A3B8">Open Agent Skills · Deterministic Shapely · CP-SAT · Audited DXF · Stdio MCP</text>
+  </g>
 
-  <text x="65" y="214" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="400" fill="#CBD5E1">Verifiable Residential Architectural Intelligence</text>
-  <text x="65" y="240" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#64748B">Multi-agent workflow · Deterministic Shapely validation · Audited DXF export</text>
-
-  <!-- Pill Tags -->
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="0.8">
-    <rect x="65" y="264" width="118" height="26" rx="13" fill="#0F2942" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <!-- Pill Badges Row -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" letter-spacing="0.7">
+    <rect x="65" y="264" width="118" height="26" rx="13" fill="#0F2942" stroke="#38BDF8" stroke-opacity="0.5"/>
     <text x="124" y="281" fill="#BAE6FD" text-anchor="middle">INTEGER MM</text>
 
-    <rect x="193" y="264" width="160" height="26" rx="13" fill="#0E2E2B" stroke="#34D399" stroke-opacity="0.45"/>
-    <text x="273" y="281" fill="#A7F3D0" text-anchor="middle">31/31 TESTS PASS</text>
+    <rect x="193" y="264" width="154" height="26" rx="13" fill="#0E2E2B" stroke="#34D399" stroke-opacity="0.5"/>
+    <text x="270" y="281" fill="#A7F3D0" text-anchor="middle">31/31 TESTS PASS</text>
 
-    <rect x="363" y="264" width="150" height="26" rx="13" fill="#2B1F0B" stroke="#F59E0B" stroke-opacity="0.45"/>
-    <text x="438" y="281" fill="#FDE68A" text-anchor="middle">VILLA 001: 35/50</text>
+    <rect x="357" y="264" width="150" height="26" rx="13" fill="#2B1F0B" stroke="#F59E0B" stroke-opacity="0.5"/>
+    <text x="432" y="281" fill="#FDE68A" text-anchor="middle">VILLA 001: 35/50</text>
+
+    <rect x="517" y="264" width="144" height="26" rx="13" fill="#1F1638" stroke="#A78BFA" stroke-opacity="0.5"/>
+    <text x="589" y="281" fill="#DDD6FE" text-anchor="middle">6 CLIs + MCP</text>
   </g>
 
-  <!-- Divider Title-Block Strip -->
-  <line x1="65" y1="322" x2="770" y2="322" stroke="#1E3A5F" stroke-width="1"/>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.1" fill="#64748B">
-    <text x="65" y="341">FRAME: +X EAST · +Y NORTH · +Z UP</text>
-    <text x="340" y="341">OUTPUT: JSON → SVG → DXF (R2018)</text>
-    <text x="580" y="341" fill="#94A3B8">HUMAN SIGN-OFF REQUIRED</text>
+  <!-- Bottom Title-Block Strip -->
+  <line x1="65" y1="326" x2="770" y2="326" stroke="#1E3A5F" stroke-width="1"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.0" fill="#64748B">
+    <text x="65" y="346">FRAME: +X EAST · +Y NORTH · +Z UP</text>
+    <text x="330" y="346">JSON → SVG → DXF (R2018)</text>
+    <text x="546" y="346" fill="#94A3B8">HUMAN SIGN-OFF REQUIRED</text>
   </g>
 
-  <!-- Right Panel: Real Villa 001 Round 2 Orthographic Blueprint -->
+  <!-- Right Panel: Live Animated Villa 001 Round 2 Blueprint -->
   <g>
-    <!-- Soft card frame -->
-    <rect x="802" y="28" width="438" height="324" rx="8" fill="#08111F" fill-opacity="0.80" stroke="#1E3A5F" stroke-width="1"/>
+    <rect x="802" y="28" width="438" height="332" rx="10" fill="#07101D" fill-opacity="0.86" stroke="#1E3A5F" stroke-width="1.2"/>
     <text x="818" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#38BDF8">LIVE GEOMETRY · VILLA 001 R2 (GF)</text>
     <text x="1224" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#34D399" text-anchor="end">FAIL: 0 · WARN: 0</text>
 
-    <!-- Site Parcel Boundary (18,000 × 15,000 mm) -->
-    <rect x="846.0" y="61.5" width="297.0" height="247.5" fill="#0D192B" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="6,3"/>
+    <!-- Site Parcel Boundary (marching architectural dash) -->
+    <rect class="dash-march" x="846.0" y="61.5" width="297.0" height="247.5" fill="#0D192B" stroke="#38BDF8" stroke-opacity="0.58" stroke-width="1.2"/>
 
-    <!-- Consolidated East Garden hatch -->
+    <!-- Consolidated East Garden -->
     <rect x="1035.8" y="61.5" width="107.2" height="247.5" fill="url(#gardenHatch)"/>
-    <text x="1089.4" y="181.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" letter-spacing="0.9" fill="#34D399" fill-opacity="0.88" text-anchor="middle">EAST GARDEN</text>
-    <text x="1089.4" y="194.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" fill="#6EE7B7" fill-opacity="0.68" text-anchor="middle">6,500 mm wide</text>
+    <text x="1089.4" y="181.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" letter-spacing="0.9" fill="#34D399" fill-opacity="0.9" text-anchor="middle">EAST GARDEN</text>
+    <text x="1089.4" y="194.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8" fill="#6EE7B7" fill-opacity="0.7" text-anchor="middle">6,500 mm wide</text>
 
-    <!-- Real Room Polygons + Subtle Labels -->
-    <polygon points="950.0,254.6 1030.8,254.6 1030.8,173.7 950.0,173.7 950.0,254.6" fill="#0EA5E9" fill-opacity="0.18" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="0.7"/><text x="990.4" y="217.1" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="0.6" fill="#CBD5E1" fill-opacity="0.72" text-anchor="middle">SALON</text><polygon points="950.0,170.4 1030.8,170.4 1030.8,115.9 950.0,115.9 950.0,170.4" fill="#A78BFA" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="0.7"/><text x="990.4" y="146.2" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="0.6" fill="#CBD5E1" fill-opacity="0.72" text-anchor="middle">KITCHEN</text><polygon points="925.2,254.6 946.6,254.6 946.6,219.9 925.2,219.9 925.2,254.6" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="0.7"/><polygon points="925.2,218.2 946.6,218.2 946.6,147.3 887.2,147.3 887.2,168.8 925.2,168.8 925.2,218.2" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="0.7"/><polygon points="887.2,254.6 923.5,254.6 923.5,170.4 887.2,170.4 887.2,254.6" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="0.7"/><text x="905.4" y="215.5" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="0.6" fill="#CBD5E1" fill-opacity="0.72" text-anchor="middle">STAIR</text><polygon points="887.2,145.7 910.4,145.7 910.4,115.9 887.2,115.9 887.2,145.7" fill="#A78BFA" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="0.7"/><text x="898.8" y="133.8" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="0.6" fill="#CBD5E1" fill-opacity="0.72" text-anchor="middle">WC</text><polygon points="912.0,145.7 946.6,145.7 946.6,115.9 912.0,115.9 912.0,145.7" fill="#A78BFA" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="0.7"/><text x="929.3" y="133.8" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="0.6" fill="#CBD5E1" fill-opacity="0.72" text-anchor="middle">UTIL</text>
+    <!-- Real Room Polygons + Labels -->
+    <polygon points="950.0,254.6 1030.8,254.6 1030.8,173.7 950.0,173.7 950.0,254.6" fill="#0EA5E9" fill-opacity="0.18" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="0.7"/><text x="990.4" y="217.1" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="0.6" fill="#CBD5E1" fill-opacity="0.78" text-anchor="middle">SALON</text><polygon points="950.0,170.4 1030.8,170.4 1030.8,115.9 950.0,115.9 950.0,170.4" fill="#A78BFA" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="0.7"/><text x="990.4" y="146.2" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="0.6" fill="#CBD5E1" fill-opacity="0.78" text-anchor="middle">KITCHEN</text><polygon points="925.2,254.6 946.6,254.6 946.6,219.9 925.2,219.9 925.2,254.6" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="0.7"/><polygon points="925.2,218.2 946.6,218.2 946.6,147.3 887.2,147.3 887.2,168.8 925.2,168.8 925.2,218.2" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="0.7"/><polygon points="887.2,254.6 923.5,254.6 923.5,170.4 887.2,170.4 887.2,254.6" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="0.7"/><text x="905.4" y="215.5" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="0.6" fill="#CBD5E1" fill-opacity="0.78" text-anchor="middle">STAIR</text><polygon points="887.2,145.7 910.4,145.7 910.4,115.9 887.2,115.9 887.2,145.7" fill="#A78BFA" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="0.7"/><text x="898.8" y="133.8" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="0.6" fill="#CBD5E1" fill-opacity="0.78" text-anchor="middle">WC</text><polygon points="912.0,145.7 946.6,145.7 946.6,115.9 912.0,115.9 912.0,145.7" fill="#A78BFA" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="0.7"/><text x="929.3" y="133.8" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="0.6" fill="#CBD5E1" fill-opacity="0.78" text-anchor="middle">UTIL</text>
 
-    <!-- Real Structural & Exterior Walls -->
-    <line x1="882.3" y1="257.0" x2="1035.8" y2="257.0" stroke="#E2E8F0" stroke-width="4.21" stroke-linecap="butt"/><line x1="1033.3" y1="259.5" x2="1033.3" y2="111.0" stroke="#E2E8F0" stroke-width="4.21" stroke-linecap="butt"/><line x1="882.3" y1="113.5" x2="1035.8" y2="113.5" stroke="#E2E8F0" stroke-width="4.21" stroke-linecap="butt"/><line x1="884.8" y1="259.5" x2="884.8" y2="111.0" stroke="#E2E8F0" stroke-width="4.21" stroke-linecap="butt"/><line x1="948.3" y1="257.0" x2="948.3" y2="113.5" stroke="#F59E0B" stroke-width="2.81" stroke-linecap="butt"/><line x1="948.3" y1="172.0" x2="1033.3" y2="172.0" stroke="#F59E0B" stroke-width="2.81" stroke-linecap="butt"/><line x1="924.4" y1="257.0" x2="924.4" y2="169.6" stroke="#64748B" stroke-width="1.40" stroke-linecap="butt"/><line x1="884.8" y1="169.6" x2="925.2" y2="169.6" stroke="#64748B" stroke-width="1.40" stroke-linecap="butt"/><line x1="924.4" y1="219.1" x2="948.3" y2="219.1" stroke="#64748B" stroke-width="1.40" stroke-linecap="butt"/><line x1="884.8" y1="146.5" x2="948.3" y2="146.5" stroke="#64748B" stroke-width="1.40" stroke-linecap="butt"/><line x1="911.2" y1="146.5" x2="911.2" y2="113.5" stroke="#64748B" stroke-width="1.40" stroke-linecap="butt"/>
+    <!-- Real Structural & Exterior Walls (animated draw-in) -->
+    <line class="wall-draw" style="animation-delay:0.00s" pathLength="1" x1="882.3" y1="257.0" x2="1035.8" y2="257.0" stroke="#E2E8F0" stroke-width="4.21" stroke-linecap="butt"/><line class="wall-draw" style="animation-delay:0.06s" pathLength="1" x1="1033.3" y1="259.5" x2="1033.3" y2="111.0" stroke="#E2E8F0" stroke-width="4.21" stroke-linecap="butt"/><line class="wall-draw" style="animation-delay:0.12s" pathLength="1" x1="882.3" y1="113.5" x2="1035.8" y2="113.5" stroke="#E2E8F0" stroke-width="4.21" stroke-linecap="butt"/><line class="wall-draw" style="animation-delay:0.18s" pathLength="1" x1="884.8" y1="259.5" x2="884.8" y2="111.0" stroke="#E2E8F0" stroke-width="4.21" stroke-linecap="butt"/><line class="wall-draw" style="animation-delay:0.24s" pathLength="1" x1="948.3" y1="257.0" x2="948.3" y2="113.5" stroke="#F59E0B" stroke-width="2.81" stroke-linecap="butt"/><line class="wall-draw" style="animation-delay:0.30s" pathLength="1" x1="948.3" y1="172.0" x2="1033.3" y2="172.0" stroke="#F59E0B" stroke-width="2.81" stroke-linecap="butt"/><line class="wall-draw" style="animation-delay:0.36s" pathLength="1" x1="924.4" y1="257.0" x2="924.4" y2="169.6" stroke="#64748B" stroke-width="1.40" stroke-linecap="butt"/><line class="wall-draw" style="animation-delay:0.42s" pathLength="1" x1="884.8" y1="169.6" x2="925.2" y2="169.6" stroke="#64748B" stroke-width="1.40" stroke-linecap="butt"/><line class="wall-draw" style="animation-delay:0.48s" pathLength="1" x1="924.4" y1="219.1" x2="948.3" y2="219.1" stroke="#64748B" stroke-width="1.40" stroke-linecap="butt"/><line class="wall-draw" style="animation-delay:0.54s" pathLength="1" x1="884.8" y1="146.5" x2="948.3" y2="146.5" stroke="#64748B" stroke-width="1.40" stroke-linecap="butt"/><line class="wall-draw" style="animation-delay:0.60s" pathLength="1" x1="911.2" y1="146.5" x2="911.2" y2="113.5" stroke="#64748B" stroke-width="1.40" stroke-linecap="butt"/>
 
-    <!-- Dimension Line: 18,000 mm (Bottom) -->
-    <g stroke="#38BDF8" stroke-opacity="0.65" stroke-width="0.8">
-      <line x1="846.0" y1="322" x2="1143.0" y2="322"/>
-      <line x1="846.0" y1="315" x2="846.0" y2="327"/>
-      <line x1="1143.0" y1="315" x2="1143.0" y2="327"/>
+    <!-- Animated Blueprint Verification Scanner Sweep (clipped to parcel) -->
+    <g clip-path="url(#parcelClip)">
+      <rect x="846.0" y="25.5" width="297.0" height="36" fill="url(#scanGrad)">
+        <animate attributeName="y" values="25.5;309.0;25.5" dur="7s" repeatCount="indefinite"/>
+      </rect>
+      <line x1="846.0" x2="1143.0" y1="61.5" y2="61.5" stroke="#7DD3FC" stroke-opacity="0.8" stroke-width="1">
+        <animate attributeName="y1" values="61.5;309.0;61.5" dur="7s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="61.5;309.0;61.5" dur="7s" repeatCount="indefinite"/>
+      </line>
     </g>
-    <rect x="960.5" y="314" width="68" height="15" rx="2" fill="#08111F"/>
-    <text x="994.5" y="325" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#7DD3FC" text-anchor="middle">18,000 mm</text>
 
-    <!-- Dimension Line: 15,000 mm (Right) -->
-    <g stroke="#38BDF8" stroke-opacity="0.65" stroke-width="0.8">
+    <!-- Dimension Line: 18,000 mm -->
+    <g stroke="#38BDF8" stroke-opacity="0.7" stroke-width="0.8">
+      <line x1="846.0" y1="324" x2="1143.0" y2="324"/>
+      <line x1="846.0" y1="317" x2="846.0" y2="329"/>
+      <line x1="1143.0" y1="317" x2="1143.0" y2="329"/>
+    </g>
+    <rect x="960.5" y="316" width="68" height="15" rx="2" fill="#07101D"/>
+    <text x="994.5" y="327" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#7DD3FC" text-anchor="middle">18,000 mm</text>
+
+    <!-- Dimension Line: 15,000 mm -->
+    <g stroke="#38BDF8" stroke-opacity="0.7" stroke-width="0.8">
       <line x1="1160" y1="309.0" x2="1160" y2="61.5"/>
       <line x1="1153" y1="309.0" x2="1166" y2="309.0"/>
       <line x1="1153" y1="61.5" x2="1166" y2="61.5"/>
     </g>
     <text x="1174" y="185.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#7DD3FC" text-anchor="middle" transform="rotate(-90 1174 185.2)">15,000 mm</text>
 
-    <!-- North Arrow -->
+    <!-- North Arrow with gentle oscillating calibration needle -->
     <g transform="translate(1204, 100)">
-      <circle cx="0" cy="0" r="14" fill="#08111F" stroke="#F59E0B" stroke-opacity="0.8" stroke-width="1"/>
-      <polygon points="0,-10 4.5,6 0,2.5 -4.5,6" fill="#F59E0B"/>
+      <circle cx="0" cy="0" r="14" fill="#07101D" stroke="#F59E0B" stroke-opacity="0.85" stroke-width="1"/>
+      <g>
+        <polygon points="0,-10 4.5,6 0,2.5 -4.5,6" fill="#F59E0B"/>
+        <animateTransform attributeName="transform" type="rotate" values="-4;4;-4" dur="6s" repeatCount="indefinite"/>
+      </g>
       <text x="0" y="-18" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="bold" fill="#FDE68A" text-anchor="middle">N</text>
     </g>
 
     <!-- Legend micro-row -->
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" fill="#94A3B8">
-      <line x1="818" y1="341" x2="834" y2="341" stroke="#E2E8F0" stroke-width="2.5"/>
-      <text x="839" y="344">EXT 300</text>
-      <line x1="888" y1="341" x2="904" y2="341" stroke="#F59E0B" stroke-width="2.5"/>
-      <text x="909" y="344">LOAD-BEARING 200</text>
-      <line x1="1008" y1="341" x2="1024" y2="341" stroke="#64748B" stroke-width="1.5"/>
-      <text x="1029" y="344">PARTITION 100</text>
+      <line x1="818" y1="346" x2="834" y2="346" stroke="#E2E8F0" stroke-width="2.5"/>
+      <text x="839" y="349">EXT 300</text>
+      <line x1="888" y1="346" x2="904" y2="346" stroke="#F59E0B" stroke-width="2.5"/>
+      <text x="909" y="349">LOAD-BEARING 200</text>
+      <line x1="1008" y1="346" x2="1024" y2="346" stroke="#64748B" stroke-width="1.5"/>
+      <text x="1029" y="349">PARTITION 100</text>
     </g>
   </g>
 </svg>
