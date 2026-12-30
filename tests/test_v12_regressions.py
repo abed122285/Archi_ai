@@ -67,8 +67,19 @@ def test_bug003_svg_no_square_caps_and_level_scoped_markers() -> None:
     gf_markers = svg_gf.count('text-anchor="middle">!</text>')
     f1_svg = render_plan_svg(plan, level_id="lvl_f1", report=report)
     f1_markers = f1_svg.count('text-anchor="middle">!</text>')
-    assert f1_markers >= 3
-    assert gf_markers != f1_markers
+    expected_gf = sum(
+        1 for f in report.findings
+        if f.level_id == "lvl_gf" and f.coordinates_mm and f.severity.value in ("FAIL", "WARNING")
+    )
+    expected_f1 = sum(
+        1 for f in report.findings
+        if f.level_id == "lvl_f1" and f.coordinates_mm and f.severity.value in ("FAIL", "WARNING")
+    )
+    assert gf_markers == expected_gf
+    assert f1_markers == expected_f1
+    # GF has the red FAIL marker (console blocking archway); F1 must have zero red FAIL markers
+    assert "#D32F2F" in svg_gf
+    assert "#D32F2F" not in f1_svg
 
 
 def test_bug004_dxf_uses_truetype_and_ascii_title(tmp_path: Path) -> None:

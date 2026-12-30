@@ -116,9 +116,10 @@ Real geometry produced by the **V1.2 Round 2** run (`reports/v1.2/villa-001-r2/`
 | Component | Status | Evidence / Caveat |
 | --- | :---: | --- |
 | Core V1.0 (`5` skills, `5` rules, `6` agents, `4` hooks) | `PASS` | `check_customizations.py` passes (`errors=0`) |
-| Deterministic Validator (`JSON Schema` + `Shapely`) | `PASS` | `23/23 pytest` passing · `5/5` scenario evals passing |
-| Villa 001 Independent Critique | `WARNING` | `27/50 → 35/50`; Round 3 polish items documented |
-| DXF Export (`ezdxf` R2018 `AC1032`) | `WARNING` | `audit_errors=0`, `arial.ttf`; **`BUG-005`** hinge-side parity logged for V1.3 |
+| Deterministic Validator (`JSON Schema` + `Shapely`) | `PASS` | `28/28 pytest` passing · `5/5` evals · `GAP-001..005` active |
+| Villa 001 Independent Critique | `WARNING` | `27/50 → 35/50` (`reports/v1.2/`); R3 architectural polish pending |
+| DXF Export (`ezdxf` R2018 `AC1032`) | `PASS` | `audit_errors=0`, `arial.ttf`, `BUG-005` hinge-side + `SLIDING_DOOR_UNIT` fixed |
+| SVG Preview (`render_svg.py`) | `PASS` | Closed wall polygons, level-filtered markers, zero tight-room pill overlaps |
 | DWG MCP Read/Analysis Layer (`integrations/dwg-mcp/`) | `PASS` / `FAIL` | Reads `.dwg` & `AC1015` `.dxf`; R2010/R2018 `.dxf` truncated in LibreDWG |
 | Fresh-session custom-agent boot (`BUG-001`) | `NOT_CHECKED` | Static fix verified; re-test in a new Antigravity conversation |
 | Native `.dwg` saving & AutoCAD GUI inspection | `NOT_CHECKED` | `ezdxf` exports DXF only; AutoCAD unavailable in CI/VM |
@@ -224,8 +225,9 @@ Archi_ai/
 
 ## Roadmap
 
-- **V1.3 (Next):** Fix **`BUG-005`** in `src/archi_ai/dxf_export.py` (`swing.hinge_side == "end"` + `sliding_door` block), add **`GAP-004`** (3D stair landing/window clash check), re-verify **`BUG-001`** live in a fresh Antigravity session, and bump CI actions to Node.js 24.
-- **V1.4+ (Specialized Expertise):** Staircase Design · Facade Design · Construction Details · Operational SketchUp Ruby Exporter · Verified Algerian Regulatory Expansions.
+- **V1.3 — Engineering Reliability (`DONE`, except fresh-session `BUG-001` check):** Fixed `BUG-005` (`dxf_export.py` hinge-side + `SLIDING_DOOR_UNIT`), added `GAP-004` (3D stair mid-landing/window clash) and `GAP-005` (sliding/pocket door structural & run checks), resolved tight-room SVG pill overlaps, upgraded CI to Node.js 24 (`checkout@v7`, `setup-uv@v10`).
+- **V1.4 — Sketch-to-Architecture (`NEXT`):** Hand sketch / PDF intake with mandatory scale calibration (unknown dimensions stay `NOT_CHECKED` until calibrated), parti-preserving alternatives, `.plan.json` → DXF, tested on a real *Atelier d'Architecture* project.
+- **V1.5 — Architectural Intelligence:** Elevations, Sections, Staircase & Construction Details, Daylight/Ventilation workflows, operational SketchUp Ruby exporter, and expanded verified Algerian regulatory rulepacks.
 
 ---
 

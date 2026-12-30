@@ -2,6 +2,18 @@
 
 All notable milestones of **ARCHI_AI** are recorded here with honest status reporting.
 
+## [V1.3] — 2026-12-30
+
+### Fixed
+- **`BUG-005` (DXF Exporter):** `src/archi_ai/dxf_export.py` now honors `swing.hinge_side` (`start`, `end`, `double`), shifts hinges to the inward wall face matching `validator.py`, mirrors end-hinged leaves (`xscale = -width`), emits dual leaves for `double_door`, renders `archway` with `DASHED` linetype, and adds a dedicated `SLIDING_DOOR_UNIT` block for `sliding_door`.
+- **SVG Tight-Room Labels:** `src/archi_ai/svg_renderer.py` now scales/wraps long room names in narrow rooms, applies a deterministic 2D vertical pill de-overlap pass (resolving the `Guest WC` / `Laundry / Utility` `258 px²` overlap), and offsets `STAIR (NR)` clear of the `Stairwell` room pill.
+
+### Added
+- **`GAP-004` (`stair_window_clash`):** `src/archi_ai/validator.py` flags `WARNING` when any window touching a full-storey stair shaft (`risers >= 14`) intersects the inferred mid-landing RC slab elevation band (`z_mid - 200 .. z_mid`). Caught `st_main:op_win_stair_gf_s` on Villa 001 R2 and `st_main:op_win_stair_gf_e` on Villa 001 V1.1.
+- **`GAP-005` (`structural_pocket_door`):** Warns when a `sliding_door` is hosted inside a `load_bearing`/`shear`/`exterior`/`retaining` wall or lacks leaf retraction run on both sides along a partition wall.
+- Regression suite `tests/test_v13_regressions.py` (`5` new tests; **`28/28 pytest` passing**) and tightened `test_bug003_svg_no_square_caps_and_level_scoped_markers` to assert exact per-level counts and severity colors.
+- Upgraded `.github/workflows/ci.yml` to `actions/checkout@v7` and `astral-sh/setup-uv@v10` (native Node.js 24).
+
 ## [V1.2] — 2026-12-30
 
 ### Fixed

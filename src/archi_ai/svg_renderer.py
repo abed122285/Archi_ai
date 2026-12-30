@@ -141,7 +141,8 @@ def render_plan_svg(
         )
         sxs = [p[0] for p in st["polygon_mm"]]
         sys_ = [p[1] for p in st["polygon_mm"]]
-        scx, scy = (min(sxs) + max(sxs)) / 2, (min(sys_) + max(sys_)) / 2
+        scx = (min(sxs) + max(sxs)) / 2
+        scy = min(sys_) + (max(sys_) - min(sys_)) * 0.20
         lines.append(f'<text x="{tx(scx):.1f}" y="{ty(scy):.1f}" font-size="9" fill="#263238" text-anchor="middle">STAIR ({st["risers"]}R)</text>')
 
     # Walls (closed rectangles matching DXF geometry — avoids square-cap corner ears)
@@ -192,7 +193,8 @@ def render_plan_svg(
                     'stroke="#D84315" stroke-width="1"/>'
                 )
 
-    # Room labels + net areas (with semi-opaque pill for legibility over furniture/stairs)
+    # Room labels + net areas (width-aware wrapping + deterministic 2D pill de-overlap)
+    label_boxes: list[dict[str, Any]] = []
     for rm in plan["rooms"]:
         if rm["level_id"] != lvl_id:
             continue
@@ -200,15 +202,93 @@ def render_plan_svg(
         if poly is None:
             continue
         c = poly.centroid
+        bminx, bminy, bmaxx, bmaxy = poly.bounds
+        rw_px = (bmaxx - bminx) * px_per_mm
+        rh_px = (bmaxy - bminy) * px_per_mm
         area_m2 = mm2_to_m2(poly.area)
-        rname = html.escape(rm["name"])
-        pill_w = max(72.0, len(rname) * 6.4 + 14.0)
+        raw_name = rm["name"]
+
+        # Choose font size & optional 2-line wrap to fit inside narrow rooms
+        if rw_px < 76:
+            fsize = 8.2
+            char_w = 4.6
+        elif rw_px < 110:
+            fsize = 9.0
+            char_w = 5.2
+        else:
+            fsize = 11.0
+            char_w = 6.3
+
+        max_chars = max(6, int((rw_px - 10) / char_w))
+        if len(raw_name) > max_chars and (" " in raw_name or "/" in raw_name):
+            parts = raw_name.replace("/", "/ ").split()
+            line1, line2 = "", ""
+            for token in parts:
+                if not line1 or len(line1) + 1 + len(token) <= max_chars:
+                    line1 = f"{line1} {token}".strip()
+                else:
+                    line2 = f"{line2} {token}".strip()
+            name_lines = [line1, line2] if line2 else [line1]
+        else:
+            name_lines = [raw_name]
+
+        longest = max(len(s) for s in name_lines)
+        pill_w = max(50.0, min(max(rw_px - 6.0, 50.0), max(longest * char_w, 42.0) + 10.0))
+        if longest * char_w + 10.0 > pill_w:
+            pill_w = longest * char_w + 8.0
+        line_step = fsize + 2.0
+        pill_h = len(name_lines) * line_step + 14.0
+        cx_px, cy_px = tx(c.x), ty(c.y)
+        label_boxes.append({
+            "name_lines": name_lines,
+            "area_text": f"{area_m2:.2f} m²",
+            "fsize": fsize,
+            "line_step": line_step,
+            "cx": cx_px,
+            "cy": cy_px,
+            "w": pill_w,
+            "h": pill_h,
+            "min_cy": ty(bmaxy) + pill_h / 2.0 + 3.0 if rh_px > pill_h + 8.0 else cy_px - 12.0,
+            "max_cy": ty(bminy) - pill_h / 2.0 - 3.0 if rh_px > pill_h + 8.0 else cy_px + 12.0,
+        })
+
+    # De-overlap colliding room label pills deterministically (small vertical nudges)
+    for _ in range(4):
+        moved = False
+        for i in range(len(label_boxes)):
+            a = label_boxes[i]
+            for j in range(i + 1, len(label_boxes)):
+                b = label_boxes[j]
+                dx = abs(a["cx"] - b["cx"])
+                dy = abs(a["cy"] - b["cy"])
+                min_dx = (a["w"] + b["w"]) / 2.0 + 2.0
+                min_dy = (a["h"] + b["h"]) / 2.0 + 2.0
+                if dx < min_dx and dy < min_dy:
+                    shift = (min_dy - dy) / 2.0 + 1.0
+                    if a["cy"] <= b["cy"]:
+                        a["cy"] = max(a["min_cy"], a["cy"] - shift)
+                        b["cy"] = min(b["max_cy"], b["cy"] + shift)
+                    else:
+                        a["cy"] = min(a["max_cy"], a["cy"] + shift)
+                        b["cy"] = max(b["min_cy"], b["cy"] - shift)
+                    moved = True
+        if not moved:
+            break
+
+    for box in label_boxes:
+        cx_px, cy_px = box["cx"], box["cy"]
+        pw, ph = box["w"], box["h"]
+        fsize = box["fsize"]
+        lstep = box["line_step"]
         lines.append(
-            f'<rect x="{tx(c.x) - pill_w / 2:.1f}" y="{ty(c.y) - 16:.1f}" '
-            f'width="{pill_w:.1f}" height="30" rx="4" fill="#FFFFFF" fill-opacity="0.82"/>'
+            f'<rect x="{cx_px - pw / 2:.1f}" y="{cy_px - ph / 2:.1f}" '
+            f'width="{pw:.1f}" height="{ph:.1f}" rx="4" fill="#FFFFFF" fill-opacity="0.86" stroke="#CFD8DC" stroke-width="0.4"/>'
         )
-        lines.append(f'<text x="{tx(c.x):.1f}" y="{ty(c.y) - 4:.1f}" font-size="11" font-weight="bold" fill="#263238" text-anchor="middle">{rname}</text>')
-        lines.append(f'<text x="{tx(c.x):.1f}" y="{ty(c.y) + 10:.1f}" font-size="10" fill="#455A64" text-anchor="middle">{area_m2:.2f} m²</text>')
+        y_cursor = cy_px - ph / 2 + fsize + 2.0
+        for s in box["name_lines"]:
+            lines.append(f'<text x="{cx_px:.1f}" y="{y_cursor:.1f}" font-size="{fsize:.1f}" font-weight="bold" fill="#263238" text-anchor="middle">{html.escape(s)}</text>')
+            y_cursor += lstep
+        lines.append(f'<text x="{cx_px:.1f}" y="{y_cursor - 1.0:.1f}" font-size="{max(7.8, fsize - 1.2):.1f}" fill="#455A64" text-anchor="middle">{box["area_text"]}</text>')
 
     # Dimension lines (overall site width & height)
     dim_y = ty(min_y) + 28

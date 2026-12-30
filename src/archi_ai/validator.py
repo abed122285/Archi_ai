@@ -289,8 +289,8 @@ class PlanValidator:
         # 8. Furniture containment & overlaps
         self._check_objects(plan["objects"], levels, rooms, room_polys, obj_polys)
 
-        # 9. Stairs consistency & landing clearance (GAP-002)
-        self._check_stairs(plan.get("stairs", []), levels, rooms, room_polys)
+        # 9. Stairs consistency, landing clearance (GAP-002), & 3D mid-landing window clash (GAP-004)
+        self._check_stairs(plan.get("stairs", []), levels, rooms, room_polys, plan["openings"], walls)
 
         # 9b. Cross-level structural load-path continuity warning (GAP-003)
         self._check_cross_level_wall_continuity(plan["walls"], levels)
@@ -672,6 +672,35 @@ class PlanValidator:
                                 level_id=op["level_id"],
                             )
 
+            # GAP-005: Sliding/pocket door inside structural or exterior wall
+            if op["kind"] == "sliding_door" and wall["wall_type"] in ("load_bearing", "shear", "exterior", "retaining"):
+                self._add(
+                    Status.WARNING,
+                    "structural_pocket_door",
+                    f"{oid}:{wid}",
+                    f"Pocket/sliding door '{oid}' should not recess inside {wall['wall_type']} wall '{wid}' without engineering verification",
+                    f"sliding_door ({op['width_mm']} mm) hosted in {wall['wall_type']} wall '{wid}' ({wall['thickness_mm']} mm)",
+                    "discipline.structural_pocket_door",
+                    f"Switch '{oid}' to a surface-mounted sliding track or hinged door, relocate to a partition wall, or obtain structural engineer lintel/seismic approval (RPA 2024).",
+                    _centroid_mm(seg),
+                    level_id=op["level_id"],
+                )
+            elif op["kind"] == "sliding_door" and wall_len > 0:
+                left_run = op["offset_from_start_mm"]
+                right_run = wall_len - (op["offset_from_start_mm"] + op["width_mm"])
+                if left_run < op["width_mm"] and right_run < op["width_mm"]:
+                    self._add(
+                        Status.WARNING,
+                        "structural_pocket_door",
+                        f"{oid}:{wid}",
+                        f"Host wall '{wid}' should allow >= {op['width_mm']} mm leaf retraction run on one side of '{oid}'",
+                        f"Available runs: start={left_run} mm, end={int(round(right_run))} mm (< {op['width_mm']} mm)",
+                        "ergonomics.sliding_door_pocket_run",
+                        f"Shift '{oid}' or lengthen '{wid}' to fit the retracted door leaf, or use a hinged/bi-fold door.",
+                        _centroid_mm(seg),
+                        level_id=op["level_id"],
+                    )
+
         # Overlapping openings on the same wall
         for wid, ops in openings_by_wall.items():
             ops_sorted = sorted(ops, key=lambda o: o["offset_from_start_mm"])
@@ -778,6 +807,8 @@ class PlanValidator:
         levels: dict[str, dict[str, Any]],
         rooms: dict[str, dict[str, Any]],
         room_polys: dict[str, Polygon],
+        openings_list: list[dict[str, Any]] | None = None,
+        walls: dict[str, dict[str, Any]] | None = None,
     ) -> None:
         for st in stairs_list:
             sid = st["id"]
@@ -812,12 +843,11 @@ class PlanValidator:
                     level_id=st["from_level_id"],
                 )
             # GAP-002: Advisory landing-depth check for full-storey stairs (>= 14 risers)
+            span_poly = st_poly
             if st["risers"] >= 14 and st_poly is not None:
                 flight_treads = max(1, (st["risers"] // 2) - 1)
                 min_u_span = flight_treads * st["tread_depth_mm"] + st["width_mm"]
                 min_arrival_margin = 600  # minimum advisory arrival/departure landing inside stairwell
-                # Measure containing stairwell on from_level (or fallback to stair polygon)
-                span_poly = st_poly
                 for rid, rm in rooms.items():
                     if rm["level_id"] == st["from_level_id"] and rm["type"] == "stairwell" and rid in room_polys:
                         if room_polys[rid].buffer(10.0).intersects(st_poly):
@@ -838,6 +868,39 @@ class PlanValidator:
                         _centroid_mm(st_poly),
                         level_id=st["from_level_id"],
                     )
+
+            # GAP-004: 3D mid-landing slab vs stair-shaft window elevation clash warning
+            if st["risers"] >= 14 and span_poly is not None and openings_list and walls:
+                z_low = min(fl["elevation_mm"], tl["elevation_mm"])
+                z_mid = z_low + delta / 2.0
+                landing_slab_t = 200.0  # conservative advisory RC mid-landing slab thickness
+                band_lo, band_hi = z_mid - landing_slab_t, z_mid
+                for op in openings_list:
+                    if op["kind"] != "window" or op["wall_id"] not in walls:
+                        continue
+                    op_lvl = levels.get(op["level_id"])
+                    if op_lvl is None or op["level_id"] not in (st["from_level_id"], st["to_level_id"]):
+                        continue
+                    wall = walls[op["wall_id"]]
+                    seg, _, _ = _opening_segment_and_swing(op, wall, room_polys)
+                    # Check whether window lies adjacent to the stair shaft (within wall thickness + 50 mm)
+                    tol = float(wall.get("thickness_mm", 0)) / 2.0 + 50.0
+                    if not span_poly.buffer(tol).intersects(seg):
+                        continue
+                    win_lo = float(op_lvl["elevation_mm"] + op["sill_height_mm"])
+                    win_hi = win_lo + float(op["height_mm"])
+                    if win_lo < band_hi and win_hi > band_lo:
+                        self._add(
+                            Status.WARNING,
+                            "stair_window_clash",
+                            f"{sid}:{op['id']}",
+                            f"Window '{op['id']}' glazing should clear mid-landing slab Z=[{int(band_lo)}..{int(band_hi)}] mm (verify in stair section)",
+                            f"Window Z=[{int(win_lo)}..{int(win_hi)}] mm intersects inferred mid-landing slab Z=[{int(band_lo)}..{int(band_hi)}] mm",
+                            "discipline.stair_section_coordination",
+                            f"Raise sill/split window '{op['id']}' around Z={int(z_mid)} mm or provide a full-height mullioned curtain frame decoupled from the landing slab (confirm in section).",
+                            _centroid_mm(seg),
+                            level_id=op["level_id"],
+                        )
 
     def _check_cross_level_wall_continuity(
         self,

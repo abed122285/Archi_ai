@@ -45,6 +45,12 @@ def _ensure_blocks(doc: ezdxf.document.Drawing) -> None:
         blk.add_line((0, -0.5), (1, -0.5), dxfattribs={"layer": "A-WINDOW"})
         blk.add_line((0, 0), (1, 0), dxfattribs={"layer": "A-WINDOW"})
         blk.add_line((0, 0.5), (1, 0.5), dxfattribs={"layer": "A-WINDOW"})
+    if "SLIDING_DOOR_UNIT" not in doc.blocks:
+        blk = doc.blocks.new(name="SLIDING_DOOR_UNIT")
+        blk.add_line((0, -0.5), (1, -0.5), dxfattribs={"layer": "A-DOOR", "linetype": "DASHED"})
+        blk.add_line((0, 0.5), (1, 0.5), dxfattribs={"layer": "A-DOOR", "linetype": "DASHED"})
+        blk.add_line((0, -0.18), (0.55, -0.18), dxfattribs={"layer": "A-DOOR"})
+        blk.add_line((0.45, 0.18), (1, 0.18), dxfattribs={"layer": "A-DOOR"})
 
 
 def export_plan_dxf(
@@ -133,18 +139,22 @@ def export_plan_dxf(
             layer = "A-WALL-INT"
         msp.add_lwpolyline(corners, close=True, dxfattribs={"layer": layer})
 
-    # Openings using reusable DXF blocks
+    # Openings using reusable DXF blocks (BUG-005 fix: honor hinge_side, inner face offset, double & sliding doors)
     for op in plan["openings"]:
         if op["level_id"] != lvl_id or op["wall_id"] not in lvl_walls:
             continue
         wall = lvl_walls[op["wall_id"]]
-        (tx, ty), (_, _), length = _wall_unit_vectors(wall)
+        (tx, ty), (nx, ny), length = _wall_unit_vectors(wall)
         if length == 0:
             continue
         ang_deg = math.degrees(math.atan2(ty, tx))
         seg, sw_poly, side_sign = _opening_segment_and_swing(op, wall, room_polys)
-        p0 = list(seg.coords)[0]
+        _ = sw_poly
+        p0, p1 = list(seg.coords)[0], list(seg.coords)[-1]
         width = float(op["width_mm"])
+        half_t = float(wall["thickness_mm"]) / 2.0
+        ss = 1.0 if (side_sign or 1) >= 0 else -1.0
+        face_off_x, face_off_y = nx * ss * half_t, ny * ss * half_t
         if op["kind"] == "window":
             msp.add_blockref(
                 "WINDOW_UNIT",
@@ -156,20 +166,66 @@ def export_plan_dxf(
                     "rotation": ang_deg,
                 },
             )
-        elif op["kind"] in ("door", "double_door"):
-            yscale = width * (1.0 if (side_sign or 1) >= 0 else -1.0)
+        elif op["kind"] == "sliding_door":
             msp.add_blockref(
-                "DOOR_LEAF_UNIT",
+                "SLIDING_DOOR_UNIT",
                 insert=p0,
                 dxfattribs={
                     "layer": "A-DOOR",
                     "xscale": width,
-                    "yscale": yscale,
+                    "yscale": float(wall["thickness_mm"]),
                     "rotation": ang_deg,
                 },
             )
+        elif op["kind"] in ("door", "double_door"):
+            hinge_side = (op.get("swing") or {}).get("hinge_side", "start")
+            if hinge_side == "double" or op["kind"] == "double_door" and hinge_side not in ("start", "end"):
+                half_w = width / 2.0
+                msp.add_blockref(
+                    "DOOR_LEAF_UNIT",
+                    insert=(p0[0] + face_off_x, p0[1] + face_off_y),
+                    dxfattribs={
+                        "layer": "A-DOOR",
+                        "xscale": half_w,
+                        "yscale": half_w * ss,
+                        "rotation": ang_deg,
+                    },
+                )
+                msp.add_blockref(
+                    "DOOR_LEAF_UNIT",
+                    insert=(p1[0] + face_off_x, p1[1] + face_off_y),
+                    dxfattribs={
+                        "layer": "A-DOOR",
+                        "xscale": -half_w,
+                        "yscale": half_w * ss,
+                        "rotation": ang_deg,
+                    },
+                )
+            elif hinge_side == "end":
+                msp.add_blockref(
+                    "DOOR_LEAF_UNIT",
+                    insert=(p1[0] + face_off_x, p1[1] + face_off_y),
+                    dxfattribs={
+                        "layer": "A-DOOR",
+                        "xscale": -width,
+                        "yscale": width * ss,
+                        "rotation": ang_deg,
+                    },
+                )
+            else:
+                msp.add_blockref(
+                    "DOOR_LEAF_UNIT",
+                    insert=(p0[0] + face_off_x, p0[1] + face_off_y),
+                    dxfattribs={
+                        "layer": "A-DOOR",
+                        "xscale": width,
+                        "yscale": width * ss,
+                        "rotation": ang_deg,
+                    },
+                )
+        elif op["kind"] == "archway":
+            msp.add_line(p0, p1, dxfattribs={"layer": "A-DOOR", "linetype": "DASHED"})
         else:
-            p1 = list(seg.coords)[-1]
             msp.add_line(p0, p1, dxfattribs={"layer": "A-DOOR"})
 
     # Objects / furniture
