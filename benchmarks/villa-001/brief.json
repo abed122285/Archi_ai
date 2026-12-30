@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "villa_001",
+  "client_summary": "Benchmark R+1 private family villa on 18m x 15m plot, South street frontage, separated guest reception and private sleeping floor.",
+  "typology": "villa",
+  "program_type": "private_villa",
+  "jurisdiction": "DZ",
+  "floors_target": 2,
+  "occupants": null,
+  "budget_note": null,
+  "spaces": [
+    { "id": "rm_salon", "name": "Guest Salon", "type": "guest_salon", "zone": "public", "count": 1, "target_area_m2": 24.0, "min_width_mm": 4000, "preferred_level": 0, "requires_daylight": true, "priority": "hard", "source": "client_stated" },
+    { "id": "rm_foyer", "name": "Entry Foyer", "type": "entry_foyer", "zone": "circulation", "count": 1, "target_area_m2": null, "min_width_mm": null, "preferred_level": 0, "requires_daylight": false, "priority": "hard", "source": "client_stated" },
+    { "id": "rm_kitchen", "name": "Kitchen", "type": "kitchen", "zone": "service", "count": 1, "target_area_m2": 16.0, "min_width_mm": 3000, "preferred_level": 0, "requires_daylight": true, "priority": "hard", "source": "client_stated" },
+    { "id": "rm_guest_wc", "name": "Guest WC", "type": "wc", "zone": "service", "count": 1, "target_area_m2": null, "min_width_mm": null, "preferred_level": 0, "requires_daylight": false, "priority": "hard", "source": "client_stated" },
+    { "id": "rm_master", "name": "Master Bedroom", "type": "master_bedroom", "zone": "private", "count": 1, "target_area_m2": 20.0, "min_width_mm": 3600, "preferred_level": 1, "requires_daylight": true, "priority": "hard", "source": "client_stated" },
+    { "id": "rm_bed2", "name": "Bedroom 2", "type": "bedroom", "zone": "private", "count": 1, "target_area_m2": 14.0, "min_width_mm": 3000, "preferred_level": 1, "requires_daylight": true, "priority": "hard", "source": "client_stated" },
+    { "id": "rm_bath_f1", "name": "Family Bath", "type": "bathroom", "zone": "service", "count": 1, "target_area_m2": null, "min_width_mm": null, "preferred_level": 1, "requires_daylight": false, "priority": "hard", "source": "client_stated" }
+  ],
+  "adjacencies": [
+    { "from_id": "rm_salon", "to_id": "rm_master", "relation": "separated", "priority": "hard", "rationale": "Guest reception strictly isolated from upper private sleeping quarters." }
+  ],
+  "missing_inputs": [
+    "Communal POS / PDAU setbacks, prospect, COS, CES, and max ridge height",
+    "Measured topographic survey and soil geotechnical report (RPA 2024 site class)",
+    "Parking / garage requirement confirmation"
+  ]
+}

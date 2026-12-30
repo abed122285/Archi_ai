@@ -1,0 +1,52 @@
+{
+  "archi-session-reminder": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/pre_invocation_reminder.py",
+        "timeout": 5
+      }
+    ]
+  },
+  "archi-dxf-export-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/pre_tool_dxf_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "archi-post-edit-validator": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/post_edit_plan_check.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "archi-stop-reminder": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/stop_validation_gate.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

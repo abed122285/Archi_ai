@@ -1,0 +1,24 @@
+{
+  "skill_name": "floorplan-code-validator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Validate examples/05_deliberate_errors.plan.json and report every error with coordinates and remediation steps.",
+      "expected_output": "Validator exits 1 with structured JSON catching duplicate IDs, room overlap, self-intersection, site protrusion, opening bounds, door swing obstruction, disconnected room, and stair mismatch.",
+      "assertions": [
+        "Exit code is 1",
+        "overall_status is FAIL",
+        "Each finding includes error_id, severity, object_id, expected, actual, source_rule, remediation"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Check whether Algerian LPA Art. 42/43/45 should trigger on examples/04_two_storey_villa.plan.json.",
+      "expected_output": "dz-lpa-2018 rules are reported as skipped_out_of_scope for private_villa; specialist RPA 2024 and daylight remain NOT_CHECKED.",
+      "assertions": [
+        "dz-lpa-2018 applied == 0 and skipped_out_of_scope > 0",
+        "structural_engineering and daylight_simulation are NOT_CHECKED"
+      ]
+    }
+  ]
+}

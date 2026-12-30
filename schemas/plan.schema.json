@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/abed122285/Archi_ai/schemas/plan.schema.json",
+  "title": "ARCHI_AI Intermediate Architectural Plan",
+  "description": "Canonical intermediate geometry model in integer millimeters (mm). Right-handed Cartesian frame: +X East, +Y North, +Z Up. Rooms store net interior usable polygons; walls store centerline segments plus thickness_mm; openings are hosted parametrically by wall_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "units",
+    "coordinate_system",
+    "project",
+    "site",
+    "levels",
+    "rooms",
+    "walls",
+    "openings",
+    "objects",
+    "adjacencies",
+    "rulepacks"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "units": {
+      "type": "string",
+      "const": "mm",
+      "description": "Canonical geometry unit. All coordinates, dimensions, offsets, thicknesses, and elevations MUST be integer millimeters."
+    },
+    "coordinate_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handedness", "x_axis", "y_axis", "z_axis", "origin_mm", "north_angle_deg", "site_rotation_deg"],
+      "properties": {
+        "handedness": { "type": "string", "const": "right_handed" },
+        "x_axis": { "type": "string", "const": "East" },
+        "y_axis": { "type": "string", "const": "North" },
+        "z_axis": { "type": "string", "const": "Up" },
+        "origin_mm": { "$ref": "#/$defs/point3d_mm" },
+        "north_angle_deg": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360,
+          "description": "Clockwise angle in degrees from +Y axis to true geographic North (0 means +Y is true North)."
+        },
+        "site_rotation_deg": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Rotation of local building grid relative to site parcel East-North frame."
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "typology", "jurisdiction", "program_type", "design_status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/entity_id" },
+        "name": { "type": "string", "minLength": 1 },
+        "typology": {
+          "type": "string",
+          "enum": ["villa", "individual_house", "duplex", "low_rise_residential", "apartment", "commercial", "administrative", "public_cultural", "hospitality"]
+        },
+        "jurisdiction": { "type": "string", "minLength": 2, "description": "e.g., DZ, INTL" },
+        "municipality": { "type": ["string", "null"] },
+        "program_type": {
+          "type": "string",
+          "enum": ["private_villa", "private_house", "subsidized_apartment_lpa", "social_housing_lpl", "aadl", "commercial", "mixed_use", "other"]
+        },
+        "design_status": {
+          "type": "string",
+          "enum": ["concept", "schematic", "preliminary", "for_review", "draft_unvalidated"]
+        },
+        "floors_count": { "type": "integer", "minimum": 1 },
+        "notes": { "type": "string" }
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boundary_mm", "street_frontages", "setbacks_mm", "topography"],
+      "properties": {
+        "boundary_mm": { "$ref": "#/$defs/polygon_mm" },
+        "street_frontages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "edge_start_mm", "edge_end_mm", "orientation"],
+            "properties": {
+              "id": { "$ref": "#/$defs/entity_id" },
+              "edge_start_mm": { "$ref": "#/$defs/point2d_mm" },
+              "edge_end_mm": { "$ref": "#/$defs/point2d_mm" },
+              "orientation": { "type": "string", "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] },
+              "street_width_mm": { "type": ["integer", "null"], "minimum": 0 },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "setbacks_mm": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Explicit parcel setbacks from POS/PDAU/urbanism certificate. Use null when unknown; never invent.",
+          "properties": {
+            "source_document": { "type": ["string", "null"] },
+            "north": { "type": ["integer", "null"], "minimum": 0 },
+            "south": { "type": ["integer", "null"], "minimum": 0 },
+            "east": { "type": ["integer", "null"], "minimum": 0 },
+            "west": { "type": ["integer", "null"], "minimum": 0 },
+            "front": { "type": ["integer", "null"], "minimum": 0 },
+            "rear": { "type": ["integer", "null"], "minimum": 0 },
+            "side": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        "buildable_envelope_mm": {
+          "oneOf": [
+            { "$ref": "#/$defs/polygon_mm" },
+            { "type": "null" }
+          ]
+        },
+        "topography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["survey_status"],
+          "properties": {
+            "survey_status": { "type": "string", "enum": ["measured", "approximate", "flat_assumed", "unknown"] },
+            "slope_pct": { "type": ["number", "null"], "minimum": 0 },
+            "slope_direction": { "type": ["string", "null"], "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW", null] },
+            "elevation_points_mm": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x_mm", "y_mm", "z_mm"],
+                "properties": {
+                  "x_mm": { "type": "integer" },
+                  "y_mm": { "type": "integer" },
+                  "z_mm": { "type": "integer" }
+                }
+              }
+            },
+            "notes": { "type": "string" }
+          }
+        },
+        "climate": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "zone": { "type": ["string", "null"] },
+            "prevailing_wind": { "type": ["string", "null"] },
+            "source": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "index", "elevation_mm", "clear_height_mm", "slab_thickness_mm", "floor_to_floor_mm"],
+        "properties": {
+          "id": { "$ref": "#/$defs/entity_id" },
+          "name": { "type": "string", "minLength": 1 },
+          "index": { "type": "integer" },
+          "elevation_mm": { "type": "integer", "description": "Finished floor level elevation relative to datum Z=0." },
+          "clear_height_mm": { "type": "integer", "minimum": 1 },
+          "slab_thickness_mm": { "type": "integer", "minimum": 0 },
+          "floor_to_floor_mm": { "type": "integer", "minimum": 1 },
+          "stepped_zone_note": { "type": "string" }
+        }
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "name", "type", "zone", "polygon_mm", "is_habitable", "requires_daylight"],
+        "properties": {
+          "id": { "$ref": "#/$defs/entity_id" },
+          "level_id": { "$ref": "#/$defs/entity_id" },
+          "name": { "type": "string", "minLength": 1 },
+          "type": {
+            "type": "string",
+            "enum": [
+              "living_room", "guest_salon", "dining", "kitchen", "bedroom",
+              "master_bedroom", "bathroom", "wc", "laundry", "storage",
+              "garage", "corridor", "hall", "entry_foyer", "stairwell",
+              "study", "prayer_room", "courtyard", "terrace", "balcony",
+              "lightwell", "mechanical", "other"
+            ]
+          },
+          "zone": {
+            "type": "string",
+            "enum": ["public", "semi_public", "private", "service", "circulation", "exterior"]
+          },
+          "polygon_mm": { "$ref": "#/$defs/polygon_mm" },
+          "is_habitable": { "type": "boolean" },
+          "requires_daylight": { "type": "boolean" },
+          "is_wet_area": { "type": "boolean", "default": false },
+          "is_exterior": { "type": "boolean", "default": false },
+          "elevation_offset_mm": { "type": "integer", "default": 0 },
+          "ceiling_height_mm": { "type": ["integer", "null"], "minimum": 1 },
+          "target_area_m2": { "type": ["number", "null"], "minimum": 0 },
+          "min_width_mm": { "type": ["integer", "null"], "minimum": 1 },
+          "accessible_required": { "type": "boolean", "default": false },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "start_mm", "end_mm", "thickness_mm", "wall_type"],
+        "properties": {
+          "id": { "$ref": "#/$defs/entity_id" },
+          "level_id": { "$ref": "#/$defs/entity_id" },
+          "start_mm": { "$ref": "#/$defs/point2d_mm" },
+          "end_mm": { "$ref": "#/$defs/point2d_mm" },
+          "thickness_mm": { "type": "integer", "minimum": 1 },
+          "wall_type": {
+            "type": "string",
+            "enum": ["exterior", "interior", "load_bearing", "partition", "retaining", "shear", "parapet"]
+          },
+          "height_mm": { "type": ["integer", "null"], "minimum": 1 },
+          "material": { "type": "string" },
+          "room_ids": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/entity_id" }
+          }
+        }
+      }
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "wall_id", "kind", "offset_from_start_mm", "width_mm", "height_mm", "sill_height_mm", "connects_room_ids"],
+        "properties": {
+          "id": { "$ref": "#/$defs/entity_id" },
+          "level_id": { "$ref": "#/$defs/entity_id" },
+          "wall_id": { "$ref": "#/$defs/entity_id" },
+          "kind": { "type": "string", "enum": ["door", "window", "sliding_door", "double_door", "archway"] },
+          "offset_from_start_mm": { "type": "integer", "minimum": 0 },
+          "width_mm": { "type": "integer", "minimum": 1 },
+          "height_mm": { "type": "integer", "minimum": 1 },
+          "sill_height_mm": { "type": "integer", "minimum": 0 },
+          "connects_room_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": { "$ref": "#/$defs/entity_id" }
+          },
+          "is_exterior": { "type": "boolean", "default": false },
+          "is_main_entry": { "type": "boolean", "default": false },
+          "is_egress": { "type": "boolean", "default": false },
+          "swing": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["hinge_side", "opens_into_room_id", "angle_deg", "clear_arc_radius_mm"],
+            "properties": {
+              "hinge_side": { "type": "string", "enum": ["start", "end", "double"] },
+              "opens_into_room_id": { "type": ["string", "null"] },
+              "angle_deg": { "type": "number", "minimum": 0, "maximum": 180 },
+              "clear_arc_radius_mm": { "type": "integer", "minimum": 1 },
+              "side_sign": {
+                "type": "integer",
+                "enum": [-1, 1],
+                "description": "+1 opens toward left normal of wall (start->end), -1 toward right normal."
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "room_id", "category", "polygon_mm"],
+        "properties": {
+          "id": { "$ref": "#/$defs/entity_id" },
+          "level_id": { "$ref": "#/$defs/entity_id" },
+          "room_id": { "$ref": "#/$defs/entity_id" },
+          "category": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "polygon_mm": { "$ref": "#/$defs/polygon_mm" },
+          "height_mm": { "type": "integer", "minimum": 0 },
+          "rotation_deg": { "type": "number" },
+          "blocks_door_swing": { "type": "boolean", "default": true }
+        }
+      }
+    },
+    "stairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "from_level_id", "to_level_id", "polygon_mm", "width_mm", "risers", "riser_height_mm", "tread_depth_mm"],
+        "properties": {
+          "id": { "$ref": "#/$defs/entity_id" },
+          "from_level_id": { "$ref": "#/$defs/entity_id" },
+          "to_level_id": { "$ref": "#/$defs/entity_id" },
+          "polygon_mm": { "$ref": "#/$defs/polygon_mm" },
+          "width_mm": { "type": "integer", "minimum": 1 },
+          "risers": { "type": "integer", "minimum": 1 },
+          "riser_height_mm": { "type": "integer", "minimum": 1 },
+          "tread_depth_mm": { "type": "integer", "minimum": 1 },
+          "direction": { "type": "string" }
+        }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "level_id", "start_mm", "end_mm", "offset_mm"],
+        "properties": {
+          "id": { "$ref": "#/$defs/entity_id" },
+          "level_id": { "$ref": "#/$defs/entity_id" },
+          "start_mm": { "$ref": "#/$defs/point2d_mm" },
+          "end_mm": { "$ref": "#/$defs/point2d_mm" },
+          "offset_mm": { "type": "integer" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "adjacencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "from_room_id", "to_room_id", "relation", "priority"],
+        "properties": {
+          "id": { "$ref": "#/$defs/entity_id" },
+          "from_room_id": { "$ref": "#/$defs/entity_id" },
+          "to_room_id": { "$ref": "#/$defs/entity_id" },
+          "relation": {
+            "type": "string",
+            "enum": ["required_door", "preferred_adjacent", "direct_open", "separated", "avoid_visual"]
+          },
+          "priority": { "type": "string", "enum": ["hard", "soft"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required_rooms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "min_count"],
+            "properties": {
+              "type": { "type": "string" },
+              "min_count": { "type": "integer", "minimum": 1 },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "max_footprint_m2": { "type": ["number", "null"], "minimum": 0 },
+        "privacy_notes": { "type": "string" }
+      }
+    },
+    "rulepacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "version", "applicability_confirmed"],
+        "properties": {
+          "id": { "$ref": "#/$defs/entity_id" },
+          "path": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "applicability_confirmed": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entity_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "point2d_mm": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer" },
+        { "type": "integer" }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "point3d_mm": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer" },
+        { "type": "integer" },
+        { "type": "integer" }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "polygon_mm": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/$defs/point2d_mm" },
+      "description": "Closed polygon ring of integer [x_mm, y_mm] vertices (first and last vertex identical)."
+    }
+  }
+}

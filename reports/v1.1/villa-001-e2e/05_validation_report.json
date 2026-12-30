@@ -1,0 +1,300 @@
+{
+  "plan_path": "reports/v1.1/villa-001-e2e/04_villa_01_candidate.plan.json",
+  "schema_version": "1.0.0",
+  "project_id": "villa_001_e2e",
+  "overall_status": "NOT_CHECKED",
+  "compliance_status": "GEOMETRY_VALID_WITH_UNCHECKED",
+  "summary": {
+    "PASS": 11,
+    "FAIL": 0,
+    "WARNING": 1,
+    "NOT_CHECKED": 8
+  },
+  "metrics": {
+    "site_area_m2": 270.0,
+    "total_net_interior_area_m2": 129.83,
+    "total_habitable_area_m2": 58.35,
+    "circulation_area_m2": 45.4,
+    "circulation_to_habitable_pct": 77.81,
+    "area_by_level_m2": {
+      "lvl_gf": 71.54,
+      "lvl_f1": 58.29
+    },
+    "room_areas_m2": {
+      "rm_salon": 24.0,
+      "rm_kitchen": 16.0,
+      "rm_foyer": 7.6,
+      "rm_hall_gf": 9.3,
+      "rm_stair_gf": 9.6,
+      "rm_wc_gf": 5.04,
+      "rm_master": 20.0,
+      "rm_bed2": 14.35,
+      "rm_hall_f1": 9.3,
+      "rm_stair_f1": 9.6,
+      "rm_bath_f1": 5.04
+    }
+  },
+  "rulepack_summary": [
+    {
+      "id": "dz-lpa-2018",
+      "version": "1.0.0",
+      "applicability_confirmed": false,
+      "status": "OUT_OF_SCOPE",
+      "applied": 0,
+      "skipped_out_of_scope": 4,
+      "not_checked": 0
+    },
+    {
+      "id": "dz-rpa-2024-ref",
+      "version": "1.0.0",
+      "applicability_confirmed": true,
+      "status": "CHECKED",
+      "applied": 0,
+      "skipped_out_of_scope": 0,
+      "not_checked": 1
+    },
+    {
+      "id": "dz-urbanism-dtr-index",
+      "version": "1.0.0",
+      "applicability_confirmed": true,
+      "status": "CHECKED",
+      "applied": 0,
+      "skipped_out_of_scope": 0,
+      "not_checked": 2
+    },
+    {
+      "id": "intl-ergonomics-advisory",
+      "version": "1.0.0",
+      "applicability_confirmed": true,
+      "status": "CHECKED",
+      "applied": 0,
+      "skipped_out_of_scope": 0,
+      "not_checked": 2
+    }
+  ],
+  "findings": [
+    {
+      "error_id": "NC-0001",
+      "severity": "NOT_CHECKED",
+      "check_name": "setback_compliance",
+      "object_id": "site.setbacks_mm",
+      "coordinates_mm": null,
+      "expected": "Verified POS/PDAU setbacks with source_document and buildable_envelope_mm",
+      "actual": "No verified setback envelope supplied",
+      "source_rule": "dz.urbanism.pos_pdau",
+      "remediation": "Obtain local POS/PDAU or urbanism certificate setbacks and supply site.buildable_envelope_mm."
+    },
+    {
+      "error_id": "WARN-0002",
+      "severity": "WARNING",
+      "check_name": "door_swing_clearance",
+      "object_id": "op_door_wc_gf:op_door_bath_f1",
+      "coordinates_mm": [
+        11539,
+        10489
+      ],
+      "expected": "Door swing arcs should not collide",
+      "actual": "Swing overlap = 0.5 m²",
+      "source_rule": "geometry.door_swing_collision",
+      "remediation": "Flip hinge_side or reposition door 'op_door_wc_gf' or 'op_door_bath_f1' to avoid clash."
+    },
+    {
+      "error_id": "NC-0003",
+      "severity": "NOT_CHECKED",
+      "check_name": "regulatory_rule",
+      "object_id": "RPA2024-STRUCT-ENG",
+      "coordinates_mm": null,
+      "expected": "Règles Parasismiques Algériennes (RPA 2024) (Seismic zoning, structural system, ductility & regularity): All buildings constructed in Algeria subject to seismic classification under RPA 2024.",
+      "actual": "Status=REQUIRES_SPECIALIST_SIMULATION, check_type=manual_or_specialist",
+      "source_rule": "Règles Parasismiques Algériennes (RPA 2024) (Seismic zoning, structural system, ductility & regularity)",
+      "remediation": "Requires civil/structural engineer verification of seismic zone, soil site class, shear wall/frame layout, and dynamic calculation using the official CGS RPA 2024 document."
+    },
+    {
+      "error_id": "NC-0004",
+      "severity": "NOT_CHECKED",
+      "check_name": "regulatory_rule",
+      "object_id": "DZ-POS-SETBACKS",
+      "coordinates_mm": null,
+      "expected": "Communal POS / PDAU & Urbanism Certificate (Parcel setbacks, prospect, COS, CES, max height): Every individual villa, house, or building permit submission in Algeria.",
+      "actual": "Status=NEEDS_LOCAL_POS_INPUT, check_type=local_pos_input_required",
+      "source_rule": "Communal POS / PDAU & Urbanism Certificate (Parcel setbacks, prospect, COS, CES, max height)",
+      "remediation": "Attach the parcel's Certificat d'Urbanisme / POS extract and populate site.setbacks_mm and site.buildable_envelope_mm."
+    },
+    {
+      "error_id": "NC-0005",
+      "severity": "NOT_CHECKED",
+      "check_name": "regulatory_rule",
+      "object_id": "DZ-CNERIB-DTR",
+      "coordinates_mm": null,
+      "expected": "CNERIB Regulatory Technical Documents (DTR) (Thermal, envelope, ventilation & general building guides): Verify applicable official paper/electronic DTR editions for the project climate zone and typology.",
+      "actual": "Status=NEEDS_PRIMARY_VERIFICATION, check_type=simulation_required",
+      "source_rule": "CNERIB Regulatory Technical Documents (DTR) (Thermal, envelope, ventilation & general building guides)",
+      "remediation": "CNERIB distributes official DTR editions; encode exact clauses only after ingesting the primary document text."
+    },
+    {
+      "error_id": "NC-0006",
+      "severity": "NOT_CHECKED",
+      "check_name": "regulatory_rule",
+      "object_id": "INTL-DAYLIGHT-SIM",
+      "coordinates_mm": null,
+      "expected": "International Daylight Performance Reference (Daylight Factor / Solar Access): Advisory note for all habitable spaces.",
+      "actual": "Status=REQUIRES_SPECIALIST_SIMULATION, check_type=simulation_required",
+      "source_rule": "International Daylight Performance Reference (Daylight Factor / Solar Access)",
+      "remediation": "Window existence in 2D JSON does NOT prove daylight factor, glare control, or thermal comfort; run dedicated simulation."
+    },
+    {
+      "error_id": "NC-0007",
+      "severity": "NOT_CHECKED",
+      "check_name": "regulatory_rule",
+      "object_id": "INTL-ERG-CORRIDOR-NOTE",
+      "coordinates_mm": null,
+      "expected": "Ergonomic Reference (Neufert — Advisory Verification Pending) (Single-person / two-person residential corridor clear width): Verify exact corridor clearance against cited edition of Neufert Architects' Data before elevating from advisory note.",
+      "actual": "Status=NEEDS_PRIMARY_VERIFICATION, check_type=min_room_width_mm",
+      "source_rule": "Ergonomic Reference (Neufert — Advisory Verification Pending) (Single-person / two-person residential corridor clear width)",
+      "remediation": "Marked NEEDS_PRIMARY_VERIFICATION intentionally so projects must confirm target comfort width against client/accessibility brief."
+    },
+    {
+      "error_id": "OK-0008",
+      "severity": "PASS",
+      "check_name": "schema_validity",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "Plan conforms to JSON Schema v1.0.0",
+      "actual": "Verified deterministically",
+      "source_rule": "schemas/plan.schema.json",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "OK-0009",
+      "severity": "PASS",
+      "check_name": "unique_ids",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "All entity identifiers are globally unique",
+      "actual": "Verified deterministically",
+      "source_rule": "geometry.unique_ids",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "OK-0010",
+      "severity": "PASS",
+      "check_name": "polygon_validity",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "All polygons closed, integer-mm, and valid",
+      "actual": "Verified deterministically",
+      "source_rule": "geometry.valid_polygon",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "OK-0011",
+      "severity": "PASS",
+      "check_name": "level_consistency",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "Level elevations and stair rise consistent",
+      "actual": "Verified deterministically",
+      "source_rule": "geometry.level_consistency",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "OK-0012",
+      "severity": "PASS",
+      "check_name": "site_containment",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "Rooms and walls contained within site boundary",
+      "actual": "Verified deterministically",
+      "source_rule": "geometry.site_containment",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "OK-0013",
+      "severity": "PASS",
+      "check_name": "room_overlap",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "No overlapping rooms on the same level",
+      "actual": "Verified deterministically",
+      "source_rule": "geometry.room_non_overlap",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "OK-0014",
+      "severity": "PASS",
+      "check_name": "wall_consistency",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "All wall segments and references valid",
+      "actual": "Verified deterministically",
+      "source_rule": "geometry.wall_length",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "OK-0015",
+      "severity": "PASS",
+      "check_name": "opening_wall_host",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "All openings fit cleanly inside host walls",
+      "actual": "Verified deterministically",
+      "source_rule": "geometry.opening_bounds",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "OK-0016",
+      "severity": "PASS",
+      "check_name": "door_swing_clearance",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "No furniture blocks door swing arcs",
+      "actual": "Verified deterministically",
+      "source_rule": "geometry.door_swing_clearance",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "OK-0017",
+      "severity": "PASS",
+      "check_name": "furniture_obstruction",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "Furniture contained and non-overlapping",
+      "actual": "Verified deterministically",
+      "source_rule": "geometry.furniture_non_overlap",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "OK-0018",
+      "severity": "PASS",
+      "check_name": "circulation_connectivity",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "All interior rooms reachable from exterior entry",
+      "actual": "Verified deterministically",
+      "source_rule": "geometry.circulation_connectivity",
+      "remediation": "No action required."
+    },
+    {
+      "error_id": "NC-0019",
+      "severity": "NOT_CHECKED",
+      "check_name": "daylight_simulation",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "Dedicated daylight factor / solar exposure simulation",
+      "actual": "2D geometry validator cannot certify daylight or thermal performance",
+      "source_rule": "discipline.environmental_simulation",
+      "remediation": "Run dedicated daylight/solar/thermal simulation (e.g., Radiance/EnergyPlus) before certifying performance."
+    },
+    {
+      "error_id": "NC-0020",
+      "severity": "NOT_CHECKED",
+      "check_name": "structural_engineering",
+      "object_id": "plan",
+      "coordinates_mm": null,
+      "expected": "Qualified structural engineer review (e.g., RPA 2024 seismic analysis in Algeria)",
+      "actual": "Architectural layout validation does not verify structural sizing or seismic compliance",
+      "source_rule": "discipline.structural_rpa2024",
+      "remediation": "Submit validated geometry to a civil/structural engineer for RPA 2024 & DTR verification."
+    }
+  ]
+}

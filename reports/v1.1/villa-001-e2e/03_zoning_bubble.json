@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "villa_001_e2e",
+  "shell_strategy": {
+    "ground_floor_outer_mm": {
+      "x_min": 4100,
+      "x_max": 13900,
+      "y_min": 3600,
+      "y_max": 12400,
+      "width_mm": 9800,
+      "depth_mm": 8800,
+      "gross_area_m2": 86.24,
+      "parcel_coverage_ces_pct": 31.94
+    },
+    "first_floor_strategy": "Sits strictly within GF outer footprint with zero cantilevers: stepped back 1,900 mm over GF Entry Foyer (covered entrance canopy/roof slab) and 1,500 mm at NW corner over GF Kitchen to achieve target Bedroom 2 area (14.35 m²) with balanced 3,500 mm x 4,100 mm proportions.",
+    "structural_grid_note": "Primary N-S load-bearing spine wall aligned vertically on GF and F1 at X = 9,500 mm centerline (200 mm thick). Stairwell shaft aligned 100% vertically between GF and F1. F1 recessed NW Bedroom 2 West wall sits over GF Kitchen ceiling and requires structural engineer verification of transfer beam (RPA 2024 NOT_CHECKED).",
+    "wall_thickness_standard_mm": {
+      "exterior_wall": 300,
+      "load_bearing_spine_and_shear": 200,
+      "interior_partition": 100
+    }
+  },
+  "zones": [
+    {
+      "zone_id": "public",
+      "level": "lvl_gf",
+      "rooms": ["rm_salon"],
+      "description": "Street-facing reception zone in SW quadrant with immediate guest access from Entry Foyer and daylight from South and West."
+    },
+    {
+      "zone_id": "circulation",
+      "level": "lvl_gf",
+      "rooms": ["rm_foyer", "rm_hall_gf", "rm_stair_gf"],
+      "description": "Sequential entry-buffer and vertical circulation spine separating public street entry from service/private rooms."
+    },
+    {
+      "zone_id": "service",
+      "level": "lvl_gf",
+      "rooms": ["rm_kitchen", "rm_wc_gf"],
+      "description": "Kitchen positioned in NW facing rear garden (visually shielded from Guest Salon); Guest WC tucked NE off the hall."
+    },
+    {
+      "zone_id": "private",
+      "level": "lvl_f1",
+      "rooms": ["rm_master", "rm_bed2"],
+      "description": "Upper-floor sleeping quarters isolated vertically from guest reception. Master Bedroom positioned SW for generous solar exposure and privacy; Bedroom 2 positioned NW."
+    },
+    {
+      "zone_id": "circulation",
+      "level": "lvl_f1",
+      "rooms": ["rm_hall_f1", "rm_stair_f1"],
+      "description": "Directly stacked over GF circulation spine with dual North/South windows for daylight and cross-ventilation."
+    },
+    {
+      "zone_id": "service",
+      "level": "lvl_f1",
+      "rooms": ["rm_bath_f1"],
+      "description": "Family Bathroom positioned NE directly above GF Guest WC."
+    }
+  ],
+  "bubble_graph": {
+    "nodes": [
+      { "id": "exterior", "level_id": "lvl_gf", "zone": "exterior", "quadrant": "S" },
+      { "id": "rm_foyer", "level_id": "lvl_gf", "zone": "circulation", "quadrant": "SE", "net_area_m2": 7.60 },
+      { "id": "rm_salon", "level_id": "lvl_gf", "zone": "public", "quadrant": "SW", "net_area_m2": 24.00 },
+      { "id": "rm_hall_gf", "level_id": "lvl_gf", "zone": "circulation", "quadrant": "C-E", "net_area_m2": 9.30 },
+      { "id": "rm_kitchen", "level_id": "lvl_gf", "zone": "service", "quadrant": "NW", "net_area_m2": 16.00 },
+      { "id": "rm_wc_gf", "level_id": "lvl_gf", "zone": "service", "quadrant": "NE", "net_area_m2": 5.04 },
+      { "id": "rm_stair_gf", "level_id": "lvl_gf", "zone": "circulation", "quadrant": "E", "net_area_m2": 9.60 },
+      { "id": "rm_stair_f1", "level_id": "lvl_f1", "zone": "circulation", "quadrant": "E", "net_area_m2": 9.60 },
+      { "id": "rm_hall_f1", "level_id": "lvl_f1", "zone": "circulation", "quadrant": "C-E", "net_area_m2": 9.30 },
+      { "id": "rm_master", "level_id": "lvl_f1", "zone": "private", "quadrant": "SW", "net_area_m2": 20.00 },
+      { "id": "rm_bed2", "level_id": "lvl_f1", "zone": "private", "quadrant": "NW", "net_area_m2": 14.35 },
+      { "id": "rm_bath_f1", "level_id": "lvl_f1", "zone": "service", "quadrant": "NE", "net_area_m2": 5.04 }
+    ],
+    "edges": [
+      { "from": "exterior", "to": "rm_foyer", "type": "door", "priority": "hard", "note": "Main street entry door (1000 mm) on East side of South facade" },
+      { "from": "rm_foyer", "to": "rm_salon", "type": "door", "priority": "hard", "note": "Direct guest entry (900 mm)" },
+      { "from": "rm_foyer", "to": "rm_hall_gf", "type": "archway", "priority": "hard", "note": "Offset left-turn archway (1200 mm) creating privacy screen" },
+      { "from": "rm_hall_gf", "to": "rm_kitchen", "type": "door", "priority": "hard", "note": "Kitchen access (900 mm)" },
+      { "from": "rm_hall_gf", "to": "rm_wc_gf", "type": "door", "priority": "hard", "note": "Guest WC access (800 mm), shielded from entry door" },
+      { "from": "rm_hall_gf", "to": "rm_stair_gf", "type": "archway", "priority": "hard", "note": "Open stair throat (1200 mm)" },
+      { "from": "rm_stair_gf", "to": "rm_stair_f1", "type": "stair", "priority": "hard", "note": "20R x 160 mm = 3,200 mm rise, 300 mm tread (Blondel 620 mm), 1,100 mm flights" },
+      { "from": "rm_stair_f1", "to": "rm_hall_f1", "type": "archway", "priority": "hard", "note": "Upper landing throat (1200 mm)" },
+      { "from": "rm_hall_f1", "to": "rm_master", "type": "door", "priority": "hard", "note": "Master Bedroom door (900 mm)" },
+      { "from": "rm_hall_f1", "to": "rm_bed2", "type": "door", "priority": "hard", "note": "Bedroom 2 door (900 mm)" },
+      { "from": "rm_hall_f1", "to": "rm_bath_f1", "type": "door", "priority": "hard", "note": "Family Bathroom door (800 mm)" }
+    ]
+  },
+  "privacy_rationale": {
+    "hard_separation_rm_salon_rm_master": "Satisfied strictly both topologically (no direct opening; minimum 6-node graph distance: rm_salon -> rm_foyer -> rm_hall_gf -> rm_stair_gf -> rm_stair_f1 -> rm_hall_f1 -> rm_master) and vertically (GF public vs F1 private).",
+    "entry_sightline_buffering": "Main South entrance door is positioned at X = 12,200..13,200 mm (East end of Entry Foyer), facing directly toward the closed South wall of Stairwell (GF). Visitors see neither the Kitchen, nor the Guest WC, nor the private staircase ascending to bedrooms. Turning left enters Guest Salon directly; turning left then North enters the circulation hall.",
+    "guest_wc_discretion": "Guest WC is accessed off the North end of rm_hall_gf, ~6,000 mm north of and orthogonal to the front door threshold, maintaining dignity for both guests and family."
+  },
+  "vertical_wet_stack_alignment": {
+    "primary_stack_aligned": true,
+    "stack_rooms": [
+      { "level_id": "lvl_gf", "room_id": "rm_wc_gf", "bounds_mm": [11200, 10000, 13600, 12100], "area_m2": 5.04 },
+      { "level_id": "lvl_f1", "room_id": "rm_bath_f1", "bounds_mm": [11200, 10000, 13600, 12100], "area_m2": 5.04 }
+    ],
+    "overlap_pct": 100.0,
+    "kitchen_stack_note": "rm_kitchen (GF, NW: [4400..9400, 8900..12100]) sits on the West side of the central circulation hall (~1,800 mm from the NE bathroom/WC riser). Kitchen greywater requires either a dedicated West vertical vent/drain stack or a sloped under-slab branch crossing beneath GF floor/crawlspace — flagged honestly for MEP engineer review."
+  },
+  "soft_tradeoffs": [
+    "Guest WC measures 5.04 m² solely to mirror the stacked F1 Family Bathroom footprint (2,400 mm x 2,100 mm) cleanly on the structural grid; a future revision could partition ~2.4 m² for WC + ~2.4 m² for a ground-floor coat/storage closet if confirmed by client.",
+    "Stairwell (9.60 m² per floor) and circulation halls (9.30 m² per floor) plus Entry Foyer (7.60 m²) raise the validator's circulation-to-habitable ratio (since zone='circulation' includes stairwells). Keeping dual-aspect North/South windows and generous landings avoids dark corridors.",
+    "F1 NW setback over GF Kitchen achieves Bedroom 2 at 14.35 m² (vs 20.5 m² if flush) at the cost of a transfer beam supporting Bedroom 2's West exterior wall — requires structural engineer verification."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dz-fire-accessibility-ref",
+  "version": "1.0.0",
+  "title": "Algeria Fire Safety & Accessibility Verification Placeholders",
+  "jurisdiction": "DZ",
+  "category": "accessibility",
+  "description": "Explicit unverified placeholders for fire egress and PMR accessibility provisions. No numeric values are fabricated; populate only from verified primary Algerian legal texts.",
+  "rules": [
+    {
+      "rule_id": "DZ-PMR-ACCESS",
+      "regulation_name": "Algerian Accessibility Regulations (PMR)",
+      "article_or_section": "Pending primary text ingestion",
+      "publication_date": null,
+      "source_url": null,
+      "jurisdiction": "DZ",
+      "building_types": ["*"],
+      "program_types": ["*"],
+      "applicability_conditions": "Public buildings, collective housing, or accessible private residences when requested.",
+      "classification": "mandatory",
+      "check_type": "manual_or_specialist",
+      "numeric_value": null,
+      "unit": "mm",
+      "verification_status": "NEEDS_PRIMARY_VERIFICATION",
+      "notes": "No numeric value encoded until official legal decree text is attached and verified."
+    },
+    {
+      "rule_id": "DZ-FIRE-EGRESS",
+      "regulation_name": "Algerian Fire Safety & Evacuation Regulations",
+      "article_or_section": "Pending primary text ingestion",
+      "publication_date": null,
+      "source_url": null,
+      "jurisdiction": "DZ",
+      "building_types": ["*"],
+      "program_types": ["*"],
+      "applicability_conditions": "Applicable by building classification and occupancy.",
+      "classification": "mandatory",
+      "check_type": "manual_or_specialist",
+      "numeric_value": null,
+      "unit": null,
+      "verification_status": "NEEDS_PRIMARY_VERIFICATION",
+      "notes": "Requires civil defense / fire safety specialist review and verified statutory source."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "skill_name": "cad-dxf-export",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Export examples/01_rectangular_plot.plan.json to outputs/rect.dxf and confirm audit cleanliness.",
+      "expected_output": "DXF R2018 file in mm ($INSUNITS=4) with A-* layers, DOOR_LEAF_UNIT/WINDOW_UNIT blocks, linear dims, and audit_errors == 0.",
+      "assertions": [
+        "DXF file created and readable by ezdxf.readfile()",
+        "audit_errors == 0",
+        "native_dwg_supported == false reported honestly"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Try exporting examples/05_deliberate_errors.plan.json to DXF without --force-draft.",
+      "expected_output": "Export is blocked with exit code 1 and clear JSON error explaining FAIL findings.",
+      "assertions": [
+        "Exit code is 1",
+        "status is BLOCKED",
+        "DXF file is not created without --force-draft"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "suite": "ARCHI_AI Core Evaluation Suite v1.0",
+  "passed": true,
+  "total": 5,
+  "passed_count": 5,
+  "results": [
+    {
+      "id": "eval_01_rectangular_plot",
+      "title": "Rectangular residential plot (single-storey house)",
+      "passed": true,
+      "overall_status": "NOT_CHECKED",
+      "summary": {
+        "PASS": 11,
+        "FAIL": 0,
+        "WARNING": 0,
+        "NOT_CHECKED": 7
+      },
+      "svg_path": "outputs/evals/eval_01_rectangular_plot.svg",
+      "dxf_audit_errors": 0,
+      "checks_passed": [
+        "overall_status == NOT_CHECKED",
+        "no FAIL check 'schema_validity'",
+        "no FAIL check 'room_overlap'",
+        "no FAIL check 'site_containment'",
+        "no FAIL check 'door_swing_clearance'",
+        "no FAIL check 'circulation_connectivity'",
+        "DXF audit errors == 0"
+      ],
+      "checks_failed": []
+    },
+    {
+      "id": "eval_02_narrow_plot",
+      "title": "Narrow 8x20m plot with one North street frontage",
+      "passed": true,
+      "overall_status": "NOT_CHECKED",
+      "summary": {
+        "PASS": 11,
+        "FAIL": 0,
+        "WARNING": 0,
+        "NOT_CHECKED": 5
+      },
+      "svg_path": "outputs/evals/eval_02_narrow_plot.svg",
+      "dxf_audit_errors": 0,
+      "checks_passed": [
+        "overall_status == NOT_CHECKED",
+        "no FAIL check 'schema_validity'",
+        "no FAIL check 'room_overlap'",
+        "no FAIL check 'site_containment'",
+        "no FAIL check 'circulation_connectivity'",
+        "DXF audit errors == 0"
+      ],
+      "checks_failed": []
+    },
+    {
+      "id": "eval_03_sloped_terrain",
+      "title": "Two-level villa on 18% sloped terrain",
+      "passed": true,
+      "overall_status": "NOT_CHECKED",
+      "summary": {
+        "PASS": 11,
+        "FAIL": 0,
+        "WARNING": 0,
+        "NOT_CHECKED": 6
+      },
+      "svg_path": "outputs/evals/eval_03_sloped_terrain.svg",
+      "dxf_audit_errors": 0,
+      "checks_passed": [
+        "overall_status == NOT_CHECKED",
+        "no FAIL check 'schema_validity'",
+        "no FAIL check 'level_consistency'",
+        "no FAIL check 'site_containment'",
+        "no FAIL check 'circulation_connectivity'",
+        "DXF audit errors == 0"
+      ],
+      "checks_failed": []
+    },
+    {
+      "id": "eval_04_two_storey_villa",
+      "title": "R+1 private villa with privacy rule and LPA scoped out",
+      "passed": true,
+      "overall_status": "NOT_CHECKED",
+      "summary": {
+        "PASS": 11,
+        "FAIL": 0,
+        "WARNING": 2,
+        "NOT_CHECKED": 6
+      },
+      "svg_path": "outputs/evals/eval_04_two_storey_villa.svg",
+      "dxf_audit_errors": 0,
+      "checks_passed": [
+        "overall_status == NOT_CHECKED",
+        "no FAIL check 'schema_validity'",
+        "no FAIL check 'room_overlap'",
+        "no FAIL check 'adjacency'",
+        "no FAIL check 'regulatory_rule'",
+        "rulepack 'dz-lpa-2018' correctly scoped out",
+        "DXF audit errors == 0"
+      ],
+      "checks_failed": []
+    },
+    {
+      "id": "eval_05_deliberate_errors",
+      "title": "Existing plan with deliberate geometric and topological errors",
+      "passed": true,
+      "overall_status": "FAIL",
+      "summary": {
+        "PASS": 3,
+        "FAIL": 11,
+        "WARNING": 0,
+        "NOT_CHECKED": 3
+      },
+      "svg_path": "outputs/evals/eval_05_deliberate_errors.svg",
+      "dxf_audit_errors": null,
+      "checks_passed": [
+        "overall_status == FAIL",
+        "triggered FAIL check 'unique_ids'",
+        "triggered FAIL check 'polygon_validity'",
+        "triggered FAIL check 'site_containment'",
+        "triggered FAIL check 'room_overlap'",
+        "triggered FAIL check 'opening_wall_host'",
+        "triggered FAIL check 'door_swing_clearance'",
+        "triggered FAIL check 'circulation_connectivity'",
+        "triggered FAIL check 'level_consistency'",
+        "FAIL count >= 7 (actual=11)"
+      ],
+      "checks_failed": []
+    }
+  ]
+}

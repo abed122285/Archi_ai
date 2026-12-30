@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "villa_001_r2",
+  "client_summary": "Private R+1 family villa in Algeria on an 18,000 mm x 15,000 mm (270 m²) parcel assumed flat with single South street frontage (10,000 mm wide) and true North along +Y. Required spaces: GF guest salon (~24 m², min width 4,000 mm, daylight), entry foyer, kitchen (~16 m², min width 3,000 mm, daylight), right-sized guest WC (~2.0-2.8 m²); F1 master bedroom (~20 m², min width 3,600 mm, daylight), bedroom 2 (~14 m², min width 3,000 mm, daylight), family bathroom (~5.0-6.5 m²), and stairwell linking GF & F1. Hard privacy rule: guest salon and master bedroom strictly separated. Round 2 derives compact laundry/utility and master dressing rooms to achieve 100% stacked GF/F1 load-bearing structure without unrequested roof notches; both are flagged as derived assumptions pending client confirmation.",
+  "typology": "villa",
+  "program_type": "private_villa",
+  "jurisdiction": "DZ",
+  "floors_target": 2,
+  "occupants": null,
+  "budget_note": null,
+  "spaces": [
+    {
+      "id": "rm_salon",
+      "name": "Guest Salon",
+      "type": "guest_salon",
+      "zone": "public",
+      "count": 1,
+      "target_area_m2": 24.0,
+      "min_width_mm": 4000,
+      "preferred_level": 0,
+      "requires_daylight": true,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_foyer",
+      "name": "Entry Foyer",
+      "type": "entry_foyer",
+      "zone": "circulation",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": null,
+      "preferred_level": 0,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_kitchen",
+      "name": "Kitchen (Eat-In)",
+      "type": "kitchen",
+      "zone": "service",
+      "count": 1,
+      "target_area_m2": 16.0,
+      "min_width_mm": 3000,
+      "preferred_level": 0,
+      "requires_daylight": true,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_wc_gf",
+      "name": "Guest WC",
+      "type": "wc",
+      "zone": "service",
+      "count": 1,
+      "target_area_m2": 2.4,
+      "min_width_mm": null,
+      "preferred_level": 0,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_laundry_gf",
+      "name": "Laundry / Utility",
+      "type": "laundry",
+      "zone": "service",
+      "count": 1,
+      "target_area_m2": 3.8,
+      "min_width_mm": null,
+      "preferred_level": 0,
+      "requires_daylight": false,
+      "priority": "soft",
+      "source": "derived_assumption"
+    },
+    {
+      "id": "rm_hall_gf",
+      "name": "Ground Floor Hall",
+      "type": "hall",
+      "zone": "circulation",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": 1200,
+      "preferred_level": 0,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "derived_assumption"
+    },
+    {
+      "id": "rm_stair_gf",
+      "name": "Stairwell (GF)",
+      "type": "stairwell",
+      "zone": "circulation",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": 2200,
+      "preferred_level": 0,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_master",
+      "name": "Master Bedroom",
+      "type": "master_bedroom",
+      "zone": "private",
+      "count": 1,
+      "target_area_m2": 20.0,
+      "min_width_mm": 3600,
+      "preferred_level": 1,
+      "requires_daylight": true,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_dressing_f1",
+      "name": "Master Dressing",
+      "type": "storage",
+      "zone": "private",
+      "count": 1,
+      "target_area_m2": 4.8,
+      "min_width_mm": 1200,
+      "preferred_level": 1,
+      "requires_daylight": false,
+      "priority": "soft",
+      "source": "derived_assumption"
+    },
+    {
+      "id": "rm_bed2",
+      "name": "Bedroom 2",
+      "type": "bedroom",
+      "zone": "private",
+      "count": 1,
+      "target_area_m2": 14.0,
+      "min_width_mm": 3000,
+      "preferred_level": 1,
+      "requires_daylight": true,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_bath_f1",
+      "name": "Family Bathroom",
+      "type": "bathroom",
+      "zone": "service",
+      "count": 1,
+      "target_area_m2": 6.0,
+      "min_width_mm": null,
+      "preferred_level": 1,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_hall_f1",
+      "name": "First Floor Landing Hall",
+      "type": "hall",
+      "zone": "circulation",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": 1200,
+      "preferred_level": 1,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "derived_assumption"
+    },
+    {
+      "id": "rm_stair_f1",
+      "name": "Stairwell (F1)",
+      "type": "stairwell",
+      "zone": "circulation",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": 2200,
+      "preferred_level": 1,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "client_stated"
+    }
+  ],
+  "adjacencies": [
+    {
+      "from_id": "rm_salon",
+      "to_id": "rm_master",
+      "relation": "separated",
+      "priority": "hard",
+      "rationale": "Strict guest/private separation mandated by client brief."
+    },
+    {
+      "from_id": "rm_foyer",
+      "to_id": "rm_salon",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Direct guest reception entry off foyer without crossing private or kitchen zones."
+    },
+    {
+      "from_id": "rm_foyer",
+      "to_id": "rm_hall_gf",
+      "relation": "direct_open",
+      "priority": "hard",
+      "rationale": "Unobstructed archway linking entry vestibule to central GF distribution hall."
+    },
+    {
+      "from_id": "rm_hall_gf",
+      "to_id": "rm_kitchen",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Service access visually shielded from main street door sightline."
+    },
+    {
+      "from_id": "rm_hall_gf",
+      "to_id": "rm_wc_gf",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Discreet guest WC access around the cross-hall corner, shielded from front door."
+    },
+    {
+      "from_id": "rm_hall_gf",
+      "to_id": "rm_laundry_gf",
+      "relation": "required_door",
+      "priority": "soft",
+      "rationale": "Utility/laundry access adjacent to wet core and kitchen service route."
+    },
+    {
+      "from_id": "rm_hall_gf",
+      "to_id": "rm_stair_gf",
+      "relation": "direct_open",
+      "priority": "hard",
+      "rationale": "Direct transition onto flat North arrival/departure landing (>= 1,200 mm depth)."
+    },
+    {
+      "from_id": "rm_hall_f1",
+      "to_id": "rm_stair_f1",
+      "relation": "direct_open",
+      "priority": "hard",
+      "rationale": "Direct arrival off flat North stair landing onto compact central F1 landing hall."
+    },
+    {
+      "from_id": "rm_hall_f1",
+      "to_id": "rm_master",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Private bedroom access off F1 landing."
+    },
+    {
+      "from_id": "rm_master",
+      "to_id": "rm_dressing_f1",
+      "relation": "direct_open",
+      "priority": "soft",
+      "rationale": "Derived walk-in dressing room accessed via sliding door from master bedroom."
+    },
+    {
+      "from_id": "rm_hall_f1",
+      "to_id": "rm_bed2",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Private bedroom access off F1 landing."
+    },
+    {
+      "from_id": "rm_hall_f1",
+      "to_id": "rm_bath_f1",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Shared family bathroom stacked 100% over GF WC + Laundry wet bay."
+    },
+    {
+      "from_id": "rm_foyer",
+      "to_id": "rm_wc_gf",
+      "relation": "avoid_visual",
+      "priority": "soft",
+      "rationale": "Prevent direct sightline from front door into guest WC."
+    },
+    {
+      "from_id": "rm_foyer",
+      "to_id": "rm_kitchen",
+      "relation": "avoid_visual",
+      "priority": "soft",
+      "rationale": "Prevent direct sightline from front door into kitchen."
+    },
+    {
+      "from_id": "rm_kitchen",
+      "to_id": "rm_wc_gf",
+      "relation": "preferred_adjacent",
+      "priority": "soft",
+      "rationale": "Cluster wet plumbing fixtures close to shared vertical gaine technique."
+    }
+  ],
+  "missing_inputs": [
+    "Municipal POS/PDAU / Certificat d'Urbanisme: setbacks (front/rear/sides), vue droite prospect distances, COS, CES, and maximum allowed building height.",
+    "Measured topographic survey (elevation points, slope verification, street curb datum elevation).",
+    "Geotechnical soil investigation report (bearing capacity, water table, expansive/collapsible clay risk, RPA 2024 soil site class).",
+    "Exact municipality/wilaya, RPA 2024 seismic zone, and official climate zone / prevailing wind direction.",
+    "Cadastral deed (livret foncier) and exact parcel boundary verification.",
+    "Neighboring buildings context (heights, blank walls vs overlooking windows, shading obstructions).",
+    "Existing utility networks and tie-in elevations (potable water, sewer, gas, electricity, stormwater drainage).",
+    "Household occupant count, age/accessibility needs, and construction budget.",
+    "Client confirmation on garage/covered parking count (open SE driveway/parking strip shown as schematic suggestion only).",
+    "Client confirmation on derived spaces (rm_laundry_gf, rm_dressing_f1) and optional omitted spaces (formal dining room, family séjour, master en-suite, 3rd bedroom, accessible roof-terrace stair).",
+    "Client confirmation on rm_kitchen classification as is_habitable: true (eat-in habitable kitchen for transparent area KPIs)."
+  ]
+}

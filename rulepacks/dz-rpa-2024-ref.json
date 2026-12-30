@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dz-rpa-2024-ref",
+  "version": "1.0.0",
+  "title": "Algeria Seismic Code Reference — RPA 2024 (CGS)",
+  "jurisdiction": "DZ",
+  "category": "rpa_seismic",
+  "description": "Traceability placeholder for Algerian Seismic Code RPA 2024 published by CGS. Architectural 2D JSON checks CANNOT certify seismic compliance; structural analysis must be performed by a qualified civil/structural engineer.",
+  "rules": [
+    {
+      "rule_id": "RPA2024-STRUCT-ENG",
+      "regulation_name": "Règles Parasismiques Algériennes (RPA 2024)",
+      "article_or_section": "Seismic zoning, structural system, ductility & regularity",
+      "publication_date": "2024",
+      "source_url": "http://www.cgs-dz.org/index.php/en/the-cgs-bis/11-francais/189-arretes-rpa-2024-er-fondations-et-soutenements",
+      "jurisdiction": "DZ",
+      "building_types": ["*"],
+      "program_types": ["*"],
+      "applicability_conditions": "All buildings constructed in Algeria subject to seismic classification under RPA 2024.",
+      "classification": "mandatory",
+      "check_type": "manual_or_specialist",
+      "numeric_value": null,
+      "unit": null,
+      "verification_status": "REQUIRES_SPECIALIST_SIMULATION",
+      "notes": "Requires civil/structural engineer verification of seismic zone, soil site class, shear wall/frame layout, and dynamic calculation using the official CGS RPA 2024 document."
+    }
+  ]
+}

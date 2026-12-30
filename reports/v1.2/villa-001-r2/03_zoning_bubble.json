@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "villa_001_r2",
+  "concept_title": "Bioclimatic West-Core / East-Garden Compact R+1 Villa (100% Stacked RC Frame Grid)",
+  "footprint_global_mm": {
+    "x_min": 2200,
+    "y_min": 3000,
+    "x_max": 11500,
+    "y_max": 12000,
+    "width_mm": 9300,
+    "depth_mm": 9000,
+    "gross_area_per_floor_m2": 83.7,
+    "total_gross_built_m2": 167.4
+  },
+  "structural_grid_schematic_not_engineered": {
+    "status": "NOT_CHECKED_REQUIRES_RPA_2024_STRUCTURAL_ENGINEER",
+    "note": "Conceptual 3x3 reinforced concrete column grid aligned 100% GF-to-F1 with zero transfer beams and zero roof step-backs. Sizes and reinforcement must be designed by a licensed civil/structural engineer under RPA 2024.",
+    "grid_x_mm": [2350, 6200, 11350],
+    "grid_y_mm": [3150, 8300, 11850],
+    "bays_x_mm": [3850, 5150],
+    "bays_y_mm": [5150, 3550],
+    "wall_stacking_target": "100.0% overlap for all F1 exterior and load-bearing walls over GF exterior and load-bearing walls.",
+    "acoustic_cross_wall": "w_cross_e (200 mm thick) separates Salon/Kitchen on GF and Master/Bedroom 2 on F1 (improved from V1.1 100 mm partition)."
+  },
+  "vertical_wet_stack_and_gaine_technique": {
+    "primary_wet_bay_bbox_global_mm": [2500, 9900, 6100, 11700],
+    "gf_wet_rooms": ["rm_wc_gf", "rm_laundry_gf"],
+    "f1_wet_rooms": ["rm_bath_f1"],
+    "xy_overlap_pct": 100.0,
+    "kitchen_adjacency_note": "rm_kitchen sink zone sits on the North-West wall directly opposite rm_laundry_gf / rm_bath_f1 across the 200 mm spine wall for a short horizontal drain tie-in.",
+    "gaine_technique_note": "Schematic vertical MEP plumbing chase (approx. 400 x 250 mm clear interior box) located inside the NW wet bay wall zone directly serving rm_wc_gf, rm_laundry_gf, rm_bath_f1, and adjacent rm_kitchen. Final riser sizing, venting, and cleanouts require MEP engineer design (NOT_CHECKED)."
+  },
+  "nodes": [
+    { "id": "exterior_south", "level": 0, "zone": "exterior", "role": "Street entry forecourt" },
+    { "id": "exterior_east", "level": 0, "zone": "exterior", "role": "Private East garden terrace" },
+    { "id": "rm_foyer", "level": 0, "zone": "circulation", "area_m2": 2.73 },
+    { "id": "rm_salon", "level": 0, "zone": "public", "area_m2": 24.01, "is_habitable": true },
+    { "id": "rm_hall_gf", "level": 0, "zone": "circulation", "area_m2": 8.58 },
+    { "id": "rm_kitchen", "level": 0, "zone": "service", "area_m2": 16.17, "is_habitable": true },
+    { "id": "rm_wc_gf", "level": 0, "zone": "service", "area_m2": 2.52 },
+    { "id": "rm_laundry_gf", "level": 0, "zone": "service", "area_m2": 3.78 },
+    { "id": "rm_stair_gf", "level": 0, "zone": "circulation", "area_m2": 11.22 },
+    { "id": "rm_stair_f1", "level": 1, "zone": "circulation", "area_m2": 11.22 },
+    { "id": "rm_hall_f1", "level": 1, "zone": "circulation", "area_m2": 6.50 },
+    { "id": "rm_master", "level": 1, "zone": "private", "area_m2": 24.01, "is_habitable": true },
+    { "id": "rm_dressing_f1", "level": 1, "zone": "private", "area_m2": 4.81 },
+    { "id": "rm_bed2", "level": 1, "zone": "private", "area_m2": 16.17, "is_habitable": true },
+    { "id": "rm_bath_f1", "level": 1, "zone": "service", "area_m2": 6.48 }
+  ],
+  "edges": [
+    { "from": "exterior_south", "to": "rm_foyer", "kind": "door", "note": "Main street entry door (1,000 mm, egress)" },
+    { "from": "exterior_east", "to": "rm_kitchen", "kind": "door", "note": "Secondary garden/service door (1,000 mm, egress)" },
+    { "from": "rm_foyer", "to": "rm_salon", "kind": "door", "note": "Direct guest access off foyer (900 mm)" },
+    { "from": "rm_foyer", "to": "rm_hall_gf", "kind": "archway", "note": "Clear unobstructed archway (1,100 mm)" },
+    { "from": "rm_hall_gf", "to": "rm_stair_gf", "kind": "archway", "note": "Side archway strictly on flat 1,200 mm North landing (1,000 mm)" },
+    { "from": "rm_hall_gf", "to": "rm_kitchen", "kind": "door", "note": "Kitchen service door shielded from front entry (900 mm)" },
+    { "from": "rm_hall_gf", "to": "rm_laundry_gf", "kind": "door", "note": "Laundry/utility door (800 mm)" },
+    { "from": "rm_hall_gf", "to": "rm_wc_gf", "kind": "door", "note": "Discreet guest WC door shielded around corner (800 mm)" },
+    { "from": "rm_stair_gf", "to": "rm_stair_f1", "kind": "stair", "note": "20R x 160 mm = 3,200 mm; T=300 mm; 2R+T=620 mm; 1,200 mm landings" },
+    { "from": "rm_stair_f1", "to": "rm_hall_f1", "kind": "archway", "note": "Side archway strictly on flat 1,200 mm North landing (1,000 mm)" },
+    { "from": "rm_hall_f1", "to": "rm_master", "kind": "door", "note": "Master bedroom door (900 mm)" },
+    { "from": "rm_master", "to": "rm_dressing_f1", "kind": "sliding_door", "note": "Clear pocket/sliding door throat >= 650 mm (800 mm)" },
+    { "from": "rm_hall_f1", "to": "rm_bed2", "kind": "door", "note": "Bedroom 2 door (900 mm)" },
+    { "from": "rm_hall_f1", "to": "rm_bath_f1", "kind": "door", "note": "Family bathroom door (800 mm)" }
+  ],
+  "privacy_verification": {
+    "hard_rule": "rm_salon <-> rm_master = separated",
+    "shortest_path": [
+      "rm_salon",
+      "rm_foyer",
+      "rm_hall_gf",
+      "rm_stair_gf",
+      "rm_stair_f1",
+      "rm_hall_f1",
+      "rm_master"
+    ],
+    "hops_edges": 6,
+    "nodes_in_path": 7,
+    "entry_sightline_check": "Main street door (X=[4950..5950], Y=3150) looks North along X=[4950..5950]. Both rm_wc_gf door (X=[2750..3550]) and rm_laundry_gf door (X=[4050..4850]) sit West of X=4950, and rm_kitchen door is orthogonal on East wall X=6200 -> zero direct sightlines to WC, laundry, kitchen, or bedrooms."
+  },
+  "circulation_target_summary": {
+    "horizontal_circulation_m2": 17.81,
+    "total_net_interior_m2": 138.20,
+    "horizontal_circulation_pct": 12.89,
+    "advisory_target_band_pct": "12-18%",
+    "dead_end_hall_stubs": 0
+  }
+}

@@ -1,0 +1,36 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+coverage.xml
+dist/
+build/
+
+# Generated runtime outputs & temporary state
+outputs/
+*.tmp
+*.log
+.hook_state.json
+scratch/
+dwg-mcp-feedback.jsonl
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# CAD working backups & client drawings (keep third-party DWGs out of git)
+*.dwg
+*.bak
+*.sv$
+*.dwl
+*.dwl2
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

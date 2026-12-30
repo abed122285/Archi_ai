@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "villa_001_e2e",
+  "client_summary": "Private R+1 family villa in Algeria on an 18,000 mm x 15,000 mm (270 m²) parcel with single South street frontage (10,000 mm wide), flat terrain assumed, true North +Y (0 deg). Requested spaces: Ground floor Guest Salon (~24 m², min width 4000 mm, daylight), Entry Foyer, Kitchen (~16 m², min width 3000 mm, daylight), Guest WC; First floor Master Bedroom (~20 m², min width 3600 mm, daylight), Bedroom 2 (~14 m², min width 3000 mm, daylight), Family Bathroom; Stairwell linking GF and F1 plus required circulation halls. Hard privacy rule: rm_salon and rm_master must be strictly separated. No POS/PDAU setbacks, no measured topo/geotech report, occupant count, budget, and garage requirement are unconfirmed.",
+  "typology": "villa",
+  "program_type": "private_villa",
+  "jurisdiction": "DZ",
+  "floors_target": 2,
+  "occupants": null,
+  "budget_note": null,
+  "spaces": [
+    {
+      "id": "rm_salon",
+      "name": "Guest Salon",
+      "type": "guest_salon",
+      "zone": "public",
+      "count": 1,
+      "target_area_m2": 24.0,
+      "min_width_mm": 4000,
+      "preferred_level": 0,
+      "requires_daylight": true,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_foyer",
+      "name": "Entry Foyer",
+      "type": "entry_foyer",
+      "zone": "circulation",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": null,
+      "preferred_level": 0,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_kitchen",
+      "name": "Kitchen",
+      "type": "kitchen",
+      "zone": "service",
+      "count": 1,
+      "target_area_m2": 16.0,
+      "min_width_mm": 3000,
+      "preferred_level": 0,
+      "requires_daylight": true,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_wc_gf",
+      "name": "Guest WC",
+      "type": "wc",
+      "zone": "service",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": null,
+      "preferred_level": 0,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_hall_gf",
+      "name": "Ground Floor Hall",
+      "type": "hall",
+      "zone": "circulation",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": 1000,
+      "preferred_level": 0,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "derived_assumption"
+    },
+    {
+      "id": "rm_stair_gf",
+      "name": "Stairwell (GF)",
+      "type": "stairwell",
+      "zone": "circulation",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": null,
+      "preferred_level": 0,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_master",
+      "name": "Master Bedroom",
+      "type": "master_bedroom",
+      "zone": "private",
+      "count": 1,
+      "target_area_m2": 20.0,
+      "min_width_mm": 3600,
+      "preferred_level": 1,
+      "requires_daylight": true,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_bed2",
+      "name": "Bedroom 2",
+      "type": "bedroom",
+      "zone": "private",
+      "count": 1,
+      "target_area_m2": 14.0,
+      "min_width_mm": 3000,
+      "preferred_level": 1,
+      "requires_daylight": true,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_bath_f1",
+      "name": "Family Bathroom",
+      "type": "bathroom",
+      "zone": "service",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": null,
+      "preferred_level": 1,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "client_stated"
+    },
+    {
+      "id": "rm_hall_f1",
+      "name": "First Floor Hall",
+      "type": "hall",
+      "zone": "circulation",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": 1000,
+      "preferred_level": 1,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "derived_assumption"
+    },
+    {
+      "id": "rm_stair_f1",
+      "name": "Stairwell (F1)",
+      "type": "stairwell",
+      "zone": "circulation",
+      "count": 1,
+      "target_area_m2": null,
+      "min_width_mm": null,
+      "preferred_level": 1,
+      "requires_daylight": false,
+      "priority": "hard",
+      "source": "client_stated"
+    }
+  ],
+  "adjacencies": [
+    {
+      "from_id": "rm_salon",
+      "to_id": "rm_master",
+      "relation": "separated",
+      "priority": "hard",
+      "rationale": "Client hard privacy rule: guest reception salon (GF public) and master bedroom (F1 private) must be strictly separated with no direct door."
+    },
+    {
+      "from_id": "rm_foyer",
+      "to_id": "rm_salon",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Direct guest access from Entry Foyer into Guest Salon without crossing service or private family zones."
+    },
+    {
+      "from_id": "rm_foyer",
+      "to_id": "rm_hall_gf",
+      "relation": "direct_open",
+      "priority": "hard",
+      "rationale": "Connects reception vestibule cleanly to ground-floor circulation spine serving kitchen, guest WC, and stairwell."
+    },
+    {
+      "from_id": "rm_hall_gf",
+      "to_id": "rm_kitchen",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Direct service access to kitchen from ground-floor circulation hall."
+    },
+    {
+      "from_id": "rm_hall_gf",
+      "to_id": "rm_wc_gf",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Guest WC accessible off ground-floor circulation hall, shielded from front entry sightline."
+    },
+    {
+      "from_id": "rm_hall_gf",
+      "to_id": "rm_stair_gf",
+      "relation": "direct_open",
+      "priority": "hard",
+      "rationale": "Connects ground-floor hall directly to vertical circulation stairwell."
+    },
+    {
+      "from_id": "rm_hall_f1",
+      "to_id": "rm_stair_f1",
+      "relation": "direct_open",
+      "priority": "hard",
+      "rationale": "Connects stairwell landing directly to first-floor private circulation hall."
+    },
+    {
+      "from_id": "rm_hall_f1",
+      "to_id": "rm_master",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Private entry to Master Bedroom off first-floor hall."
+    },
+    {
+      "from_id": "rm_hall_f1",
+      "to_id": "rm_bed2",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Private entry to Bedroom 2 off first-floor hall."
+    },
+    {
+      "from_id": "rm_hall_f1",
+      "to_id": "rm_bath_f1",
+      "relation": "required_door",
+      "priority": "hard",
+      "rationale": "Shared family bathroom accessible from first-floor hall."
+    },
+    {
+      "from_id": "rm_salon",
+      "to_id": "rm_kitchen",
+      "relation": "avoid_visual",
+      "priority": "soft",
+      "rationale": "Algerian villa privacy preference: visually shield kitchen activities from guest salon."
+    },
+    {
+      "from_id": "rm_foyer",
+      "to_id": "rm_wc_gf",
+      "relation": "avoid_visual",
+      "priority": "soft",
+      "rationale": "Avoid direct sightline from main street entry door into Guest WC."
+    },
+    {
+      "from_id": "rm_salon",
+      "to_id": "rm_bed2",
+      "relation": "separated",
+      "priority": "soft",
+      "rationale": "Maintain public GF vs private F1 separation."
+    }
+  ],
+  "missing_inputs": [
+    "Communal POS / PDAU / Certificat d'Urbanisme setbacks (north, south, east, west), prospect, COS, CES, and maximum permitted building height",
+    "Municipality / wilaya and exact cadastral parcel deed (livret foncier) / surveyed boundary verification",
+    "Measured topographic contour survey (elevation_points_mm and actual slope percentage/direction; currently flat_assumed)",
+    "Geotechnical soil investigation report (bearing capacity, water table, RPA 2024 seismic zone & soil site class)",
+    "Total occupant count and household accessibility/elderly ground-floor bedroom needs",
+    "Construction budget envelope and finish level expectations",
+    "Garage / off-street vehicle parking requirement (unconfirmed)",
+    "Confirmation on additional residential spaces not requested yet (family living room, dining room, laundry, storage, garden terrace/veranda, rooftop terrace access)",
+    "Local climate zone, prevailing wind direction, and solar shading requirements (for DTR thermal compliance)",
+    "Neighboring building heights, blank walls vs overlooking windows, and perimeter fence/gate rules",
+    "Municipal utility connection locations and invert elevations (water, sewage, electricity, gas, stormwater drainage)"
+  ]
+}

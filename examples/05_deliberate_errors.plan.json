@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "units": "mm",
+  "coordinate_system": {
+    "handedness": "right_handed",
+    "x_axis": "East",
+    "y_axis": "North",
+    "z_axis": "Up",
+    "origin_mm": [0, 0, 0],
+    "north_angle_deg": 0,
+    "site_rotation_deg": 0
+  },
+  "project": {
+    "id": "sc05_deliberate_errors",
+    "name": "Scenario 05 — Deliberate Geometric Errors (Negative Test)",
+    "typology": "individual_house",
+    "jurisdiction": "DZ",
+    "program_type": "private_house",
+    "design_status": "draft_unvalidated",
+    "floors_count": 2,
+    "notes": "Intentionally corrupted geometry to verify deterministic validator catches every error class."
+  },
+  "site": {
+    "boundary_mm": [[0, 0], [12000, 0], [12000, 10000], [0, 10000], [0, 0]],
+    "street_frontages": [],
+    "setbacks_mm": { "source_document": null, "north": null, "south": null, "east": null, "west": null },
+    "buildable_envelope_mm": null,
+    "topography": { "survey_status": "unknown", "slope_pct": null, "slope_direction": null, "elevation_points_mm": [] }
+  },
+  "levels": [
+    { "id": "lvl_gf", "name": "Ground Floor", "index": 0, "elevation_mm": 0, "clear_height_mm": 2900, "slab_thickness_mm": 200, "floor_to_floor_mm": 3100 },
+    { "id": "lvl_f1", "name": "First Floor", "index": 1, "elevation_mm": 3100, "clear_height_mm": 2900, "slab_thickness_mm": 200, "floor_to_floor_mm": 3000 }
+  ],
+  "rooms": [
+    { "id": "rm_living", "level_id": "lvl_gf", "name": "Living Room", "type": "living_room", "zone": "public", "polygon_mm": [[1000, 1000], [6000, 1000], [6000, 5000], [1000, 5000], [1000, 1000]], "is_habitable": true, "requires_daylight": true },
+    { "id": "rm_kitchen", "level_id": "lvl_gf", "name": "Overlapping Kitchen", "type": "kitchen", "zone": "service", "polygon_mm": [[5000, 1000], [9000, 1000], [9000, 5000], [5000, 5000], [5000, 1000]], "is_habitable": true, "requires_daylight": true },
+    { "id": "rm_living", "level_id": "lvl_gf", "name": "Duplicate ID Room", "type": "storage", "zone": "service", "polygon_mm": [[1000, 6000], [3000, 6000], [3000, 8000], [1000, 8000], [1000, 6000]], "is_habitable": false, "requires_daylight": false },
+    { "id": "rm_bowtie", "level_id": "lvl_gf", "name": "Self Intersecting", "type": "other", "zone": "service", "polygon_mm": [[4000, 6000], [6000, 8000], [6000, 6000], [4000, 8000], [4000, 6000]], "is_habitable": false, "requires_daylight": false },
+    { "id": "rm_overflow", "level_id": "lvl_gf", "name": "Outside Site", "type": "bedroom", "zone": "private", "polygon_mm": [[10500, 1000], [13500, 1000], [13500, 5000], [10500, 5000], [10500, 1000]], "is_habitable": true, "requires_daylight": true }
+  ],
+  "walls": [
+    { "id": "w_s", "level_id": "lvl_gf", "start_mm": [1000, 1000], "end_mm": [5000, 1000], "thickness_mm": 200, "wall_type": "exterior" }
+  ],
+  "openings": [
+    {
+      "id": "dr_main", "level_id": "lvl_gf", "wall_id": "w_s", "kind": "door",
+      "offset_from_start_mm": 500, "width_mm": 1000, "height_mm": 2100, "sill_height_mm": 0,
+      "connects_room_ids": ["exterior", "rm_living"], "is_exterior": true,
+      "swing": { "hinge_side": "start", "opens_into_room_id": "rm_living", "angle_deg": 90, "clear_arc_radius_mm": 1000, "side_sign": 1 }
+    },
+    {
+      "id": "dr_too_wide", "level_id": "lvl_gf", "wall_id": "w_s", "kind": "door",
+      "offset_from_start_mm": 3500, "width_mm": 1200, "height_mm": 2100, "sill_height_mm": 0,
+      "connects_room_ids": ["exterior", "rm_living"], "is_exterior": true
+    }
+  ],
+  "objects": [
+    {
+      "id": "furn_sofa_block", "level_id": "lvl_gf", "room_id": "rm_living", "category": "sofa", "label": "Blocking Sofa",
+      "polygon_mm": [[1400, 1200], [3200, 1200], [3200, 2000], [1400, 2000], [1400, 1200]]
+    }
+  ],
+  "stairs": [
+    { "id": "st_bad", "from_level_id": "lvl_gf", "to_level_id": "lvl_f1", "polygon_mm": [[7000, 6000], [9000, 6000], [9000, 8500], [7000, 8500], [7000, 6000]], "width_mm": 1000, "risers": 10, "riser_height_mm": 150, "tread_depth_mm": 280 }
+  ],
+  "adjacencies": [],
+  "rulepacks": []
+}

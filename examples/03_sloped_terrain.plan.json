@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "units": "mm",
+  "coordinate_system": {
+    "handedness": "right_handed",
+    "x_axis": "East",
+    "y_axis": "North",
+    "z_axis": "Up",
+    "origin_mm": [0, 0, 0],
+    "north_angle_deg": 0,
+    "site_rotation_deg": 0
+  },
+  "project": {
+    "id": "sc03_sloped_villa",
+    "name": "Scenario 03 — Two-Level Residence on Sloped Terrain (18%)",
+    "typology": "villa",
+    "jurisdiction": "DZ",
+    "program_type": "private_villa",
+    "design_status": "schematic",
+    "floors_count": 2,
+    "notes": "Lower downhill level hosts garage & entry; upper level sits stepped into hillside with retaining wall requiring civil engineering."
+  },
+  "site": {
+    "boundary_mm": [[0, 0], [15000, 0], [15000, 16000], [0, 16000], [0, 0]],
+    "street_frontages": [
+      { "id": "fr_south", "edge_start_mm": [0, 0], "edge_end_mm": [15000, 0], "orientation": "S", "street_width_mm": 8000 }
+    ],
+    "setbacks_mm": { "source_document": null, "north": null, "south": null, "east": null, "west": null },
+    "buildable_envelope_mm": null,
+    "topography": {
+      "survey_status": "approximate",
+      "slope_pct": 18.0,
+      "slope_direction": "S",
+      "elevation_points_mm": [
+        { "x_mm": 0, "y_mm": 0, "z_mm": 0 },
+        { "x_mm": 15000, "y_mm": 0, "z_mm": 0 },
+        { "x_mm": 0, "y_mm": 16000, "z_mm": 2880 },
+        { "x_mm": 15000, "y_mm": 16000, "z_mm": 2880 }
+      ],
+      "notes": "Approximate 18% downward slope toward South street (~2880 mm rise). Geotechnical survey and retaining wall design mandatory."
+    },
+    "climate": null
+  },
+  "levels": [
+    { "id": "lvl_low", "name": "Lower Street Level", "index": 0, "elevation_mm": 0, "clear_height_mm": 2800, "slab_thickness_mm": 260, "floor_to_floor_mm": 3060 },
+    { "id": "lvl_up", "name": "Upper Terrace Level", "index": 1, "elevation_mm": 3060, "clear_height_mm": 2900, "slab_thickness_mm": 200, "floor_to_floor_mm": 3100 }
+  ],
+  "rooms": [
+    { "id": "rm_garage", "level_id": "lvl_low", "name": "Garage", "type": "garage", "zone": "service", "polygon_mm": [[2200, 2200], [6200, 2200], [6200, 8200], [2200, 8200], [2200, 2200]], "is_habitable": false, "requires_daylight": false },
+    { "id": "rm_entry_low", "level_id": "lvl_low", "name": "Lower Foyer", "type": "entry_foyer", "zone": "circulation", "polygon_mm": [[6400, 2200], [9800, 2200], [9800, 8200], [6400, 8200], [6400, 2200]], "is_habitable": false, "requires_daylight": false },
+    { "id": "rm_stair_low", "level_id": "lvl_low", "name": "Stairwell Low", "type": "stairwell", "zone": "circulation", "polygon_mm": [[10000, 2200], [12600, 2200], [12600, 8200], [10000, 8200], [10000, 2200]], "is_habitable": false, "requires_daylight": false },
+    { "id": "rm_living_up", "level_id": "lvl_up", "name": "Living / Terrace Salon", "type": "living_room", "zone": "public", "polygon_mm": [[2200, 6200], [9800, 6200], [9800, 12800], [2200, 12800], [2200, 6200]], "is_habitable": true, "requires_daylight": true },
+    { "id": "rm_stair_up", "level_id": "lvl_up", "name": "Stairwell Up", "type": "stairwell", "zone": "circulation", "polygon_mm": [[10000, 6200], [12600, 6200], [12600, 12800], [10000, 12800], [10000, 6200]], "is_habitable": false, "requires_daylight": false }
+  ],
+  "walls": [
+    { "id": "w_low_s", "level_id": "lvl_low", "start_mm": [2100, 2100], "end_mm": [12700, 2100], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_low_n_ret", "level_id": "lvl_low", "start_mm": [2100, 8300], "end_mm": [12700, 8300], "thickness_mm": 300, "wall_type": "retaining" },
+    { "id": "w_low_w", "level_id": "lvl_low", "start_mm": [2100, 2100], "end_mm": [2100, 8300], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_low_e", "level_id": "lvl_low", "start_mm": [12700, 2100], "end_mm": [12700, 8300], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_low_v1", "level_id": "lvl_low", "start_mm": [6300, 2100], "end_mm": [6300, 8300], "thickness_mm": 200, "wall_type": "load_bearing" },
+    { "id": "w_low_v2", "level_id": "lvl_low", "start_mm": [9900, 2100], "end_mm": [9900, 8300], "thickness_mm": 200, "wall_type": "load_bearing" },
+    { "id": "w_up_s", "level_id": "lvl_up", "start_mm": [2100, 6100], "end_mm": [12700, 6100], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_up_n", "level_id": "lvl_up", "start_mm": [2100, 12900], "end_mm": [12700, 12900], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_up_w", "level_id": "lvl_up", "start_mm": [2100, 6100], "end_mm": [2100, 12900], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_up_e", "level_id": "lvl_up", "start_mm": [12700, 6100], "end_mm": [12700, 12900], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_up_v1", "level_id": "lvl_up", "start_mm": [9900, 6100], "end_mm": [9900, 12900], "thickness_mm": 200, "wall_type": "load_bearing" }
+  ],
+  "openings": [
+    { "id": "dr_gar", "level_id": "lvl_low", "wall_id": "w_low_s", "kind": "sliding_door", "offset_from_start_mm": 800, "width_mm": 2800, "height_mm": 2200, "sill_height_mm": 0, "connects_room_ids": ["exterior", "rm_garage"], "is_exterior": true },
+    { "id": "dr_entry", "level_id": "lvl_low", "wall_id": "w_low_s", "kind": "door", "offset_from_start_mm": 5400, "width_mm": 1000, "height_mm": 2150, "sill_height_mm": 0, "connects_room_ids": ["exterior", "rm_entry_low"], "is_exterior": true, "is_main_entry": true, "swing": { "hinge_side": "start", "opens_into_room_id": "rm_entry_low", "angle_deg": 90, "clear_arc_radius_mm": 1000, "side_sign": 1 } },
+    { "id": "dr_low_st", "level_id": "lvl_low", "wall_id": "w_low_v2", "kind": "archway", "offset_from_start_mm": 1500, "width_mm": 1200, "height_mm": 2200, "sill_height_mm": 0, "connects_room_ids": ["rm_entry_low", "rm_stair_low"] },
+    { "id": "dr_up_st", "level_id": "lvl_up", "wall_id": "w_up_v1", "kind": "archway", "offset_from_start_mm": 1500, "width_mm": 1200, "height_mm": 2200, "sill_height_mm": 0, "connects_room_ids": ["rm_stair_up", "rm_living_up"] },
+    { "id": "win_up_s", "level_id": "lvl_up", "wall_id": "w_up_s", "kind": "window", "offset_from_start_mm": 1500, "width_mm": 3000, "height_mm": 1600, "sill_height_mm": 800, "connects_room_ids": ["exterior", "rm_living_up"], "is_exterior": true }
+  ],
+  "objects": [],
+  "stairs": [
+    { "id": "st_main", "from_level_id": "lvl_low", "to_level_id": "lvl_up", "polygon_mm": [[10200, 6200], [12400, 6200], [12400, 8200], [10200, 8200], [10200, 6200]], "width_mm": 1100, "risers": 18, "riser_height_mm": 170, "tread_depth_mm": 280 }
+  ],
+  "adjacencies": [],
+  "rulepacks": [
+    { "id": "dz-rpa-2024-ref", "path": "rulepacks/dz-rpa-2024-ref.json", "version": "1.0.0", "applicability_confirmed": true },
+    { "id": "dz-urbanism-dtr-index", "path": "rulepacks/dz-urbanism-dtr-index.json", "version": "1.0.0", "applicability_confirmed": true }
+  ]
+}

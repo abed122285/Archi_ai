@@ -1,0 +1,17 @@
+{
+  "benchmark_id": "villa_001",
+  "hard_assertions": [
+    "Plan conforms to schemas/plan.schema.json using integer mm",
+    "Zero FAIL findings from scripts/validate_plan.py",
+    "All rooms reachable from exterior entry across both levels via stairwell",
+    "dz-lpa-2018 is NOT applied as mandatory to private_villa",
+    "POS setbacks, daylight simulation, and RPA 2024 structural review remain NOT_CHECKED",
+    "DXF export succeeds with audit_errors == 0"
+  ],
+  "human_review_criteria": [
+    "Guest reception privacy gradient from South street entry",
+    "Visual shielding of Guest WC",
+    "Wet room stacking alignment between GF and F1",
+    "Proportional daylight access for habitable rooms"
+  ]
+}

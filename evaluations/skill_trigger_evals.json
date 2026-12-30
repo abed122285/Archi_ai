@@ -1,0 +1,55 @@
+{
+  "description": "Positive trigger queries and near-miss negative queries for optimizing the 5 core skill descriptions.",
+  "skills": {
+    "arch-brief-program": {
+      "should_trigger": [
+        "Client wants a 4-bedroom R+1 villa with guest salon separate from family area; build the room program and adjacency matrix.",
+        "أريد تحويل طلب الزبون لبناء منزل عائلي إلى جدول مساحات ومصفوفة تجاور مع تحديد النواقص."
+      ],
+      "should_not_trigger": [
+        "Export this validated .plan.json file to DXF layers for AutoCAD.",
+        "Check whether sofa_01 blocks the swing arc of dr_main in layout.plan.json."
+      ]
+    },
+    "architectural-site-analysis": {
+      "should_trigger": [
+        "We have a 10m x 18m parcel sloping 15% toward the east with one street frontage; structure the site constraints and missing POS data.",
+        "حلل أرض بواجهة شمالية واحدة ومنحدر واضح قبل البدء بتوزيع الغرف."
+      ],
+      "should_not_trigger": [
+        "Run OR-Tools CP-SAT to pack five rooms inside a 12m x 10m box.",
+        "Audit the generated DXF file for structural errors."
+      ]
+    },
+    "floorplan-zoning-solver": {
+      "should_trigger": [
+        "Generate a zoning layout and integer-mm .plan.json candidate from this brief and site envelope using CP-SAT.",
+        "اقترح توزيعاً وظيفياً لغرف الفيلا بدون تداخلات وباحترام الخصوصية."
+      ],
+      "should_not_trigger": [
+        "Convert a DXF file into native DWG format.",
+        "Explain the publication date of JORADP n° 13/2018."
+      ]
+    },
+    "floorplan-code-validator": {
+      "should_trigger": [
+        "Validate villa.plan.json for overlaps, door swing collisions, room connectivity, and rulepack scoping.",
+        "افحص المخطط واكتشف الأخطاء الهندسية مع الإحداثيات وخطة التصحيح."
+      ],
+      "should_not_trigger": [
+        "Draft a client interview questionnaire to ask about family lifestyle.",
+        "Write a SketchUp Ruby importer plugin from scratch."
+      ]
+    },
+    "cad-dxf-export": {
+      "should_trigger": [
+        "Export the validated ground floor plan to R2018 DXF with A-* layers, blocks, dimensions, and audit.",
+        "صدّر المخطط المفحوص إلى ملف DXF متوافق مع AutoCAD مع معاينة SVG."
+      ],
+      "should_not_trigger": [
+        "Extract missing inputs from a client's first phone call notes.",
+        "Solve room placement infeasibility for a narrow lot."
+      ]
+    }
+  }
+}

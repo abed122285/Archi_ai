@@ -1,0 +1,25 @@
+{
+  "skill_name": "architectural-site-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Analyze an 8m x 20m narrow plot with street frontage only on the North edge and no POS certificate yet.",
+      "expected_output": "Integer-mm site polygon (8000 x 20000 mm), North street frontage, buildable_envelope_mm=null, explicit data gaps including missing POS setbacks and neighbor conditions.",
+      "assertions": [
+        "Coordinates are integer mm",
+        "buildable_envelope_mm is null (no invented setbacks)",
+        "Flags single-frontage daylight/courtyard strategy as soft constraint"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Site has an approximate 18% downward slope toward the South over 16m depth.",
+      "expected_output": "Topography marked survey_status='approximate', ~2880 mm elevation drop flagged, retaining wall and geotechnical engineer review required.",
+      "assertions": [
+        "survey_status is approximate (not measured)",
+        "Calculates elevation delta (~2880 mm) transparently",
+        "Delegates retaining wall design and soil study to specialist"
+      ]
+    }
+  ]
+}

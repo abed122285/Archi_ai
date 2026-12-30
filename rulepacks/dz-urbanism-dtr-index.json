@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dz-urbanism-dtr-index",
+  "version": "1.0.0",
+  "title": "Algeria Urban Planning (POS/PDAU) & CNERIB DTR Reference Index",
+  "jurisdiction": "DZ",
+  "category": "urban_planning",
+  "description": "Index of parcel-specific urban planning inputs and CNERIB DTR thermal/technical guides. Values vary by commune/wilaya and MUST be supplied from project urbanism certificates — never invented.",
+  "rules": [
+    {
+      "rule_id": "DZ-POS-SETBACKS",
+      "regulation_name": "Communal POS / PDAU & Urbanism Certificate",
+      "article_or_section": "Parcel setbacks, prospect, COS, CES, max height",
+      "publication_date": null,
+      "source_url": null,
+      "jurisdiction": "DZ",
+      "building_types": ["*"],
+      "program_types": ["*"],
+      "applicability_conditions": "Every individual villa, house, or building permit submission in Algeria.",
+      "classification": "mandatory",
+      "check_type": "local_pos_input_required",
+      "numeric_value": null,
+      "unit": "mm",
+      "verification_status": "NEEDS_LOCAL_POS_INPUT",
+      "notes": "Attach the parcel's Certificat d'Urbanisme / POS extract and populate site.setbacks_mm and site.buildable_envelope_mm."
+    },
+    {
+      "rule_id": "DZ-CNERIB-DTR",
+      "regulation_name": "CNERIB Regulatory Technical Documents (DTR)",
+      "article_or_section": "Thermal, envelope, ventilation & general building guides",
+      "publication_date": null,
+      "source_url": "https://www.cnerib.edu.dz/en/communication/faq",
+      "jurisdiction": "DZ",
+      "building_types": ["*"],
+      "program_types": ["*"],
+      "applicability_conditions": "Verify applicable official paper/electronic DTR editions for the project climate zone and typology.",
+      "classification": "mandatory",
+      "check_type": "simulation_required",
+      "numeric_value": null,
+      "unit": null,
+      "verification_status": "NEEDS_PRIMARY_VERIFICATION",
+      "notes": "CNERIB distributes official DTR editions; encode exact clauses only after ingesting the primary document text."
+    }
+  ]
+}

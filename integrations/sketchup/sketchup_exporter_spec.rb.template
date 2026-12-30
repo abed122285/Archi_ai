@@ -1,0 +1,15 @@
+# ARCHI_AI — SketchUp Ruby API Importer Interface Template (UNTESTED)
+# Do NOT treat as operational until executed and verified inside SketchUp.
+
+require 'json'
+
+module ArchiAI
+  module Importer
+    # Expected contract:
+    #   plan_path: absolute path to a validated ARCHI_AI v1.0.0 `.plan.json`
+    #   Returns: { imported_walls: Integer, imported_openings: Integer, errors: Array<String> }
+    def self.import_plan(plan_path)
+      raise NotImplementedError, 'SketchUp Ruby importer is specification-only and untested in ARCHI_AI V1.0.'
+    end
+  end
+end

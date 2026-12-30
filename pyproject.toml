@@ -1,0 +1,33 @@
+[project]
+name = "archi-ai"
+version = "0.1.0"
+description = "Modular, rule-grounded architectural intelligence workflow with deterministic geometry validation and CAD export for Google Antigravity."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ezdxf>=1.4.0",
+    "jsonschema>=4.23.0",
+    "ortools>=9.11.0",
+    "pyyaml>=6.0.2",
+    "shapely>=2.0.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+archi-validate = "archi_ai.cli:validate_main"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/archi_ai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

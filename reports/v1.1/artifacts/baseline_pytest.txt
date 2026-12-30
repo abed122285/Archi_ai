@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/antigravity/abed122285/Archi_ai
+configfile: pyproject.toml
+testpaths: tests
+collected 16 items
+
+tests/test_customizations.py ...                                         [ 18%]
+tests/test_schema.py ...                                                 [ 37%]
+tests/test_solver.py ..                                                  [ 50%]
+tests/test_svg_and_dxf.py ...                                            [ 68%]
+tests/test_validator.py .....                                            [100%]
+
+============================== 16 passed in 2.26s ==============================

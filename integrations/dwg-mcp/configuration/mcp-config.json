@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "dwg-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@dmytro-prototypes/dwg-mcp-server@0.2.6"
+      ],
+      "env": {
+        "DWG_MCP_ALLOWED_ROOTS": "/REPLACE/WITH/ABSOLUTE/PATH/TO/AUTHORIZED_CAD_INBOX",
+        "DWG_MCP_FEEDBACK_LOG": "/REPLACE/WITH/ABSOLUTE/PATH/TO/LOCAL_LOGS/dwg-mcp-feedback.jsonl"
+      }
+    }
+  }
+}

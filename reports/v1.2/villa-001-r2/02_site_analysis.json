@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "villa_001_r2",
+  "coordinate_system": {
+    "handedness": "right_handed",
+    "x_axis": "East",
+    "y_axis": "North",
+    "z_axis": "Up",
+    "origin_mm": [0, 0, 0],
+    "north_angle_deg": 0,
+    "site_rotation_deg": 0
+  },
+  "site": {
+    "boundary_mm": [
+      [0, 0],
+      [18000, 0],
+      [18000, 15000],
+      [0, 15000],
+      [0, 0]
+    ],
+    "area_m2": 270.0,
+    "street_frontages": [
+      {
+        "id": "st_south",
+        "edge_start_mm": [0, 0],
+        "edge_end_mm": [18000, 0],
+        "orientation": "S",
+        "street_width_mm": 10000,
+        "source": "client_stated"
+      }
+    ],
+    "setbacks_mm": {
+      "source_document": null,
+      "north": null,
+      "south": null,
+      "east": null,
+      "west": null,
+      "front": null,
+      "rear": null,
+      "side": null
+    },
+    "buildable_envelope_mm": null,
+    "topography": {
+      "survey_status": "flat_assumed",
+      "slope_pct": null,
+      "slope_direction": null,
+      "elevation_points_mm": [],
+      "notes": "Flat site assumed in brief; NO measured topographic survey provided. Street curb datum assumed Z=0 pending survey."
+    },
+    "climate": null
+  },
+  "schematic_siting_strategy": {
+    "status": "SCHEMATIC_SUGGESTION_PENDING_POS_AND_CLIENT_CONFIRMATION",
+    "footprint_bbox_mm": {
+      "x_min": 2200,
+      "y_min": 3000,
+      "x_max": 11500,
+      "y_max": 12000,
+      "width_mm": 9300,
+      "depth_mm": 9000,
+      "gross_footprint_m2": 83.7,
+      "ces_pct": 31.0
+    },
+    "preliminary_margins_to_parcel_edges_mm": {
+      "west_service_margin": 2200,
+      "south_street_forecourt": 3000,
+      "north_rear_margin": 3000,
+      "east_unified_garden_strip": 6500,
+      "disclaimer": "Preliminary schematic offsets ONLY — NOT verified POS/PDAU setbacks. Verify all distances and vue droite prospect rules against the municipal Certificat d'Urbanisme."
+    },
+    "unbuilt_zone_consolidation": {
+      "total_unbuilt_m2": 186.3,
+      "pct_of_parcel": 69.0,
+      "consolidation_rationale": "Offsetting the villa toward the South-West parcel corner eliminates Round 1's four-sided 'moat' strips and creates a single continuous 132.0 m² East+North L-shaped outdoor space shaded from late-afternoon West sun by the building mass itself.",
+      "zones_schematic_only": [
+        {
+          "id": "ext_parking_driveway_se",
+          "label": "Schematic Off-Street Parking / Driveway (1 car bay, pending client confirmation)",
+          "bbox_mm": [13200, 0, 17200, 5800],
+          "area_m2": 23.2,
+          "status": "suggested_pending_client_confirmation"
+        },
+        {
+          "id": "ext_terrace_east",
+          "label": "Schematic Paved Garden Terrace (adjacent to Kitchen secondary exterior door)",
+          "bbox_mm": [11500, 6200, 15500, 11200],
+          "area_m2": 20.0,
+          "status": "suggested_pending_client_confirmation"
+        },
+        {
+          "id": "ext_garden_east_north",
+          "label": "Unified Private Family Garden (East & North-East L-shape)",
+          "note": "Continuous remaining East (X=[11500..18000]) and North (Y=[12000..15000]) yard outside terrace and parking strip; ~88.8 m² including planting buffers.",
+          "status": "suggested_pending_client_confirmation"
+        },
+        {
+          "id": "ext_forecourt_south",
+          "label": "Front Pedestrian Entry Forecourt (South street gate to main foyer door)",
+          "bbox_mm": [0, 0, 13200, 3000],
+          "area_m2": 39.6,
+          "status": "suggested_pending_client_confirmation"
+        },
+        {
+          "id": "ext_service_passage_west",
+          "label": "West Service / Maintenance Passage (minimized West glazing buffer)",
+          "bbox_mm": [0, 3000, 2200, 12000],
+          "area_m2": 19.8,
+          "status": "suggested_pending_client_confirmation"
+        }
+      ]
+    },
+    "passive_orientation_notes_not_simulation": [
+      "Bioclimatic West-Core layout places stair, hall ends, WC, laundry, dressing, and bathroom along the West edge to buffer habitable rooms from late-afternoon West solar heat gain.",
+      "Habitable rooms (Guest Salon, Kitchen, Master Bedroom, Bedroom 2) face South (winter sun, shading overhangs advised), East (morning sun overlooking private garden), and North (diffuse even light).",
+      "West glazing reduced to 2 high clerestory hall windows totaling 1.12 m² (~4.0% of total exterior glazing area), subject to future CNERIB DTR thermal and Radiance daylight verification.",
+      "East exterior garden/service door off rm_kitchen directly links kitchen/prep activities to the shaded East outdoor terrace.",
+      "North rear margin increased from 2,600 mm (V1.1) to 3,000 mm (V1.2); overlooking privacy (vue droite) remains NOT_CHECKED pending POS/neighbor survey."
+    ]
+  },
+  "data_gaps": [
+    "No municipal POS/PDAU extract or Certificat d'Urbanisme (setbacks_mm and buildable_envelope_mm remain null; rule DZ-POS-SETBACKS = NOT_CHECKED).",
+    "No cadastral deed (livret foncier) or surveyor-verified boundary polygon.",
+    "No measured topographic contour survey (flat_assumed only).",
+    "No geotechnical soil report or RPA 2024 seismic zone / site class determination.",
+    "No official climate zone, wilaya, or prevailing wind data (climate = null).",
+    "No neighbor building heights, boundary walls, or overlooking window survey.",
+    "No utility tie-in coordinates or invert elevations (water, sewer, gas, power, stormwater).",
+    "No client confirmation of parking/garage requirements, boundary wall/gate locations, or terrace landscaping."
+  ]
+}

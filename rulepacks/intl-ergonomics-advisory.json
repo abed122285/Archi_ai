@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "id": "intl-ergonomics-advisory",
+  "version": "1.0.0",
+  "title": "International Residential Ergonomics & Daylight Notes (Advisory Only)",
+  "jurisdiction": "international_reference",
+  "category": "international_advisory",
+  "description": "Advisory-only ergonomic checks inspired by international architectural reference handbooks (e.g. Neufert Architects' Data). These are NOT statutory building codes in Algeria and emit WARNING/NOT_CHECKED rather than legal FAILs.",
+  "rules": [
+    {
+      "rule_id": "INTL-DAYLIGHT-SIM",
+      "regulation_name": "International Daylight Performance Reference",
+      "article_or_section": "Daylight Factor / Solar Access",
+      "publication_date": null,
+      "source_url": null,
+      "jurisdiction": "international_reference",
+      "building_types": ["*"],
+      "program_types": ["*"],
+      "applicability_conditions": "Advisory note for all habitable spaces.",
+      "classification": "advisory",
+      "check_type": "simulation_required",
+      "numeric_value": null,
+      "unit": null,
+      "verification_status": "REQUIRES_SPECIALIST_SIMULATION",
+      "notes": "Window existence in 2D JSON does NOT prove daylight factor, glare control, or thermal comfort; run dedicated simulation."
+    },
+    {
+      "rule_id": "INTL-ERG-CORRIDOR-NOTE",
+      "regulation_name": "Ergonomic Reference (Neufert — Advisory Verification Pending)",
+      "article_or_section": "Single-person / two-person residential corridor clear width",
+      "publication_date": null,
+      "source_url": null,
+      "jurisdiction": "international_reference",
+      "building_types": ["villa", "individual_house", "duplex", "low_rise_residential"],
+      "program_types": ["*"],
+      "applicability_conditions": "Verify exact corridor clearance against cited edition of Neufert Architects' Data before elevating from advisory note.",
+      "classification": "advisory",
+      "check_type": "min_room_width_mm",
+      "room_types": ["corridor"],
+      "numeric_value": 1000,
+      "unit": "mm",
+      "verification_status": "NEEDS_PRIMARY_VERIFICATION",
+      "notes": "Marked NEEDS_PRIMARY_VERIFICATION intentionally so projects must confirm target comfort width against client/accessibility brief."
+    }
+  ]
+}

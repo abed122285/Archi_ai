@@ -1,0 +1,2273 @@
+{
+  "schema_version": "1.0.0",
+  "units": "mm",
+  "coordinate_system": {
+    "handedness": "right_handed",
+    "x_axis": "East",
+    "y_axis": "North",
+    "z_axis": "Up",
+    "origin_mm": [
+      0,
+      0,
+      0
+    ],
+    "north_angle_deg": 0,
+    "site_rotation_deg": 0
+  },
+  "project": {
+    "id": "villa_001_e2e",
+    "name": "VILLA 001 — R+1 Private Family Villa (DZ)",
+    "typology": "villa",
+    "jurisdiction": "DZ",
+    "municipality": null,
+    "program_type": "private_villa",
+    "design_status": "draft_unvalidated",
+    "floors_count": 2,
+    "notes": "End-to-end schematic candidate generated from raw client inputs with no POS/PDAU setbacks, measured topo/geotech report, occupant count, budget, or garage confirmation. LPA 2018 rulepack declared with applicability_confirmed=false (out of scope for private villa)."
+  },
+  "site": {
+    "boundary_mm": [
+      [
+        0,
+        0
+      ],
+      [
+        18000,
+        0
+      ],
+      [
+        18000,
+        15000
+      ],
+      [
+        0,
+        15000
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "street_frontages": [
+      {
+        "id": "sf_south",
+        "edge_start_mm": [
+          0,
+          0
+        ],
+        "edge_end_mm": [
+          18000,
+          0
+        ],
+        "orientation": "S",
+        "street_width_mm": 10000,
+        "source": "client_stated"
+      }
+    ],
+    "setbacks_mm": {
+      "source_document": null,
+      "north": null,
+      "south": null,
+      "east": null,
+      "west": null,
+      "front": null,
+      "rear": null,
+      "side": null
+    },
+    "buildable_envelope_mm": null,
+    "topography": {
+      "survey_status": "flat_assumed",
+      "slope_pct": null,
+      "slope_direction": null,
+      "elevation_points_mm": [],
+      "notes": "Flat terrain assumed for preliminary schematic study only; measured topographic survey and geotechnical report (RPA 2024 site class) pending."
+    },
+    "climate": null
+  },
+  "levels": [
+    {
+      "id": "lvl_gf",
+      "name": "Ground Floor (RDC)",
+      "index": 0,
+      "elevation_mm": 0,
+      "clear_height_mm": 2900,
+      "slab_thickness_mm": 300,
+      "floor_to_floor_mm": 3200
+    },
+    {
+      "id": "lvl_f1",
+      "name": "First Floor (R+1)",
+      "index": 1,
+      "elevation_mm": 3200,
+      "clear_height_mm": 2900,
+      "slab_thickness_mm": 300,
+      "floor_to_floor_mm": 2950
+    }
+  ],
+  "rooms": [
+    {
+      "id": "rm_salon",
+      "level_id": "lvl_gf",
+      "name": "Guest Salon",
+      "type": "guest_salon",
+      "zone": "public",
+      "polygon_mm": [
+        [
+          4400,
+          3900
+        ],
+        [
+          9400,
+          3900
+        ],
+        [
+          9400,
+          8700
+        ],
+        [
+          4400,
+          8700
+        ],
+        [
+          4400,
+          3900
+        ]
+      ],
+      "is_habitable": true,
+      "requires_daylight": true,
+      "is_wet_area": false,
+      "is_exterior": false,
+      "target_area_m2": 24.0,
+      "min_width_mm": 4000,
+      "notes": "Street-facing public reception room with South and West windows; strictly separated from Master Bedroom."
+    },
+    {
+      "id": "rm_kitchen",
+      "level_id": "lvl_gf",
+      "name": "Kitchen",
+      "type": "kitchen",
+      "zone": "service",
+      "polygon_mm": [
+        [
+          4400,
+          7700
+        ],
+        [
+          9400,
+          7700
+        ],
+        [
+          9400,
+          10900
+        ],
+        [
+          4400,
+          10900
+        ],
+        [
+          4400,
+          7700
+        ]
+      ],
+      "is_habitable": false,
+      "requires_daylight": true,
+      "is_wet_area": true,
+      "is_exterior": false,
+      "target_area_m2": 16.0,
+      "min_width_mm": 3000,
+      "notes": "Rear NW kitchen with North and West daylight, visually shielded from Guest Salon."
+    },
+    {
+      "id": "rm_foyer",
+      "level_id": "lvl_gf",
+      "name": "Entry Foyer",
+      "type": "entry_foyer",
+      "zone": "circulation",
+      "polygon_mm": [
+        [
+          9600,
+          3900
+        ],
+        [
+          13600,
+          3900
+        ],
+        [
+          13600,
+          5800
+        ],
+        [
+          9600,
+          5800
+        ],
+        [
+          9600,
+          3900
+        ]
+      ],
+      "is_habitable": false,
+      "requires_daylight": false,
+      "is_wet_area": false,
+      "is_exterior": false,
+      "notes": "Main South entry vestibule buffering direct sightlines to service and private zones."
+    },
+    {
+      "id": "rm_hall_gf",
+      "level_id": "lvl_gf",
+      "name": "Ground Floor Hall",
+      "type": "hall",
+      "zone": "circulation",
+      "polygon_mm": [
+        [
+          9600,
+          5900
+        ],
+        [
+          11100,
+          5900
+        ],
+        [
+          11100,
+          12100
+        ],
+        [
+          9600,
+          12100
+        ],
+        [
+          9600,
+          5900
+        ]
+      ],
+      "is_habitable": false,
+      "requires_daylight": false,
+      "is_wet_area": false,
+      "is_exterior": false,
+      "min_width_mm": 1000,
+      "notes": "Daylit N-S circulation spine linking foyer, kitchen, stairwell, and guest WC."
+    },
+    {
+      "id": "rm_stair_gf",
+      "level_id": "lvl_gf",
+      "name": "Stairwell (GF)",
+      "type": "stairwell",
+      "zone": "circulation",
+      "polygon_mm": [
+        [
+          11200,
+          5900
+        ],
+        [
+          13600,
+          5900
+        ],
+        [
+          13600,
+          9900
+        ],
+        [
+          11200,
+          9900
+        ],
+        [
+          11200,
+          5900
+        ]
+      ],
+      "is_habitable": false,
+      "requires_daylight": false,
+      "is_wet_area": false,
+      "is_exterior": false,
+      "notes": "Two-flight U-shaped dog-leg stair (20R x 160 mm = 3200 mm, T=300 mm, 1100 mm flights)."
+    },
+    {
+      "id": "rm_wc_gf",
+      "level_id": "lvl_gf",
+      "name": "Guest WC",
+      "type": "wc",
+      "zone": "service",
+      "polygon_mm": [
+        [
+          11200,
+          10000
+        ],
+        [
+          13600,
+          10000
+        ],
+        [
+          13600,
+          12100
+        ],
+        [
+          11200,
+          12100
+        ],
+        [
+          11200,
+          10000
+        ]
+      ],
+      "is_habitable": false,
+      "requires_daylight": false,
+      "is_wet_area": true,
+      "is_exterior": false,
+      "notes": "Oversized (5.04 m²) to stack 100% beneath F1 Family Bathroom; optional cloak/storage partition possible upon client feedback."
+    },
+    {
+      "id": "rm_master",
+      "level_id": "lvl_f1",
+      "name": "Master Bedroom",
+      "type": "master_bedroom",
+      "zone": "private",
+      "polygon_mm": [
+        [
+          4400,
+          3900
+        ],
+        [
+          9400,
+          3900
+        ],
+        [
+          9400,
+          7900
+        ],
+        [
+          4400,
+          7900
+        ],
+        [
+          4400,
+          3900
+        ]
+      ],
+      "is_habitable": true,
+      "requires_daylight": true,
+      "is_wet_area": false,
+      "is_exterior": false,
+      "target_area_m2": 20.0,
+      "min_width_mm": 3600,
+      "notes": "Private SW master bedroom on F1 with South and West daylight; strictly separated from Guest Salon."
+    },
+    {
+      "id": "rm_bed2",
+      "level_id": "lvl_f1",
+      "name": "Bedroom 2",
+      "type": "bedroom",
+      "zone": "private",
+      "polygon_mm": [
+        [
+          16400,
+          8000
+        ],
+        [
+          19900,
+          8000
+        ],
+        [
+          19900,
+          12100
+        ],
+        [
+          16400,
+          12100
+        ],
+        [
+          16400,
+          8000
+        ]
+      ],
+      "is_habitable": true,
+      "requires_daylight": true,
+      "is_wet_area": false,
+      "is_exterior": false,
+      "target_area_m2": 14.0,
+      "min_width_mm": 3000,
+      "notes": "NW bedroom stepped in 1500 mm from West wall to match target ~14 m² with balanced proportions; West wall sits over GF Kitchen requiring transfer beam verification."
+    },
+    {
+      "id": "rm_hall_f1",
+      "level_id": "lvl_f1",
+      "name": "First Floor Hall",
+      "type": "hall",
+      "zone": "circulation",
+      "polygon_mm": [
+        [
+          9600,
+          5900
+        ],
+        [
+          11100,
+          5900
+        ],
+        [
+          11100,
+          12100
+        ],
+        [
+          9600,
+          12100
+        ],
+        [
+          9600,
+          5900
+        ]
+      ],
+      "is_habitable": false,
+      "requires_daylight": false,
+      "is_wet_area": false,
+      "is_exterior": false,
+      "min_width_mm": 1000,
+      "notes": "Cross-ventilated N-S upper hall directly stacked over GF hall with South and North windows."
+    },
+    {
+      "id": "rm_stair_f1",
+      "level_id": "lvl_f1",
+      "name": "Stairwell (F1)",
+      "type": "stairwell",
+      "zone": "circulation",
+      "polygon_mm": [
+        [
+          11200,
+          5900
+        ],
+        [
+          13600,
+          5900
+        ],
+        [
+          13600,
+          9900
+        ],
+        [
+          11200,
+          9900
+        ],
+        [
+          11200,
+          5900
+        ]
+      ],
+      "is_habitable": false,
+      "requires_daylight": false,
+      "is_wet_area": false,
+      "is_exterior": false,
+      "notes": "Upper stairwell opening aligned 100% vertically over GF stairwell."
+    },
+    {
+      "id": "rm_bath_f1",
+      "level_id": "lvl_f1",
+      "name": "Family Bathroom",
+      "type": "bathroom",
+      "zone": "service",
+      "polygon_mm": [
+        [
+          11200,
+          10000
+        ],
+        [
+          13600,
+          10000
+        ],
+        [
+          13600,
+          12100
+        ],
+        [
+          11200,
+          12100
+        ],
+        [
+          11200,
+          10000
+        ]
+      ],
+      "is_habitable": false,
+      "requires_daylight": false,
+      "is_wet_area": true,
+      "is_exterior": false,
+      "notes": "Stacked 100% vertically above GF Guest WC for direct soil/vent riser."
+    }
+  ],
+  "walls": [
+    {
+      "id": "w_gf_ext_s",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        4100,
+        3750
+      ],
+      "end_mm": [
+        13900,
+        3750
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_salon",
+        "rm_foyer",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_gf_ext_n",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        4100,
+        12250
+      ],
+      "end_mm": [
+        13900,
+        12250
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_kitchen",
+        "rm_hall_gf",
+        "rm_wc_gf",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_gf_ext_w",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        4250,
+        3600
+      ],
+      "end_mm": [
+        4250,
+        12400
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_salon",
+        "rm_kitchen",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_gf_ext_e",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        13750,
+        3600
+      ],
+      "end_mm": [
+        13750,
+        12400
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_foyer",
+        "rm_stair_gf",
+        "rm_wc_gf",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_gf_spine",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        9500,
+        3900
+      ],
+      "end_mm": [
+        9500,
+        12100
+      ],
+      "thickness_mm": 200,
+      "wall_type": "load_bearing",
+      "material": "rc_masonry_schematic",
+      "room_ids": [
+        "rm_salon",
+        "rm_kitchen",
+        "rm_foyer",
+        "rm_hall_gf"
+      ]
+    },
+    {
+      "id": "w_gf_salon_kit",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        4400,
+        8800
+      ],
+      "end_mm": [
+        9400,
+        8800
+      ],
+      "thickness_mm": 200,
+      "wall_type": "load_bearing",
+      "material": "rc_masonry_schematic",
+      "room_ids": [
+        "rm_salon",
+        "rm_kitchen"
+      ]
+    },
+    {
+      "id": "w_gf_foyer_n",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        9600,
+        5850
+      ],
+      "end_mm": [
+        13600,
+        5850
+      ],
+      "thickness_mm": 100,
+      "wall_type": "partition",
+      "material": "brick_partition_schematic",
+      "room_ids": [
+        "rm_foyer",
+        "rm_hall_gf",
+        "rm_stair_gf"
+      ]
+    },
+    {
+      "id": "w_gf_hall_e",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        11150,
+        5900
+      ],
+      "end_mm": [
+        11150,
+        12100
+      ],
+      "thickness_mm": 100,
+      "wall_type": "partition",
+      "material": "brick_partition_schematic",
+      "room_ids": [
+        "rm_hall_gf",
+        "rm_stair_gf",
+        "rm_wc_gf"
+      ]
+    },
+    {
+      "id": "w_gf_stair_wc",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        11200,
+        9950
+      ],
+      "end_mm": [
+        13600,
+        9950
+      ],
+      "thickness_mm": 100,
+      "wall_type": "partition",
+      "material": "brick_partition_schematic",
+      "room_ids": [
+        "rm_stair_gf",
+        "rm_wc_gf"
+      ]
+    },
+    {
+      "id": "w_f1_ext_s_master",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        4100,
+        3750
+      ],
+      "end_mm": [
+        9700,
+        3750
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_master",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_f1_ext_w_master",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        4250,
+        3600
+      ],
+      "end_mm": [
+        4250,
+        8200
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_master",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_f1_ext_n_master",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        4100,
+        8050
+      ],
+      "end_mm": [
+        5900,
+        8050
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_master",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_f1_ext_w_bed2",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        5750,
+        7900
+      ],
+      "end_mm": [
+        5750,
+        12400
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_bed2",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_f1_ext_n",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        5600,
+        12250
+      ],
+      "end_mm": [
+        13900,
+        12250
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_bed2",
+        "rm_hall_f1",
+        "rm_bath_f1",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_f1_ext_e",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        13750,
+        5600
+      ],
+      "end_mm": [
+        13750,
+        12400
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_stair_f1",
+        "rm_bath_f1",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_f1_ext_s_east",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        9400,
+        5750
+      ],
+      "end_mm": [
+        13900,
+        5750
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_hall_f1",
+        "rm_stair_f1",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_f1_ext_e_master",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        9550,
+        3600
+      ],
+      "end_mm": [
+        9550,
+        5900
+      ],
+      "thickness_mm": 300,
+      "wall_type": "exterior",
+      "material": "double_brick_insulated_schematic",
+      "room_ids": [
+        "rm_master",
+        "exterior"
+      ]
+    },
+    {
+      "id": "w_f1_spine",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        9500,
+        5900
+      ],
+      "end_mm": [
+        9500,
+        12100
+      ],
+      "thickness_mm": 200,
+      "wall_type": "load_bearing",
+      "material": "rc_masonry_schematic",
+      "room_ids": [
+        "rm_master",
+        "rm_bed2",
+        "rm_hall_f1"
+      ]
+    },
+    {
+      "id": "w_f1_master_bed2",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        5900,
+        7950
+      ],
+      "end_mm": [
+        9400,
+        7950
+      ],
+      "thickness_mm": 100,
+      "wall_type": "partition",
+      "material": "brick_partition_schematic",
+      "room_ids": [
+        "rm_master",
+        "rm_bed2"
+      ]
+    },
+    {
+      "id": "w_f1_hall_e",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        11150,
+        5900
+      ],
+      "end_mm": [
+        11150,
+        12100
+      ],
+      "thickness_mm": 100,
+      "wall_type": "partition",
+      "material": "brick_partition_schematic",
+      "room_ids": [
+        "rm_hall_f1",
+        "rm_stair_f1",
+        "rm_bath_f1"
+      ]
+    },
+    {
+      "id": "w_f1_stair_bath",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        11200,
+        9950
+      ],
+      "end_mm": [
+        13600,
+        9950
+      ],
+      "thickness_mm": 100,
+      "wall_type": "partition",
+      "material": "brick_partition_schematic",
+      "room_ids": [
+        "rm_stair_f1",
+        "rm_bath_f1"
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_win_salon_s",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_ext_s",
+      "kind": "window",
+      "offset_from_start_mm": 9500,
+      "width_mm": 2400,
+      "height_mm": 1500,
+      "sill_height_mm": 800,
+      "connects_room_ids": [
+        "rm_salon",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_foyer_s",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_ext_s",
+      "kind": "window",
+      "offset_from_start_mm": 6400,
+      "width_mm": 1000,
+      "height_mm": 1400,
+      "sill_height_mm": 900,
+      "connects_room_ids": [
+        "rm_foyer",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_door_main",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_ext_s",
+      "kind": "door",
+      "offset_from_start_mm": 8100,
+      "width_mm": 1000,
+      "height_mm": 2200,
+      "sill_height_mm": 0,
+      "connects_room_ids": [
+        "exterior",
+        "rm_foyer"
+      ],
+      "is_exterior": true,
+      "is_main_entry": true,
+      "is_egress": true,
+      "swing": {
+        "hinge_side": "end",
+        "opens_into_room_id": "rm_foyer",
+        "angle_deg": 90,
+        "clear_arc_radius_mm": 1000,
+        "side_sign": 1
+      }
+    },
+    {
+      "id": "op_win_salon_w",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_ext_w",
+      "kind": "window",
+      "offset_from_start_mm": 1700,
+      "width_mm": 2000,
+      "height_mm": 1500,
+      "sill_height_mm": 900,
+      "connects_room_ids": [
+        "rm_salon",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_kitchen_w",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_ext_w",
+      "kind": "window",
+      "offset_from_start_mm": 6000,
+      "width_mm": 1400,
+      "height_mm": 1200,
+      "sill_height_mm": 1100,
+      "connects_room_ids": [
+        "rm_kitchen",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_kitchen_n",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_ext_n",
+      "kind": "window",
+      "offset_from_start_mm": 1500,
+      "width_mm": 1800,
+      "height_mm": 1200,
+      "sill_height_mm": 1100,
+      "connects_room_ids": [
+        "rm_kitchen",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_hall_gf_n",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_ext_n",
+      "kind": "window",
+      "offset_from_start_mm": 5800,
+      "width_mm": 900,
+      "height_mm": 1400,
+      "sill_height_mm": 900,
+      "connects_room_ids": [
+        "rm_hall_gf",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_wc_gf_n",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_ext_n",
+      "kind": "window",
+      "offset_from_start_mm": 7700,
+      "width_mm": 800,
+      "height_mm": 700,
+      "sill_height_mm": 1600,
+      "connects_room_ids": [
+        "rm_wc_gf",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_stair_gf_e",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_ext_e",
+      "kind": "window",
+      "offset_from_start_mm": 3600,
+      "width_mm": 1400,
+      "height_mm": 1600,
+      "sill_height_mm": 900,
+      "connects_room_ids": [
+        "rm_stair_gf",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_door_salon",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_spine",
+      "kind": "door",
+      "offset_from_start_mm": 500,
+      "width_mm": 900,
+      "height_mm": 2150,
+      "sill_height_mm": 0,
+      "connects_room_ids": [
+        "rm_foyer",
+        "rm_salon"
+      ],
+      "is_exterior": false,
+      "swing": {
+        "hinge_side": "start",
+        "opens_into_room_id": "rm_salon",
+        "angle_deg": 90,
+        "clear_arc_radius_mm": 900,
+        "side_sign": 1
+      }
+    },
+    {
+      "id": "op_door_kitchen",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_spine",
+      "kind": "door",
+      "offset_from_start_mm": 5250,
+      "width_mm": 900,
+      "height_mm": 2150,
+      "sill_height_mm": 0,
+      "connects_room_ids": [
+        "rm_hall_gf",
+        "rm_kitchen"
+      ],
+      "is_exterior": false,
+      "swing": {
+        "hinge_side": "start",
+        "opens_into_room_id": "rm_kitchen",
+        "angle_deg": 90,
+        "clear_arc_radius_mm": 900,
+        "side_sign": 1
+      }
+    },
+    {
+      "id": "op_arch_foyer_hall",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_foyer_n",
+      "kind": "archway",
+      "offset_from_start_mm": 150,
+      "width_mm": 1200,
+      "height_mm": 2200,
+      "sill_height_mm": 0,
+      "connects_room_ids": [
+        "rm_foyer",
+        "rm_hall_gf"
+      ],
+      "is_exterior": false,
+      "swing": null
+    },
+    {
+      "id": "op_arch_hall_stair_gf",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_hall_e",
+      "kind": "archway",
+      "offset_from_start_mm": 300,
+      "width_mm": 1200,
+      "height_mm": 2200,
+      "sill_height_mm": 0,
+      "connects_room_ids": [
+        "rm_hall_gf",
+        "rm_stair_gf"
+      ],
+      "is_exterior": false,
+      "swing": null
+    },
+    {
+      "id": "op_door_wc_gf",
+      "level_id": "lvl_gf",
+      "wall_id": "w_gf_hall_e",
+      "kind": "door",
+      "offset_from_start_mm": 4250,
+      "width_mm": 800,
+      "height_mm": 2100,
+      "sill_height_mm": 0,
+      "connects_room_ids": [
+        "rm_hall_gf",
+        "rm_wc_gf"
+      ],
+      "is_exterior": false,
+      "swing": {
+        "hinge_side": "start",
+        "opens_into_room_id": "rm_wc_gf",
+        "angle_deg": 90,
+        "clear_arc_radius_mm": 800,
+        "side_sign": -1
+      }
+    },
+    {
+      "id": "op_win_master_s",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_ext_s_master",
+      "kind": "window",
+      "offset_from_start_mm": 1100,
+      "width_mm": 1800,
+      "height_mm": 1500,
+      "sill_height_mm": 800,
+      "connects_room_ids": [
+        "rm_master",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_master_w",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_ext_w_master",
+      "kind": "window",
+      "offset_from_start_mm": 1500,
+      "width_mm": 1600,
+      "height_mm": 1500,
+      "sill_height_mm": 800,
+      "connects_room_ids": [
+        "rm_master",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_bed2_w",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_ext_w_bed2",
+      "kind": "window",
+      "offset_from_start_mm": 350,
+      "width_mm": 1000,
+      "height_mm": 1400,
+      "sill_height_mm": 900,
+      "connects_room_ids": [
+        "rm_bed2",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_bed2_n",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_ext_n",
+      "kind": "window",
+      "offset_from_start_mm": 800,
+      "width_mm": 1600,
+      "height_mm": 1400,
+      "sill_height_mm": 900,
+      "connects_room_ids": [
+        "rm_bed2",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_hall_f1_n",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_ext_n",
+      "kind": "window",
+      "offset_from_start_mm": 4300,
+      "width_mm": 900,
+      "height_mm": 1400,
+      "sill_height_mm": 900,
+      "connects_room_ids": [
+        "rm_hall_f1",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_bath_f1_n",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_ext_n",
+      "kind": "window",
+      "offset_from_start_mm": 6400,
+      "width_mm": 1000,
+      "height_mm": 700,
+      "sill_height_mm": 1600,
+      "connects_room_ids": [
+        "rm_bath_f1",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_hall_f1_s",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_ext_s_east",
+      "kind": "window",
+      "offset_from_start_mm": 500,
+      "width_mm": 900,
+      "height_mm": 1400,
+      "sill_height_mm": 900,
+      "connects_room_ids": [
+        "rm_hall_f1",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_win_stair_f1_e",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_ext_e",
+      "kind": "window",
+      "offset_from_start_mm": 1600,
+      "width_mm": 1400,
+      "height_mm": 1600,
+      "sill_height_mm": 900,
+      "connects_room_ids": [
+        "rm_stair_f1",
+        "exterior"
+      ],
+      "is_exterior": true,
+      "swing": null
+    },
+    {
+      "id": "op_door_master",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_spine",
+      "kind": "door",
+      "offset_from_start_mm": 750,
+      "width_mm": 900,
+      "height_mm": 2150,
+      "sill_height_mm": 0,
+      "connects_room_ids": [
+        "rm_hall_f1",
+        "rm_master"
+      ],
+      "is_exterior": false,
+      "swing": {
+        "hinge_side": "end",
+        "opens_into_room_id": "rm_master",
+        "angle_deg": 90,
+        "clear_arc_radius_mm": 900,
+        "side_sign": 1
+      }
+    },
+    {
+      "id": "op_arch_hall_stair_f1",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_hall_e",
+      "kind": "archway",
+      "offset_from_start_mm": 300,
+      "width_mm": 1200,
+      "height_mm": 2200,
+      "sill_height_mm": 0,
+      "connects_room_ids": [
+        "rm_hall_f1",
+        "rm_stair_f1"
+      ],
+      "is_exterior": false,
+      "swing": null
+    },
+    {
+      "id": "op_door_bath_f1",
+      "level_id": "lvl_f1",
+      "wall_id": "w_f1_hall_e",
+      "kind": "door",
+      "offset_from_start_mm": 4250,
+      "width_mm": 800,
+      "height_mm": 2100,
+      "sill_height_mm": 0,
+      "connects_room_ids": [
+        "rm_hall_f1",
+        "rm_bath_f1"
+      ],
+      "is_exterior": false,
+      "swing": {
+        "hinge_side": "start",
+        "opens_into_room_id": "rm_bath_f1",
+        "angle_deg": 90,
+        "clear_arc_radius_mm": 800,
+        "side_sign": -1
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj_sofa_salon_main",
+      "level_id": "lvl_gf",
+      "room_id": "rm_salon",
+      "category": "sofa",
+      "label": "Sofa 3-Seat",
+      "polygon_mm": [
+        [
+          4650,
+          5100
+        ],
+        [
+          5550,
+          5100
+        ],
+        [
+          5550,
+          7500
+        ],
+        [
+          4650,
+          7500
+        ],
+        [
+          4650,
+          5100
+        ]
+      ],
+      "height_mm": 850,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_sofa_salon_side",
+      "level_id": "lvl_gf",
+      "room_id": "rm_salon",
+      "category": "sofa",
+      "label": "Sofa 2-Seat",
+      "polygon_mm": [
+        [
+          6000,
+          7600
+        ],
+        [
+          7800,
+          7600
+        ],
+        [
+          7800,
+          8450
+        ],
+        [
+          6000,
+          8450
+        ],
+        [
+          6000,
+          7600
+        ]
+      ],
+      "height_mm": 850,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_coffee_table_salon",
+      "level_id": "lvl_gf",
+      "room_id": "rm_salon",
+      "category": "table",
+      "label": "Coffee Table",
+      "polygon_mm": [
+        [
+          6200,
+          5700
+        ],
+        [
+          7400,
+          5700
+        ],
+        [
+          7400,
+          6600
+        ],
+        [
+          6200,
+          6600
+        ],
+        [
+          6200,
+          5700
+        ]
+      ],
+      "height_mm": 450,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_console_salon",
+      "level_id": "lvl_gf",
+      "room_id": "rm_salon",
+      "category": "cabinet",
+      "label": "TV Console",
+      "polygon_mm": [
+        [
+          8900,
+          6100
+        ],
+        [
+          9300,
+          6100
+        ],
+        [
+          9300,
+          7900
+        ],
+        [
+          8900,
+          7900
+        ],
+        [
+          8900,
+          6100
+        ]
+      ],
+      "height_mm": 600,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_console_foyer",
+      "level_id": "lvl_gf",
+      "room_id": "rm_foyer",
+      "category": "cabinet",
+      "label": "Foyer Console",
+      "polygon_mm": [
+        [
+          10400,
+          5350
+        ],
+        [
+          11500,
+          5350
+        ],
+        [
+          11500,
+          5700
+        ],
+        [
+          10400,
+          5700
+        ],
+        [
+          10400,
+          5350
+        ]
+      ],
+      "height_mm": 800,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_kitchen_counter_n",
+      "level_id": "lvl_gf",
+      "room_id": "rm_kitchen",
+      "category": "kitchen_counter",
+      "label": "Kitchen Counter (N)",
+      "polygon_mm": [
+        [
+          4500,
+          11400
+        ],
+        [
+          8300,
+          11400
+        ],
+        [
+          8300,
+          12050
+        ],
+        [
+          4500,
+          12050
+        ],
+        [
+          4500,
+          11400
+        ]
+      ],
+      "height_mm": 900,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_kitchen_counter_w",
+      "level_id": "lvl_gf",
+      "room_id": "rm_kitchen",
+      "category": "kitchen_counter",
+      "label": "Kitchen Counter (W)",
+      "polygon_mm": [
+        [
+          4500,
+          9100
+        ],
+        [
+          5150,
+          9100
+        ],
+        [
+          5150,
+          11350
+        ],
+        [
+          4500,
+          11350
+        ],
+        [
+          4500,
+          9100
+        ]
+      ],
+      "height_mm": 900,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_kitchen_table",
+      "level_id": "lvl_gf",
+      "room_id": "rm_kitchen",
+      "category": "table",
+      "label": "Breakfast Table",
+      "polygon_mm": [
+        [
+          6200,
+          9300
+        ],
+        [
+          7600,
+          9300
+        ],
+        [
+          7600,
+          10200
+        ],
+        [
+          6200,
+          10200
+        ],
+        [
+          6200,
+          9300
+        ]
+      ],
+      "height_mm": 750,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_wc_toilet_gf",
+      "level_id": "lvl_gf",
+      "room_id": "rm_wc_gf",
+      "category": "toilet",
+      "label": "WC",
+      "polygon_mm": [
+        [
+          12800,
+          10250
+        ],
+        [
+          13550,
+          10250
+        ],
+        [
+          13550,
+          10700
+        ],
+        [
+          12800,
+          10700
+        ],
+        [
+          12800,
+          10250
+        ]
+      ],
+      "height_mm": 780,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_wc_basin_gf",
+      "level_id": "lvl_gf",
+      "room_id": "rm_wc_gf",
+      "category": "sink",
+      "label": "Vanity Basin",
+      "polygon_mm": [
+        [
+          12200,
+          11500
+        ],
+        [
+          13200,
+          11500
+        ],
+        [
+          13200,
+          12050
+        ],
+        [
+          12200,
+          12050
+        ],
+        [
+          12200,
+          11500
+        ]
+      ],
+      "height_mm": 850,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_bed_master",
+      "level_id": "lvl_f1",
+      "room_id": "rm_master",
+      "category": "bed",
+      "label": "Master Bed",
+      "polygon_mm": [
+        [
+          5600,
+          5800
+        ],
+        [
+          7400,
+          5800
+        ],
+        [
+          7400,
+          7850
+        ],
+        [
+          5600,
+          7850
+        ],
+        [
+          5600,
+          5800
+        ]
+      ],
+      "height_mm": 550,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_ns_master_w",
+      "level_id": "lvl_f1",
+      "room_id": "rm_master",
+      "category": "nightstand",
+      "label": "Nightstand",
+      "polygon_mm": [
+        [
+          5050,
+          7400
+        ],
+        [
+          5500,
+          7400
+        ],
+        [
+          5500,
+          7850
+        ],
+        [
+          5050,
+          7850
+        ],
+        [
+          5050,
+          7400
+        ]
+      ],
+      "height_mm": 500,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_ns_master_e",
+      "level_id": "lvl_f1",
+      "room_id": "rm_master",
+      "category": "nightstand",
+      "label": "Nightstand",
+      "polygon_mm": [
+        [
+          7500,
+          7400
+        ],
+        [
+          7950,
+          7400
+        ],
+        [
+          7950,
+          7850
+        ],
+        [
+          7500,
+          7850
+        ],
+        [
+          7500,
+          7400
+        ]
+      ],
+      "height_mm": 500,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_wardrobe_master",
+      "level_id": "lvl_f1",
+      "room_id": "rm_master",
+      "category": "wardrobe",
+      "label": "Wardrobe",
+      "polygon_mm": [
+        [
+          7400,
+          3950
+        ],
+        [
+          9300,
+          3950
+        ],
+        [
+          9300,
+          4550
+        ],
+        [
+          7400,
+          4550
+        ],
+        [
+          7400,
+          3950
+        ]
+      ],
+      "height_mm": 2200,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_bed_bed2",
+      "level_id": "lvl_f1",
+      "room_id": "rm_bed2",
+      "category": "bed",
+      "label": "Bed 2",
+      "polygon_mm": [
+        [
+          5950,
+          9300
+        ],
+        [
+          7950,
+          9300
+        ],
+        [
+          7950,
+          10700
+        ],
+        [
+          5950,
+          10700
+        ],
+        [
+          5950,
+          9300
+        ]
+      ],
+      "height_mm": 550,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_desk_bed2",
+      "level_id": "lvl_f1",
+      "room_id": "rm_bed2",
+      "category": "desk",
+      "label": "Desk",
+      "polygon_mm": [
+        [
+          6600,
+          11450
+        ],
+        [
+          7800,
+          11450
+        ],
+        [
+          7800,
+          12050
+        ],
+        [
+          6600,
+          12050
+        ],
+        [
+          6600,
+          11450
+        ]
+      ],
+      "height_mm": 750,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_wardrobe_bed2",
+      "level_id": "lvl_f1",
+      "room_id": "rm_bed2",
+      "category": "wardrobe",
+      "label": "Wardrobe",
+      "polygon_mm": [
+        [
+          8750,
+          9700
+        ],
+        [
+          9350,
+          9700
+        ],
+        [
+          9350,
+          11500
+        ],
+        [
+          8750,
+          11500
+        ],
+        [
+          8750,
+          9700
+        ]
+      ],
+      "height_mm": 2200,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_bathtub_f1",
+      "level_id": "lvl_f1",
+      "room_id": "rm_bath_f1",
+      "category": "bathtub",
+      "label": "Bathtub",
+      "polygon_mm": [
+        [
+          11850,
+          11300
+        ],
+        [
+          13550,
+          11300
+        ],
+        [
+          13550,
+          12050
+        ],
+        [
+          11850,
+          12050
+        ],
+        [
+          11850,
+          11300
+        ]
+      ],
+      "height_mm": 550,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_vanity_f1",
+      "level_id": "lvl_f1",
+      "room_id": "rm_bath_f1",
+      "category": "sink",
+      "label": "Vanity",
+      "polygon_mm": [
+        [
+          13050,
+          10300
+        ],
+        [
+          13550,
+          10300
+        ],
+        [
+          13550,
+          11200
+        ],
+        [
+          13050,
+          11200
+        ],
+        [
+          13050,
+          10300
+        ]
+      ],
+      "height_mm": 850,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_toilet_f1",
+      "level_id": "lvl_f1",
+      "room_id": "rm_bath_f1",
+      "category": "toilet",
+      "label": "WC",
+      "polygon_mm": [
+        [
+          12250,
+          10050
+        ],
+        [
+          12700,
+          10050
+        ],
+        [
+          12700,
+          10750
+        ],
+        [
+          12250,
+          10750
+        ],
+        [
+          12250,
+          10050
+        ]
+      ],
+      "height_mm": 780,
+      "blocks_door_swing": true
+    },
+    {
+      "id": "obj_injected_blocker",
+      "level_id": "lvl_gf",
+      "room_id": "rm_foyer",
+      "category": "cabinet",
+      "label": "Injected Blocker",
+      "polygon_mm": [
+        [
+          12450,
+          3950
+        ],
+        [
+          12950,
+          3950
+        ],
+        [
+          12950,
+          4450
+        ],
+        [
+          12450,
+          4450
+        ],
+        [
+          12450,
+          3950
+        ]
+      ],
+      "blocks_door_swing": true
+    }
+  ],
+  "stairs": [
+    {
+      "id": "st_main",
+      "from_level_id": "lvl_gf",
+      "to_level_id": "lvl_f1",
+      "polygon_mm": [
+        [
+          11200,
+          5900
+        ],
+        [
+          13600,
+          5900
+        ],
+        [
+          13600,
+          9900
+        ],
+        [
+          11200,
+          9900
+        ],
+        [
+          11200,
+          5900
+        ]
+      ],
+      "width_mm": 1100,
+      "risers": 14,
+      "riser_height_mm": 160,
+      "tread_depth_mm": 300,
+      "direction": "u_shape_north_then_south"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "dim_gf_outer_w",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        4100,
+        3600
+      ],
+      "end_mm": [
+        13900,
+        3600
+      ],
+      "offset_mm": -600,
+      "label": "GF Outer Width"
+    },
+    {
+      "id": "dim_gf_outer_d",
+      "level_id": "lvl_gf",
+      "start_mm": [
+        4100,
+        3600
+      ],
+      "end_mm": [
+        4100,
+        12400
+      ],
+      "offset_mm": 600,
+      "label": "GF Outer Depth"
+    },
+    {
+      "id": "dim_f1_master_w",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        4100,
+        3600
+      ],
+      "end_mm": [
+        9700,
+        3600
+      ],
+      "offset_mm": -600,
+      "label": "F1 Master Wing Width"
+    },
+    {
+      "id": "dim_f1_north_w",
+      "level_id": "lvl_f1",
+      "start_mm": [
+        5600,
+        12400
+      ],
+      "end_mm": [
+        13900,
+        12400
+      ],
+      "offset_mm": 600,
+      "label": "F1 North Facade Width"
+    }
+  ],
+  "adjacencies": [
+    {
+      "id": "adj_privacy_salon_master",
+      "from_room_id": "rm_salon",
+      "to_room_id": "rm_master",
+      "relation": "separated",
+      "priority": "hard",
+      "notes": "Hard privacy rule: guest salon (GF public) and master bedroom (F1 private) must remain strictly separated."
+    },
+    {
+      "id": "adj_foyer_salon",
+      "from_room_id": "rm_foyer",
+      "to_room_id": "rm_salon",
+      "relation": "required_door",
+      "priority": "hard",
+      "notes": "Direct guest entry from Entry Foyer into Guest Salon."
+    },
+    {
+      "id": "adj_foyer_hall",
+      "from_room_id": "rm_foyer",
+      "to_room_id": "rm_hall_gf",
+      "relation": "direct_open",
+      "priority": "hard",
+      "notes": "Archway connecting vestibule to ground-floor hall."
+    },
+    {
+      "id": "adj_hall_kitchen",
+      "from_room_id": "rm_hall_gf",
+      "to_room_id": "rm_kitchen",
+      "relation": "required_door",
+      "priority": "hard",
+      "notes": "Kitchen accessed from GF hall."
+    },
+    {
+      "id": "adj_hall_wc",
+      "from_room_id": "rm_hall_gf",
+      "to_room_id": "rm_wc_gf",
+      "relation": "required_door",
+      "priority": "hard",
+      "notes": "Guest WC accessed discreetly off GF hall."
+    },
+    {
+      "id": "adj_hall_stair_gf",
+      "from_room_id": "rm_hall_gf",
+      "to_room_id": "rm_stair_gf",
+      "relation": "direct_open",
+      "priority": "hard",
+      "notes": "GF hall opens to stairwell."
+    },
+    {
+      "id": "adj_hall_stair_f1",
+      "from_room_id": "rm_hall_f1",
+      "to_room_id": "rm_stair_f1",
+      "relation": "direct_open",
+      "priority": "hard",
+      "notes": "F1 hall opens to stairwell."
+    },
+    {
+      "id": "adj_hall_master",
+      "from_room_id": "rm_hall_f1",
+      "to_room_id": "rm_master",
+      "relation": "required_door",
+      "priority": "hard",
+      "notes": "Master bedroom accessed from F1 hall."
+    },
+    {
+      "id": "adj_hall_bed2",
+      "from_room_id": "rm_hall_f1",
+      "to_room_id": "rm_bed2",
+      "relation": "required_door",
+      "priority": "hard",
+      "notes": "Bedroom 2 accessed from F1 hall."
+    },
+    {
+      "id": "adj_hall_bath",
+      "from_room_id": "rm_hall_f1",
+      "to_room_id": "rm_bath_f1",
+      "relation": "required_door",
+      "priority": "hard",
+      "notes": "Family bathroom accessed from F1 hall."
+    },
+    {
+      "id": "adj_salon_kitchen_vis",
+      "from_room_id": "rm_salon",
+      "to_room_id": "rm_kitchen",
+      "relation": "avoid_visual",
+      "priority": "soft",
+      "notes": "Kitchen visually isolated from Guest Salon."
+    },
+    {
+      "id": "adj_foyer_wc_vis",
+      "from_room_id": "rm_foyer",
+      "to_room_id": "rm_wc_gf",
+      "relation": "avoid_visual",
+      "priority": "soft",
+      "notes": "Guest WC shielded from Entry Foyer sightline."
+    }
+  ],
+  "program": {
+    "required_rooms": [
+      {
+        "type": "guest_salon",
+        "min_count": 1,
+        "label": "Guest Salon (~24 m², min width 4000 mm)"
+      },
+      {
+        "type": "entry_foyer",
+        "min_count": 1,
+        "label": "Entry Foyer"
+      },
+      {
+        "type": "kitchen",
+        "min_count": 1,
+        "label": "Kitchen (~16 m², min width 3000 mm)"
+      },
+      {
+        "type": "wc",
+        "min_count": 1,
+        "label": "Guest WC"
+      },
+      {
+        "type": "master_bedroom",
+        "min_count": 1,
+        "label": "Master Bedroom (~20 m², min width 3600 mm)"
+      },
+      {
+        "type": "bedroom",
+        "min_count": 1,
+        "label": "Bedroom 2 (~14 m², min width 3000 mm)"
+      },
+      {
+        "type": "bathroom",
+        "min_count": 1,
+        "label": "Family Bathroom"
+      },
+      {
+        "type": "stairwell",
+        "min_count": 2,
+        "label": "Stairwell (GF + F1)"
+      },
+      {
+        "type": "hall",
+        "min_count": 2,
+        "label": "Circulation Halls (GF + F1)"
+      }
+    ],
+    "max_footprint_m2": null,
+    "privacy_notes": "rm_salon (GF public) and rm_master (F1 private) must be strictly separated."
+  },
+  "rulepacks": [
+    {
+      "id": "dz-lpa-2018",
+      "path": "rulepacks/dz-lpa-2018.json",
+      "version": "1.0.0",
+      "applicability_confirmed": false,
+      "notes": "Subsidized promotional housing (LPA) decree — NOT applicable to private individual villas; declared solely for explicit scope audit."
+    },
+    {
+      "id": "dz-rpa-2024-ref",
+      "path": "rulepacks/dz-rpa-2024-ref.json",
+      "version": "1.0.0",
+      "applicability_confirmed": true,
+      "notes": "Traceability reference for Algerian seismic code RPA 2024 (requires licensed structural engineer review)."
+    },
+    {
+      "id": "dz-urbanism-dtr-index",
+      "path": "rulepacks/dz-urbanism-dtr-index.json",
+      "version": "1.0.0",
+      "applicability_confirmed": true,
+      "notes": "Tracks missing local POS/PDAU setbacks and CNERIB DTR thermal/envelope verification."
+    },
+    {
+      "id": "intl-ergonomics-advisory",
+      "path": "rulepacks/intl-ergonomics-advisory.json",
+      "version": "1.0.0",
+      "applicability_confirmed": true,
+      "notes": "Advisory international ergonomic and daylight simulation notes only (non-statutory)."
+    }
+  ]
+}

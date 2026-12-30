@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "units": "mm",
+  "coordinate_system": {
+    "handedness": "right_handed",
+    "x_axis": "East",
+    "y_axis": "North",
+    "z_axis": "Up",
+    "origin_mm": [0, 0, 0],
+    "north_angle_deg": 0,
+    "site_rotation_deg": 0
+  },
+  "project": {
+    "id": "sc02_narrow_plot",
+    "name": "Scenario 02 — Narrow Single-Frontage Plot with Courtyard",
+    "typology": "individual_house",
+    "jurisdiction": "DZ",
+    "program_type": "private_house",
+    "design_status": "schematic",
+    "floors_count": 1,
+    "notes": "8m x 20m parcel with North street frontage only; central courtyard provides internal opening access."
+  },
+  "site": {
+    "boundary_mm": [[0, 0], [8000, 0], [8000, 20000], [0, 20000], [0, 0]],
+    "street_frontages": [
+      { "id": "fr_north", "edge_start_mm": [0, 20000], "edge_end_mm": [8000, 20000], "orientation": "N", "street_width_mm": 10000 }
+    ],
+    "setbacks_mm": { "source_document": null, "north": null, "south": null, "east": null, "west": null },
+    "buildable_envelope_mm": null,
+    "topography": { "survey_status": "flat_assumed", "slope_pct": 0, "slope_direction": null, "elevation_points_mm": [] },
+    "climate": null
+  },
+  "levels": [
+    { "id": "lvl_gf", "name": "Ground Floor", "index": 0, "elevation_mm": 0, "clear_height_mm": 3000, "slab_thickness_mm": 200, "floor_to_floor_mm": 3200 }
+  ],
+  "rooms": [
+    { "id": "rm_salon", "level_id": "lvl_gf", "name": "Guest Salon", "type": "guest_salon", "zone": "public", "polygon_mm": [[200, 14600], [5600, 14600], [5600, 19800], [200, 19800], [200, 14600]], "is_habitable": true, "requires_daylight": true },
+    { "id": "rm_entry", "level_id": "lvl_gf", "name": "Entry Corridor", "type": "corridor", "zone": "circulation", "polygon_mm": [[5800, 6200], [7800, 6200], [7800, 19800], [5800, 19800], [5800, 6200]], "is_habitable": false, "requires_daylight": false },
+    { "id": "rm_court", "level_id": "lvl_gf", "name": "Light Courtyard", "type": "courtyard", "zone": "exterior", "is_exterior": true, "polygon_mm": [[200, 9600], [5600, 9600], [5600, 14400], [200, 14400], [200, 9600]], "is_habitable": false, "requires_daylight": false },
+    { "id": "rm_kitchen", "level_id": "lvl_gf", "name": "Kitchen", "type": "kitchen", "zone": "service", "is_wet_area": true, "polygon_mm": [[200, 6200], [5600, 6200], [5600, 9400], [200, 9400], [200, 6200]], "is_habitable": true, "requires_daylight": true },
+    { "id": "rm_bed", "level_id": "lvl_gf", "name": "Bedroom", "type": "bedroom", "zone": "private", "polygon_mm": [[200, 1200], [4200, 1200], [4200, 6000], [200, 6000], [200, 1200]], "is_habitable": true, "requires_daylight": true },
+    { "id": "rm_bath", "level_id": "lvl_gf", "name": "Bathroom", "type": "bathroom", "zone": "service", "is_wet_area": true, "polygon_mm": [[4400, 1200], [7800, 1200], [7800, 4200], [4400, 4200], [4400, 1200]], "is_habitable": false, "requires_daylight": false },
+    { "id": "rm_rear_hall", "level_id": "lvl_gf", "name": "Private Lobby", "type": "hall", "zone": "circulation", "polygon_mm": [[4400, 4400], [7800, 4400], [7800, 6000], [4400, 6000], [4400, 4400]], "is_habitable": false, "requires_daylight": false }
+  ],
+  "walls": [
+    { "id": "w_n", "level_id": "lvl_gf", "start_mm": [100, 19900], "end_mm": [7900, 19900], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_w", "level_id": "lvl_gf", "start_mm": [100, 1100], "end_mm": [100, 19900], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_e", "level_id": "lvl_gf", "start_mm": [7900, 1100], "end_mm": [7900, 19900], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_s", "level_id": "lvl_gf", "start_mm": [100, 1100], "end_mm": [7900, 1100], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_c_v", "level_id": "lvl_gf", "start_mm": [5700, 6100], "end_mm": [5700, 19900], "thickness_mm": 200, "wall_type": "load_bearing" },
+    { "id": "w_h_sal", "level_id": "lvl_gf", "start_mm": [100, 14500], "end_mm": [5700, 14500], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_h_kit_n", "level_id": "lvl_gf", "start_mm": [100, 9500], "end_mm": [5700, 9500], "thickness_mm": 200, "wall_type": "exterior" },
+    { "id": "w_h_kit_s", "level_id": "lvl_gf", "start_mm": [100, 6100], "end_mm": [7900, 6100], "thickness_mm": 200, "wall_type": "interior" },
+    { "id": "w_v_rear", "level_id": "lvl_gf", "start_mm": [4300, 1100], "end_mm": [4300, 6100], "thickness_mm": 200, "wall_type": "interior" },
+    { "id": "w_h_bath", "level_id": "lvl_gf", "start_mm": [4300, 4300], "end_mm": [7900, 4300], "thickness_mm": 200, "wall_type": "interior" }
+  ],
+  "openings": [
+    { "id": "dr_main", "level_id": "lvl_gf", "wall_id": "w_n", "kind": "door", "offset_from_start_mm": 6200, "width_mm": 1000, "height_mm": 2150, "sill_height_mm": 0, "connects_room_ids": ["exterior", "rm_entry"], "is_exterior": true, "is_main_entry": true, "is_egress": true, "swing": { "hinge_side": "start", "opens_into_room_id": "rm_entry", "angle_deg": 90, "clear_arc_radius_mm": 1000, "side_sign": -1 } },
+    { "id": "dr_salon", "level_id": "lvl_gf", "wall_id": "w_c_v", "kind": "door", "offset_from_start_mm": 9200, "width_mm": 900, "height_mm": 2100, "sill_height_mm": 0, "connects_room_ids": ["rm_entry", "rm_salon"], "swing": { "hinge_side": "start", "opens_into_room_id": "rm_salon", "angle_deg": 90, "clear_arc_radius_mm": 900, "side_sign": 1 } },
+    { "id": "dr_court", "level_id": "lvl_gf", "wall_id": "w_c_v", "kind": "sliding_door", "offset_from_start_mm": 4200, "width_mm": 1600, "height_mm": 2100, "sill_height_mm": 0, "connects_room_ids": ["rm_entry", "rm_court"] },
+    { "id": "dr_kit", "level_id": "lvl_gf", "wall_id": "w_c_v", "kind": "door", "offset_from_start_mm": 800, "width_mm": 900, "height_mm": 2100, "sill_height_mm": 0, "connects_room_ids": ["rm_entry", "rm_kitchen"], "swing": { "hinge_side": "start", "opens_into_room_id": "rm_kitchen", "angle_deg": 90, "clear_arc_radius_mm": 900, "side_sign": 1 } },
+    { "id": "arch_lobby", "level_id": "lvl_gf", "wall_id": "w_h_kit_s", "kind": "archway", "offset_from_start_mm": 6100, "width_mm": 1100, "height_mm": 2200, "sill_height_mm": 0, "connects_room_ids": ["rm_entry", "rm_rear_hall"] },
+    { "id": "dr_bed", "level_id": "lvl_gf", "wall_id": "w_v_rear", "kind": "door", "offset_from_start_mm": 3600, "width_mm": 900, "height_mm": 2100, "sill_height_mm": 0, "connects_room_ids": ["rm_rear_hall", "rm_bed"], "swing": { "hinge_side": "start", "opens_into_room_id": "rm_bed", "angle_deg": 90, "clear_arc_radius_mm": 900, "side_sign": 1 } },
+    { "id": "dr_bath", "level_id": "lvl_gf", "wall_id": "w_h_bath", "kind": "door", "offset_from_start_mm": 1200, "width_mm": 800, "height_mm": 2100, "sill_height_mm": 0, "connects_room_ids": ["rm_rear_hall", "rm_bath"], "swing": { "hinge_side": "start", "opens_into_room_id": "rm_bath", "angle_deg": 90, "clear_arc_radius_mm": 800, "side_sign": -1 } },
+    { "id": "win_salon_n", "level_id": "lvl_gf", "wall_id": "w_n", "kind": "window", "offset_from_start_mm": 1200, "width_mm": 2400, "height_mm": 1400, "sill_height_mm": 900, "connects_room_ids": ["exterior", "rm_salon"], "is_exterior": true },
+    { "id": "win_kit_court", "level_id": "lvl_gf", "wall_id": "w_h_kit_n", "kind": "window", "offset_from_start_mm": 1500, "width_mm": 1800, "height_mm": 1200, "sill_height_mm": 1000, "connects_room_ids": ["rm_court", "rm_kitchen"], "is_exterior": true }
+  ],
+  "objects": [],
+  "adjacencies": [
+    { "id": "adj_priv", "from_room_id": "rm_salon", "to_room_id": "rm_bed", "relation": "separated", "priority": "hard" }
+  ],
+  "rulepacks": [
+    { "id": "dz-urbanism-dtr-index", "path": "rulepacks/dz-urbanism-dtr-index.json", "version": "1.0.0", "applicability_confirmed": true }
+  ]
+}

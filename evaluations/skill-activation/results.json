@@ -1,0 +1,1036 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_mode": "live_isolated_antigravity_subagents_subset_20_of_100",
+  "note": "Only 20 queries (4 per skill: 2 positive + 2 near-miss across AR/FR/EN) were executed live in blind isolated `self` subagent conversations. Remaining 80 queries are marked NOT_RUN (agy CLI is not installed on this VM for headless batch runs).",
+  "trials": [
+    {
+      "id": "abp-p02",
+      "target_skill": "arch-brief-program",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "EXECUTED",
+      "conversation_id": "6c8358cdc0bcd3d093b16289b1ac2db5",
+      "activated_skills": [
+        "arch-brief-program"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "abp-p04",
+      "target_skill": "arch-brief-program",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "EXECUTED",
+      "conversation_id": "0ad069845875bc9d753c3cf305d70cf4",
+      "activated_skills": [
+        "arch-brief-program"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "abp-n04",
+      "target_skill": "arch-brief-program",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "EXECUTED",
+      "conversation_id": "6450becbf6c575de26f3149848859b96",
+      "activated_skills": [],
+      "confidence": "high"
+    },
+    {
+      "id": "abp-n06",
+      "target_skill": "arch-brief-program",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "EXECUTED",
+      "conversation_id": "5a9b04109f751c18f85a7894c2ee8822",
+      "activated_skills": [],
+      "confidence": "high"
+    },
+    {
+      "id": "asa-p03",
+      "target_skill": "architectural-site-analysis",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "EXECUTED",
+      "conversation_id": "0a464975b7aebab972cd530c09c0decc",
+      "activated_skills": [
+        "architectural-site-analysis"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "asa-p05",
+      "target_skill": "architectural-site-analysis",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "EXECUTED",
+      "conversation_id": "7f31001e6aebb1a0780eca9a3415da55",
+      "activated_skills": [
+        "architectural-site-analysis"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "asa-n01",
+      "target_skill": "architectural-site-analysis",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "EXECUTED",
+      "conversation_id": "8d0265de01d22eeefa5773c6184b7e64",
+      "activated_skills": [
+        "floorplan-zoning-solver"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "asa-n08",
+      "target_skill": "architectural-site-analysis",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "EXECUTED",
+      "conversation_id": "dfe55c7fe232451c5ca7e9fe205717b9",
+      "activated_skills": [
+        "cad-dxf-export"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "fzs-p05",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "EXECUTED",
+      "conversation_id": "08f4e6e22d7f6d64fd523d1a87269c8f",
+      "activated_skills": [
+        "floorplan-zoning-solver"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fzs-p06",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "EXECUTED",
+      "conversation_id": "83ef689b72f5537647ddedf31264b6e3",
+      "activated_skills": [
+        "floorplan-zoning-solver",
+        "architectural-site-analysis"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fzs-n02",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "EXECUTED",
+      "conversation_id": "64d82b3051316e3e2ea68a1b7acb872c",
+      "activated_skills": [],
+      "confidence": "high"
+    },
+    {
+      "id": "fzs-n04",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "EXECUTED",
+      "conversation_id": "500b22cb5356090a117e05db4dc4ce14",
+      "activated_skills": [
+        "floorplan-code-validator"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fcv-p04",
+      "target_skill": "floorplan-code-validator",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "EXECUTED",
+      "conversation_id": "ab8cefe1e4852d280526a719f85d23e3",
+      "activated_skills": [
+        "floorplan-code-validator"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fcv-p05",
+      "target_skill": "floorplan-code-validator",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "EXECUTED",
+      "conversation_id": "b8104a0420d7b0948f1a5406308de181",
+      "activated_skills": [
+        "floorplan-code-validator"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fcv-n04",
+      "target_skill": "floorplan-code-validator",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "EXECUTED",
+      "conversation_id": "cd382500b37b1aca873b0ad3e34767a0",
+      "activated_skills": [],
+      "confidence": "high"
+    },
+    {
+      "id": "fcv-n10",
+      "target_skill": "floorplan-code-validator",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "EXECUTED",
+      "conversation_id": "4253f4754a3bca6a0f2c4f5e3cb53dd7",
+      "activated_skills": [],
+      "confidence": "high"
+    },
+    {
+      "id": "cde-p05",
+      "target_skill": "cad-dxf-export",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "EXECUTED",
+      "conversation_id": "646cfa6487886263e4c73f977ba21d11",
+      "activated_skills": [
+        "cad-dxf-export"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "cde-p06",
+      "target_skill": "cad-dxf-export",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "EXECUTED",
+      "conversation_id": "4aa928d3d8e9a8f296803cd81fd99aec",
+      "activated_skills": [
+        "cad-dxf-export"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "cde-n06",
+      "target_skill": "cad-dxf-export",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "EXECUTED",
+      "conversation_id": "4240b93fc48602a20539a68c862c5d11",
+      "activated_skills": [],
+      "confidence": "high"
+    },
+    {
+      "id": "cde-n10",
+      "target_skill": "cad-dxf-export",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "EXECUTED",
+      "conversation_id": "8ffe03a527073207fe3e54e40a2d9b7d",
+      "activated_skills": [
+        "floorplan-code-validator"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "abp-p01",
+      "target_skill": "arch-brief-program",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-p03",
+      "target_skill": "arch-brief-program",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-p05",
+      "target_skill": "arch-brief-program",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-p06",
+      "target_skill": "arch-brief-program",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-p07",
+      "target_skill": "arch-brief-program",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-p08",
+      "target_skill": "arch-brief-program",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-p09",
+      "target_skill": "arch-brief-program",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-p10",
+      "target_skill": "arch-brief-program",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-n01",
+      "target_skill": "arch-brief-program",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-n02",
+      "target_skill": "arch-brief-program",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-n03",
+      "target_skill": "arch-brief-program",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-n05",
+      "target_skill": "arch-brief-program",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-n07",
+      "target_skill": "arch-brief-program",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-n08",
+      "target_skill": "arch-brief-program",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-n09",
+      "target_skill": "arch-brief-program",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "abp-n10",
+      "target_skill": "arch-brief-program",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-p01",
+      "target_skill": "architectural-site-analysis",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-p02",
+      "target_skill": "architectural-site-analysis",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-p04",
+      "target_skill": "architectural-site-analysis",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-p06",
+      "target_skill": "architectural-site-analysis",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-p07",
+      "target_skill": "architectural-site-analysis",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-p08",
+      "target_skill": "architectural-site-analysis",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-p09",
+      "target_skill": "architectural-site-analysis",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-p10",
+      "target_skill": "architectural-site-analysis",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-n02",
+      "target_skill": "architectural-site-analysis",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-n03",
+      "target_skill": "architectural-site-analysis",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-n04",
+      "target_skill": "architectural-site-analysis",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-n05",
+      "target_skill": "architectural-site-analysis",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-n06",
+      "target_skill": "architectural-site-analysis",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-n07",
+      "target_skill": "architectural-site-analysis",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-n09",
+      "target_skill": "architectural-site-analysis",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "asa-n10",
+      "target_skill": "architectural-site-analysis",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-p01",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-p02",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-p03",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-p04",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-p07",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-p08",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-p09",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-p10",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-n01",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-n03",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-n05",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-n06",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-n07",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-n08",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-n09",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fzs-n10",
+      "target_skill": "floorplan-zoning-solver",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-p01",
+      "target_skill": "floorplan-code-validator",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-p02",
+      "target_skill": "floorplan-code-validator",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-p03",
+      "target_skill": "floorplan-code-validator",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-p06",
+      "target_skill": "floorplan-code-validator",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-p07",
+      "target_skill": "floorplan-code-validator",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-p08",
+      "target_skill": "floorplan-code-validator",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-p09",
+      "target_skill": "floorplan-code-validator",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-p10",
+      "target_skill": "floorplan-code-validator",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-n01",
+      "target_skill": "floorplan-code-validator",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-n02",
+      "target_skill": "floorplan-code-validator",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-n03",
+      "target_skill": "floorplan-code-validator",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-n05",
+      "target_skill": "floorplan-code-validator",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-n06",
+      "target_skill": "floorplan-code-validator",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-n07",
+      "target_skill": "floorplan-code-validator",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-n08",
+      "target_skill": "floorplan-code-validator",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "fcv-n09",
+      "target_skill": "floorplan-code-validator",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-p01",
+      "target_skill": "cad-dxf-export",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-p02",
+      "target_skill": "cad-dxf-export",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-p03",
+      "target_skill": "cad-dxf-export",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-p04",
+      "target_skill": "cad-dxf-export",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-p07",
+      "target_skill": "cad-dxf-export",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-p08",
+      "target_skill": "cad-dxf-export",
+      "lang": "ar",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-p09",
+      "target_skill": "cad-dxf-export",
+      "lang": "fr",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-p10",
+      "target_skill": "cad-dxf-export",
+      "lang": "en",
+      "should_trigger": true,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-n01",
+      "target_skill": "cad-dxf-export",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-n02",
+      "target_skill": "cad-dxf-export",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-n03",
+      "target_skill": "cad-dxf-export",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-n04",
+      "target_skill": "cad-dxf-export",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-n05",
+      "target_skill": "cad-dxf-export",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-n07",
+      "target_skill": "cad-dxf-export",
+      "lang": "en",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-n08",
+      "target_skill": "cad-dxf-export",
+      "lang": "ar",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    },
+    {
+      "id": "cde-n09",
+      "target_skill": "cad-dxf-export",
+      "lang": "fr",
+      "should_trigger": false,
+      "status": "NOT_RUN",
+      "conversation_id": null,
+      "activated_skills": [],
+      "confidence": null
+    }
+  ]
+}

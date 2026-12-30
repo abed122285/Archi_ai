@@ -1,0 +1,24 @@
+{
+  "skill_name": "floorplan-zoning-solver",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Generate a feasible rectangular room zoning for a 12m x 10m ground floor with living room, kitchen, bedroom, bathroom, and corridor using OR-Tools CP-SAT.",
+      "expected_output": "Solver returns OPTIMAL or FEASIBLE with non-overlapping integer-mm polygons inside 12000x10000 mm preserving wall gaps.",
+      "assertions": [
+        "Solver status is OPTIMAL or FEASIBLE",
+        "All coordinates are integer multiples of grid_mm",
+        "No room bounding boxes overlap"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fit 200 m² of single-storey rooms into an 8m x 10m envelope.",
+      "expected_output": "Solver reports INFEASIBLE honestly and explains the area/envelope conflict.",
+      "assertions": [
+        "Status is INFEASIBLE",
+        "Does not output overlapping fabricated polygons"
+      ]
+    }
+  ]
+}

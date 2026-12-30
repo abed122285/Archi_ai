@@ -1,0 +1,26 @@
+{
+  "skill_name": "arch-brief-program",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "أريد تصميم فيلا عائلية R+1 في الجزائر مع صالون ضيوف منفصل عن المطبخ وغرف النوم ومرآب لسيارة واحدة، دون أن أعرف بعد أبعاد الأرض.",
+      "expected_output": "Valid brief JSON conforming to schemas/brief.schema.json with program_type='private_villa', public/private separation adjacencies, and missing parcel/POS/slope inputs listed explicitly.",
+      "assertions": [
+        "Output validates against schemas/brief.schema.json",
+        "program_type is private_villa (not subsidized_apartment_lpa)",
+        "missing_inputs explicitly lists parcel boundary, north orientation, and POS/PDAU setbacks",
+        "No fabricated plot dimensions or municipal setback numbers appear"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Create a brief for a single-storey house with 3 bedrooms, living room, kitchen, bath, and WC on a narrow urban plot.",
+      "expected_output": "Structured brief marking unstated areas as null or derived_assumption and requesting plot width, frontage orientation, and daylight constraints.",
+      "assertions": [
+        "Includes 3 bedrooms, living_room, kitchen, bathroom, wc",
+        "Marks derived assumptions separately from client_stated items",
+        "Does not jump into inventing floor plan coordinates"
+      ]
+    }
+  ]
+}

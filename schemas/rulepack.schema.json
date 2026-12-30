@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/abed122285/Archi_ai/schemas/rulepack.schema.json",
+  "title": "ARCHI_AI Source-Traceable Regulatory Rulepack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "version", "title", "jurisdiction", "category", "rules"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+    "version": { "type": "string" },
+    "title": { "type": "string" },
+    "jurisdiction": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["algerian_residential", "lpa_specific", "dtr_reference", "rpa_seismic", "accessibility", "fire_safety", "urban_planning", "international_advisory"]
+    },
+    "description": { "type": "string" },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "regulation_name",
+          "article_or_section",
+          "publication_date",
+          "source_url",
+          "jurisdiction",
+          "building_types",
+          "program_types",
+          "applicability_conditions",
+          "classification",
+          "check_type",
+          "verification_status"
+        ],
+        "properties": {
+          "rule_id": { "type": "string" },
+          "regulation_name": { "type": "string" },
+          "article_or_section": { "type": "string" },
+          "publication_date": { "type": ["string", "null"] },
+          "source_url": { "type": ["string", "null"] },
+          "local_document": { "type": ["string", "null"] },
+          "jurisdiction": { "type": "string" },
+          "building_types": { "type": "array", "items": { "type": "string" } },
+          "program_types": { "type": "array", "items": { "type": "string" } },
+          "applicability_conditions": { "type": "string" },
+          "classification": { "type": "string", "enum": ["mandatory", "advisory"] },
+          "check_type": {
+            "type": "string",
+            "enum": [
+              "min_room_area_m2",
+              "min_circulation_ratio_pct",
+              "exact_clear_height_mm",
+              "min_clear_height_mm",
+              "min_room_width_mm",
+              "min_door_width_mm",
+              "manual_or_specialist",
+              "simulation_required",
+              "local_pos_input_required"
+            ]
+          },
+          "room_types": { "type": "array", "items": { "type": "string" } },
+          "numeric_value": { "type": ["number", "null"] },
+          "unit": { "type": ["string", "null"] },
+          "verification_status": {
+            "type": "string",
+            "enum": ["VERIFIED_PRIMARY_SOURCE", "NEEDS_PRIMARY_VERIFICATION", "REQUIRES_SPECIALIST_SIMULATION", "NEEDS_LOCAL_POS_INPUT"]
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

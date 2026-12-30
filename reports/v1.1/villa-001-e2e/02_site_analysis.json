@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "villa_001_e2e",
+  "coordinate_system": {
+    "handedness": "right_handed",
+    "x_axis": "East",
+    "y_axis": "North",
+    "z_axis": "Up",
+    "origin_mm": [0, 0, 0],
+    "north_angle_deg": 0,
+    "site_rotation_deg": 0
+  },
+  "site": {
+    "boundary_mm": [
+      [0, 0],
+      [18000, 0],
+      [18000, 15000],
+      [0, 15000],
+      [0, 0]
+    ],
+    "street_frontages": [
+      {
+        "id": "sf_south",
+        "edge_start_mm": [0, 0],
+        "edge_end_mm": [18000, 0],
+        "orientation": "S",
+        "street_width_mm": 10000,
+        "source": "client_stated"
+      }
+    ],
+    "setbacks_mm": {
+      "source_document": null,
+      "north": null,
+      "south": null,
+      "east": null,
+      "west": null,
+      "front": null,
+      "rear": null,
+      "side": null
+    },
+    "buildable_envelope_mm": null,
+    "topography": {
+      "survey_status": "flat_assumed",
+      "slope_pct": null,
+      "slope_direction": null,
+      "elevation_points_mm": [],
+      "notes": "No measured topographic survey provided. Parcel is treated as flat solely for preliminary schematic zoning; verify before foundation design or drainage grading."
+    },
+    "climate": null
+  },
+  "derived_geometry": {
+    "parcel_width_ew_mm": 18000,
+    "parcel_depth_sn_mm": 15000,
+    "parcel_area_m2": 270.0,
+    "polygon_valid": true,
+    "self_intersecting": false,
+    "preliminary_siting_note": "Candidate villa footprint (9,800 mm x 8,800 mm outer shell = 86.24 m² gross, 31.94% of parcel area) is positioned conservatively inside the parcel (4,100 mm West, 4,100 mm East, 3,600 mm South street side, 2,600 mm North rear) solely as an unverified schematic siting hypothesis. These margins are NOT certified POS/PDAU setbacks."
+  },
+  "orientation_and_exposure": {
+    "south_edge": {
+      "exposure": "Street frontage (10,000 mm wide), high winter solar gain and high summer altitude sun (requires shading analysis).",
+      "privacy_sensitivity": "High — public street edge; place reception/entry rather than bedrooms at ground level.",
+      "assigned_use": "Pedestrian entry foyer, Guest Salon street facade, F1 Master Bedroom (elevated for privacy)."
+    },
+    "west_edge": {
+      "exposure": "Afternoon solar exposure (typically strong cooling load in Algeria; shading/shutters recommended pending climate data).",
+      "privacy_sensitivity": "Moderate — adjacent neighbor parcel unconfirmed.",
+      "assigned_use": "Secondary windows for Guest Salon, Kitchen, and Master Bedroom (subject to neighbor overlooking verification)."
+    },
+    "north_edge": {
+      "exposure": "Low direct solar gain, diffused daylight, typically cooler in summer.",
+      "privacy_sensitivity": "Moderate — adjacent neighbor parcel unconfirmed.",
+      "assigned_use": "Kitchen daylight/ventilation, Hall daylight, Guest WC / Family Bathroom frosted vents, Bedroom 2."
+    },
+    "east_edge": {
+      "exposure": "Morning solar gain (moderate, favorable for vertical circulation).",
+      "privacy_sensitivity": "Moderate — adjacent neighbor parcel unconfirmed.",
+      "assigned_use": "Stairwell natural lighting window."
+    }
+  },
+  "data_gaps": [
+    {
+      "id": "gap_pos_pdau",
+      "category": "regulatory_urbanism",
+      "status": "NOT_CHECKED",
+      "flag": "NEEDS_LOCAL_POS_INPUT",
+      "description": "No communal POS/PDAU extract or Certificat d'Urbanisme provided. Setbacks (front, rear, side), prospect ratios, COS, CES, and max building height are unknown. buildable_envelope_mm remains null."
+    },
+    {
+      "id": "gap_cadastral_deed",
+      "category": "parcel_survey",
+      "status": "NOT_CHECKED",
+      "flag": "NEEDS_SURVEY_VERIFICATION",
+      "description": "Boundary 18,000 mm x 15,000 mm is client-stated; cadastral plan / livret foncier verification and surveyor pegging required before construction."
+    },
+    {
+      "id": "gap_topo_survey",
+      "category": "topography",
+      "status": "NOT_CHECKED",
+      "flag": "FLAT_ASSUMED_UNMEASURED",
+      "description": "No measured elevation points or contour survey (elevation_points_mm is empty). Actual slope, cut/fill, retaining-wall needs, and finished floor datum relative to street crown are unverified."
+    },
+    {
+      "id": "gap_geotech_rpa2024",
+      "category": "geotechnical_seismic",
+      "status": "NOT_CHECKED",
+      "flag": "REQUIRES_SPECIALIST_ENGINEER",
+      "description": "No geotechnical soil investigation report. Soil bearing capacity, groundwater level, and RPA 2024 seismic zone / site class are unknown and must be established by a licensed geotech/structural engineer."
+    },
+    {
+      "id": "gap_neighbors",
+      "category": "context_privacy",
+      "status": "NOT_CHECKED",
+      "flag": "MISSING_CONTEXT",
+      "description": "Adjacent plot occupancy, neighboring building heights, blank walls vs overlooking windows (vue droite / vue oblique), and boundary shading are unknown."
+    },
+    {
+      "id": "gap_climate_wind",
+      "category": "environment",
+      "status": "NOT_CHECKED",
+      "flag": "MISSING_CLIMATE_RECORD",
+      "description": "Municipality/wilaya unspecified; official CNERIB DTR climate zone, prevailing winds, and solar radiation dataset are unknown (climate: null)."
+    },
+    {
+      "id": "gap_utilities_drainage",
+      "category": "infrastructure",
+      "status": "NOT_CHECKED",
+      "flag": "MISSING_UTILITY_DATA",
+      "description": "Connection points and invert levels for potable water, municipal sewer, electricity, gas, telecom, and stormwater drainage are unverified."
+    },
+    {
+      "id": "gap_vehicle_access",
+      "category": "access",
+      "status": "NOT_CHECKED",
+      "flag": "CLIENT_INPUT_REQUIRED",
+      "description": "Garage / off-street parking requirement and driveway curb-cut location along the 10,000 mm South street are unconfirmed."
+    }
+  ]
+}

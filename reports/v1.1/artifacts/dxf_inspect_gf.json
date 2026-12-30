@@ -1,0 +1,169 @@
+{
+  "dxf_path": "reports/v1.1/villa-001-e2e/08_villa_01_gf.dxf",
+  "level_id": "lvl_gf",
+  "dxf_version": "AC1032",
+  "insunits": 4,
+  "measurement": 1,
+  "audit_errors": 0,
+  "audit_fixes": 0,
+  "layers_defined": [
+    "0",
+    "A-ANNO-TEXT",
+    "A-DIM",
+    "A-DOOR",
+    "A-DRAFT-WARN",
+    "A-FURN",
+    "A-NORTH",
+    "A-ROOM-AREA",
+    "A-SETBACK",
+    "A-SITE",
+    "A-STAIR",
+    "A-WALL-EXT",
+    "A-WALL-INT",
+    "A-WALL-LOAD",
+    "A-WINDOW",
+    "Defpoints"
+  ],
+  "entity_counts_by_type": {
+    "LWPOLYLINE": 27,
+    "TEXT": 8,
+    "INSERT": 12,
+    "LINE": 3,
+    "DIMENSION": 4,
+    "CIRCLE": 1
+  },
+  "entity_counts_by_layer": {
+    "A-SITE": 1,
+    "A-ROOM-AREA": 6,
+    "A-ANNO-TEXT": 7,
+    "A-WALL-EXT": 4,
+    "A-WALL-LOAD": 2,
+    "A-WALL-INT": 3,
+    "A-WINDOW": 8,
+    "A-DOOR": 6,
+    "A-FURN": 10,
+    "A-STAIR": 1,
+    "A-DIM": 4,
+    "A-NORTH": 3
+  },
+  "parity_check": {
+    "site_width_expected_mm": 18000,
+    "site_height_expected_mm": 15000,
+    "site_bbox_in_dxf": {
+      "width_mm": 18000.0,
+      "height_mm": 15000.0
+    },
+    "rooms_in_plan": 6,
+    "room_polylines_in_dxf": 6,
+    "walls_in_plan": 9,
+    "wall_polylines_in_dxf": 9,
+    "door_window_blocks_expected": 12,
+    "block_inserts_in_dxf": 12,
+    "furniture_in_plan": 10,
+    "furniture_polylines_in_dxf": 10
+  },
+  "dimensions": [
+    {
+      "layer": "A-DIM",
+      "actual_measurement": 18000.0
+    },
+    {
+      "layer": "A-DIM",
+      "actual_measurement": 15000.0
+    },
+    {
+      "layer": "A-DIM",
+      "actual_measurement": 9800.0
+    },
+    {
+      "layer": "A-DIM",
+      "actual_measurement": 8800.0
+    }
+  ],
+  "text_count": 8,
+  "non_ascii_text_count": 1,
+  "font_warning": "Found 1 TEXT entities containing non-ASCII characters (e.g., 'm²' or Arabic). Classic SHX 'txt' font may render glyphs as '?' in some AutoCAD installs; verify in AutoCAD or switch to TrueType (e.g., Arial/DejaVu).",
+  "block_inserts_sample": [
+    {
+      "name": "WINDOW_UNIT",
+      "layer": "A-WINDOW",
+      "insert": [
+        5600.0,
+        3750.0
+      ],
+      "xscale": 2400.0,
+      "yscale": 300.0
+    },
+    {
+      "name": "WINDOW_UNIT",
+      "layer": "A-WINDOW",
+      "insert": [
+        10500.0,
+        3750.0
+      ],
+      "xscale": 1000.0,
+      "yscale": 300.0
+    },
+    {
+      "name": "DOOR_LEAF_UNIT",
+      "layer": "A-DOOR",
+      "insert": [
+        12200.0,
+        3750.0
+      ],
+      "xscale": 1000.0,
+      "yscale": 1000.0
+    },
+    {
+      "name": "WINDOW_UNIT",
+      "layer": "A-WINDOW",
+      "insert": [
+        4250.0,
+        5300.0
+      ],
+      "xscale": 2000.0,
+      "yscale": 300.0
+    },
+    {
+      "name": "WINDOW_UNIT",
+      "layer": "A-WINDOW",
+      "insert": [
+        4250.0,
+        9600.0
+      ],
+      "xscale": 1400.0,
+      "yscale": 300.0
+    },
+    {
+      "name": "WINDOW_UNIT",
+      "layer": "A-WINDOW",
+      "insert": [
+        5600.0,
+        12250.0
+      ],
+      "xscale": 1800.0,
+      "yscale": 300.0
+    },
+    {
+      "name": "WINDOW_UNIT",
+      "layer": "A-WINDOW",
+      "insert": [
+        9900.0,
+        12250.0
+      ],
+      "xscale": 900.0,
+      "yscale": 300.0
+    },
+    {
+      "name": "WINDOW_UNIT",
+      "layer": "A-WINDOW",
+      "insert": [
+        11800.0,
+        12250.0
+      ],
+      "xscale": 800.0,
+      "yscale": 300.0
+    }
+  ],
+  "autocad_gui_visual_check": "NOT_CHECKED (AutoCAD desktop not installed on remote Linux VM)"
+}
