@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="304" viewBox="0 0 1280 304">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09111E"/>
+      <stop offset="100%" stop-color="#0D1729"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="304" rx="12" fill="url(#pbg)" stroke="#1E3A5F" stroke-width="1.2"/>
+  <text x="52" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="1.8" fill="#38BDF8">SYSTEM ARCHITECTURE · VERIFIABLE DESIGN-TO-CAD PIPELINE</text>
+  <text x="1228" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748B" text-anchor="end">JSON = SINGLE SOURCE OF TRUTH</text>
+
+  
+  <g>
+    <rect x="52" y="66" width="176" height="114" rx="8" fill="#0B2239" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="52" y="66" width="176" height="4" rx="2" fill="#38BDF8"/>
+    <text x="66" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="bold" fill="#38BDF8">01</text>
+    <text x="66" y="112" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">BRIEF &amp; PROGRAM</text>
+    <text x="66" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#94A3B8">arch-brief-program</text>
+    <line x1="66" y1="140" x2="214" y2="140" stroke="#334155" stroke-width="0.7"/>
+    <text x="66" y="156" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">Room schedule,</text>
+    <text x="66" y="170" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">adjacencies, gaps</text>
+  </g>
+  <g>
+    <rect x="252" y="66" width="176" height="114" rx="8" fill="#0B2239" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="252" y="66" width="176" height="4" rx="2" fill="#38BDF8"/>
+    <text x="266" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="bold" fill="#38BDF8">02</text>
+    <text x="266" y="112" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">SITE ANALYSIS</text>
+    <text x="266" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#94A3B8">architectural-site-analysis</text>
+    <line x1="266" y1="140" x2="414" y2="140" stroke="#334155" stroke-width="0.7"/>
+    <text x="266" y="156" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">Parcel, north, slope,</text>
+    <text x="266" y="170" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">POS/PDAU status</text>
+  </g>
+  <g>
+    <rect x="452" y="66" width="176" height="114" rx="8" fill="#261B0A" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="452" y="66" width="176" height="4" rx="2" fill="#F59E0B"/>
+    <text x="466" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="bold" fill="#F59E0B">03</text>
+    <text x="466" y="112" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">ZONING / CP-SAT</text>
+    <text x="466" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#94A3B8">floorplan-zoning-solver</text>
+    <line x1="466" y1="140" x2="614" y2="140" stroke="#334155" stroke-width="0.7"/>
+    <text x="466" y="156" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">Zones, OR-Tools,</text>
+    <text x="466" y="170" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">.plan.json (mm)</text>
+  </g>
+  <g>
+    <rect x="652" y="66" width="176" height="114" rx="8" fill="#092520" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="652" y="66" width="176" height="4" rx="2" fill="#34D399"/>
+    <text x="666" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="bold" fill="#34D399">04</text>
+    <text x="666" y="112" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">VALIDATOR</text>
+    <text x="666" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#94A3B8">floorplan-code-validator</text>
+    <line x1="666" y1="140" x2="814" y2="140" stroke="#334155" stroke-width="0.7"/>
+    <text x="666" y="156" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">Schema + Shapely</text>
+    <text x="666" y="170" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">PASS/FAIL/WARN/NC</text>
+  </g>
+  <g>
+    <rect x="852" y="66" width="176" height="114" rx="8" fill="#18193A" stroke="#818CF8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="852" y="66" width="176" height="4" rx="2" fill="#818CF8"/>
+    <text x="866" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="bold" fill="#818CF8">05</text>
+    <text x="866" y="112" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">SVG PREVIEW</text>
+    <text x="866" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#94A3B8">render_svg.py</text>
+    <line x1="866" y1="140" x2="1014" y2="140" stroke="#334155" stroke-width="0.7"/>
+    <text x="866" y="156" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">Level-filtered</text>
+    <text x="866" y="170" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">visual check sheet</text>
+  </g>
+  <g>
+    <rect x="1052" y="66" width="176" height="114" rx="8" fill="#08242E" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="1052" y="66" width="176" height="4" rx="2" fill="#22D3EE"/>
+    <text x="1066" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="bold" fill="#22D3EE">06</text>
+    <text x="1066" y="112" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">AUDITED DXF</text>
+    <text x="1066" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#94A3B8">cad-dxf-export</text>
+    <line x1="1066" y1="140" x2="1214" y2="140" stroke="#334155" stroke-width="0.7"/>
+    <text x="1066" y="156" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">ezdxf R2018</text>
+    <text x="1066" y="170" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#CBD5E1">A-* layers, blocks</text>
+  </g>
+  <path d="M 230 123.0 L 248 123.0" stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arr)"/><path d="M 430 123.0 L 448 123.0" stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arr)"/><path d="M 630 123.0 L 648 123.0" stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arr)"/><path d="M 830 123.0 L 848 123.0" stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arr)"/><path d="M 1030 123.0 L 1048 123.0" stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Deterministic Repair Loop (04 → 03) -->
+  <path d="M 740 180 C 740 212, 540 212, 540 183" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrGold)"/>
+  <rect x="572" y="198" width="136" height="19" rx="9" fill="#261B0A" stroke="#F59E0B" stroke-opacity="0.5"/>
+  <text x="640" y="211" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" fill="#FDE68A" text-anchor="middle">REPAIR LOOP ON FAIL</text>
+
+  <!-- Bottom Bar: External DWG-MCP Read/Analysis Layer + Human Sign-Off -->
+  <g>
+    <rect x="52" y="232" width="760" height="50" rx="8" fill="#0F172A" stroke="#475569" stroke-dasharray="4,3" stroke-width="1"/>
+    <text x="72" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="1.1" fill="#94A3B8">OPTIONAL EXTERNAL INTAKE LAYER (OUT-OF-PROCESS · GPL-3.0 BOUNDARY)</text>
+    <text x="72" y="270" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#E2E8F0">Client .dwg / AC1015 .dxf  →  <tspan fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="11">dwg-mcp-server v0.2.6</tspan> (read-only)  →  Inspection &amp; Audit  →  Candidate .plan.json</text>
+    <path d="M 740 232 L 740 186" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+  </g>
+
+  <g>
+    <rect x="852" y="232" width="376" height="50" rx="8" fill="#092520" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.2"/>
+    <text x="872" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="1.1" fill="#6EE7B7">MANDATORY PROFESSIONAL GATE</text>
+    <text x="872" y="270" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#ECFDF5">Licensed Architect &amp; Engineer Review (RPA / DTR / POS)</text>
+    <path d="M 1140 180 L 1140 227" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#arrEmerald)"/>
+  </g>
+</svg>
